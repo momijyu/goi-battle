@@ -416,28 +416,102 @@ export function BattleScreen({
         </div>
       </header>
 
-      {/* 敵＋迫ってくる単語を下部選択肢のすぐ上にまとめて視線移動を最小化 */}
-      <main className="relative z-10 flex-1 w-full max-w-2xl mx-auto px-3 flex flex-col items-center justify-end pb-3 select-none">
-        {/* 敵スプライト（名前なし・単語のすぐ奥に配置） */}
-        <div className="relative flex items-center justify-center mb-1">
-          <EnemySprite
-            index={index}
-            isBoss={isBoss}
-            bossEnemyId={stage.bossEnemyId}
-            animState={enemyAnimState}
-          />
+      {/* 敵＋お題（重ね表示）と4択を画面中央寄りにまとめる */}
+      <main className="relative z-10 flex-1 w-full max-w-2xl mx-auto px-3 pb-6 flex flex-col items-center justify-center select-none">
+        {/* 敵にお題を重ねたバトルステージ */}
+        <div className="relative w-full h-[210px] sm:h-[250px] flex items-center justify-center">
+          {/* 敵スプライト（お題の背後に配置） */}
+          <div className="scale-110 sm:scale-125 opacity-90 flex items-center justify-center">
+            <EnemySprite
+              index={index}
+              isBoss={isBoss}
+              bossEnemyId={stage.bossEnemyId}
+              animState={enemyAnimState}
+            />
+          </div>
 
-          {/* 斬撃エフェクト */}
+          {/* お題（敵に重ねて迫ってくる表示） */}
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
+            <span
+              className={`mb-1.5 px-2.5 py-0.5 text-[10px] font-black tracking-[0.2em] rounded backdrop-blur-[2px] ${
+                currentQuestion.type === "meaning"
+                  ? "bg-slate-950/75 text-sky-200 border border-sky-400/70"
+                  : "bg-slate-950/75 text-violet-200 border border-violet-400/70"
+              }`}
+            >
+              {isBoss ? `BOSS・${typeBadge}` : typeBadge}
+            </span>
+
+            <div className={isDanger && phase === "question" ? "animate-word-tremble" : ""}>
+              {currentQuestion.type === "fill_blank" ? (
+                <p
+                  className="text-xl sm:text-2xl font-black text-center text-white leading-snug tracking-wide px-3"
+                  style={{
+                    transform: `scale(${0.88 + Math.pow(elapsed, 1.3) * 0.2})`,
+                    textShadow: "0 2px 10px rgba(0,0,0,0.95), 0 0 20px rgba(0,0,0,0.85)",
+                  }}
+                >
+                  {currentQuestion.prompt.split("{{blank}}").map((part, i, arr) => (
+                    <span key={i}>
+                      {part}
+                      {i < arr.length - 1 && (
+                        <span className="inline-block min-w-[3.6rem] mx-1 border-b-2 border-sky-300 text-transparent">
+                          空欄
+                        </span>
+                      )}
+                    </span>
+                  ))}
+                </p>
+              ) : (
+                <div
+                  className={`font-black tracking-[0.12em] leading-none whitespace-nowrap will-change-transform ${wordSizeClass} ${
+                    phase === "attack_anim"
+                      ? "animate-word-slashed"
+                      : phase === "enemy_attack_anim"
+                        ? "animate-word-impact"
+                        : isDanger
+                          ? "text-rose-200"
+                          : "text-white"
+                  }`}
+                  style={{
+                    transform:
+                      phase === "question"
+                        ? `scale(${approachScale})`
+                        : phase === "feedback"
+                          ? "scale(1.06)"
+                          : undefined,
+                    opacity:
+                      phase === "question"
+                        ? wordOpacity
+                        : phase === "feedback"
+                          ? 0.35
+                          : undefined,
+                    WebkitTextStroke: "2px rgba(2, 6, 23, 0.72)",
+                    paintOrder: "stroke fill",
+                    textShadow: isBoss
+                      ? "0 0 26px rgba(244,63,94,0.85), 0 6px 20px rgba(0,0,0,0.95)"
+                      : isDanger
+                        ? "0 0 24px rgba(244,63,94,0.8), 0 6px 20px rgba(0,0,0,0.95)"
+                        : "0 0 20px rgba(14,165,233,0.55), 0 6px 20px rgba(0,0,0,0.95)",
+                  }}
+                >
+                  {currentQuestion.targetWord}
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* 斬撃エフェクト（敵とお題をまとめて斬る） */}
           {phase === "attack_anim" && (
             <div
-              className="pointer-events-none absolute w-64 h-3 bg-gradient-to-r from-transparent via-cyan-200 to-white rounded-full shadow-[0_0_24px_#38bdf8] animate-slash-sweep z-20"
+              className="pointer-events-none absolute w-72 h-3 bg-gradient-to-r from-transparent via-cyan-200 to-white rounded-full shadow-[0_0_24px_#38bdf8] animate-slash-sweep z-20"
               aria-hidden="true"
             />
           )}
 
           {/* ダメージ / スコアポップ */}
           {phase === "attack_anim" && lastOutcome?.kind === "correct" && (
-            <div className="pointer-events-none absolute -top-1 -right-8 sm:-right-16 text-right animate-bounce z-20">
+            <div className="pointer-events-none absolute top-2 right-4 sm:right-12 text-right animate-bounce z-20">
               {lastOutcome.critical && (
                 <div className="text-[11px] font-black tracking-widest text-amber-300 drop-shadow">
                   CRITICAL!
@@ -450,14 +524,14 @@ export function BattleScreen({
           )}
 
           {phase === "enemy_attack_anim" && (
-            <div className="pointer-events-none absolute -top-2 whitespace-nowrap text-base sm:text-lg font-black tracking-wider text-rose-300 drop-shadow z-20">
+            <div className="pointer-events-none absolute top-2 whitespace-nowrap text-base sm:text-lg font-black tracking-wider text-rose-300 drop-shadow z-20">
               {lastOutcome?.kind === "timeout" ? "TIME UP! 敵の強攻撃!" : "MISS! 反撃を受けた!"}
             </div>
           )}
         </div>
 
         {/* 残り5秒のときだけ警告カウントダウンを表示（高さ固定でレイアウトズレを防ぐ） */}
-        <div className="w-full h-7 flex flex-col items-center justify-center mb-1">
+        <div className="w-full h-7 flex flex-col items-center justify-center mb-2">
           {showWarningTimer && (
             <div className="w-full max-w-xs flex items-center gap-2">
               <div className="flex-1 h-2 bg-rose-950/90 border border-rose-500/70 rounded-full overflow-hidden">
@@ -473,146 +547,78 @@ export function BattleScreen({
           )}
         </div>
 
-        {/* 単語＋短い種別ラベル（4択の直上に密着させる） */}
-        <div className="relative z-10 flex flex-col items-center justify-end min-h-[88px] sm:min-h-[104px]">
-          <span
-            className={`mb-1 px-2 py-0.5 text-[10px] font-black tracking-[0.2em] rounded ${
-              currentQuestion.type === "meaning"
-                ? "bg-sky-500/25 text-sky-200 border border-sky-400/50"
-                : "bg-violet-500/25 text-violet-200 border border-violet-400/50"
-            }`}
-          >
-            {isBoss ? `BOSS・${typeBadge}` : typeBadge}
-          </span>
-
-          <div className={isDanger && phase === "question" ? "animate-word-tremble" : ""}>
-            {currentQuestion.type === "fill_blank" ? (
-              <p
-                className="text-xl sm:text-2xl font-black text-center text-white leading-snug tracking-wide px-2 drop-shadow-[0_6px_16px_rgba(0,0,0,0.9)]"
-                style={{
-                  transform: `scale(${0.88 + Math.pow(elapsed, 1.3) * 0.2})`,
-                }}
-              >
-                {currentQuestion.prompt.split("{{blank}}").map((part, i, arr) => (
-                  <span key={i}>
-                    {part}
-                    {i < arr.length - 1 && (
-                      <span className="inline-block min-w-[3.6rem] mx-1 border-b-2 border-sky-300 text-transparent">
-                        空欄
-                      </span>
-                    )}
-                  </span>
-                ))}
-              </p>
-            ) : (
-              <div
-                className={`font-black tracking-[0.12em] leading-none whitespace-nowrap will-change-transform origin-bottom ${wordSizeClass} ${
-                  phase === "attack_anim"
-                    ? "animate-word-slashed"
-                    : phase === "enemy_attack_anim"
-                      ? "animate-word-impact"
-                      : isDanger
-                        ? "text-rose-200"
-                        : "text-white"
-                }`}
-                style={{
-                  transform:
-                    phase === "question"
-                      ? `scale(${approachScale})`
-                      : phase === "feedback"
-                        ? "scale(1.06)"
-                        : undefined,
-                  opacity:
-                    phase === "question"
-                      ? wordOpacity
-                      : phase === "feedback"
-                        ? 0.35
-                        : undefined,
-                  textShadow: isBoss
-                    ? "0 0 28px rgba(244,63,94,0.75), 0 6px 18px rgba(0,0,0,0.95)"
-                    : isDanger
-                      ? "0 0 24px rgba(244,63,94,0.7), 0 6px 18px rgba(0,0,0,0.95)"
-                      : "0 0 22px rgba(56,189,248,0.45), 0 6px 18px rgba(0,0,0,0.95)",
-                }}
-              >
-                {currentQuestion.targetWord}
+        {/* 4択（下端に張り付けず、お題のすぐ下に配置） */}
+        <div className="w-full">
+          {phase === "feedback" ? (
+            <button
+              type="button"
+              onClick={handleSkipFeedback}
+              className="w-full text-left border-2 border-rose-400/80 bg-slate-950/95 p-4 rounded-md cursor-pointer active:scale-[0.99]"
+            >
+              <div className="flex items-center justify-between gap-2 mb-1">
+                <span className="text-xs font-black tracking-wider text-rose-400">
+                  {lastOutcome?.kind === "timeout" ? "時間切れ" : "不正解"} — 正解は
+                </span>
+                <span className="text-[11px] font-bold text-slate-400">タップ / Enter で次へ</span>
               </div>
-            )}
-          </div>
+              <div className="text-base sm:text-lg font-black text-emerald-300 mb-1">
+                {currentQuestion.targetWord}
+                {currentQuestion.reading && (
+                  <span className="ml-1.5 text-xs font-bold text-slate-300">
+                    （{currentQuestion.reading}）
+                  </span>
+                )}
+                <span className="mx-2 text-slate-500">→</span>
+                {correctChoice?.text}
+                {correctChoice?.reading && (
+                  <span className="ml-1 text-xs font-semibold text-emerald-200/80">
+                    （{correctChoice.reading}）
+                  </span>
+                )}
+              </div>
+              <p className="text-sm text-slate-200 leading-relaxed">{currentQuestion.explanation}</p>
+            </button>
+          ) : (
+            <div className="flex flex-col gap-2">
+              {currentQuestion.choices.map((choice, idx) => {
+                const isSelected = selectedChoiceId === choice.id;
+                const isAnswer = choice.id === currentQuestion.answerId;
+                let stateClass =
+                  "border-slate-600 bg-slate-900/95 hover:border-sky-400 hover:bg-slate-800/95 text-slate-100";
+
+                if (phase === "attack_anim" && isAnswer) {
+                  stateClass = "border-cyan-300 bg-cyan-950/90 text-white";
+                } else if (phase === "enemy_attack_anim") {
+                  if (isAnswer) {
+                    stateClass = "border-emerald-400 bg-emerald-950/90 text-emerald-100";
+                  } else if (isSelected) {
+                    stateClass = "border-rose-500 bg-rose-950/90 text-rose-100";
+                  } else {
+                    stateClass = "border-slate-800 bg-slate-950/60 text-slate-500";
+                  }
+                }
+
+                return (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    disabled={phase !== "question" || paused}
+                    onClick={() => handleAnswer(choice.id)}
+                    className={`w-full min-h-[50px] px-3.5 py-2.5 flex items-center gap-3 text-left border-2 rounded-md transition-colors cursor-pointer active:scale-[0.99] disabled:cursor-default ${stateClass}`}
+                  >
+                    <span className="shrink-0 w-7 h-7 flex items-center justify-center rounded bg-slate-800 border border-slate-600 text-xs font-black text-sky-300 tabular-nums">
+                      {idx + 1}
+                    </span>
+                    <span className="text-[15px] sm:text-base font-bold leading-snug">
+                      {choice.text}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
       </main>
-
-      {/* 下部4択（v1の好みのデザインを維持・横長1列×4段・番号1〜4固定） */}
-      <footer className="relative z-10 w-full max-w-2xl mx-auto px-3 pb-5">
-        {phase === "feedback" ? (
-          <button
-            type="button"
-            onClick={handleSkipFeedback}
-            className="w-full text-left border-2 border-rose-400/80 bg-slate-950/95 p-4 rounded-md cursor-pointer active:scale-[0.99]"
-          >
-            <div className="flex items-center justify-between gap-2 mb-1">
-              <span className="text-xs font-black tracking-wider text-rose-400">
-                {lastOutcome?.kind === "timeout" ? "時間切れ" : "不正解"} — 正解は
-              </span>
-              <span className="text-[11px] font-bold text-slate-400">タップ / Enter で次へ</span>
-            </div>
-            <div className="text-base sm:text-lg font-black text-emerald-300 mb-1">
-              {currentQuestion.targetWord}
-              {currentQuestion.reading && (
-                <span className="ml-1.5 text-xs font-bold text-slate-300">
-                  （{currentQuestion.reading}）
-                </span>
-              )}
-              <span className="mx-2 text-slate-500">→</span>
-              {correctChoice?.text}
-              {correctChoice?.reading && (
-                <span className="ml-1 text-xs font-semibold text-emerald-200/80">
-                  （{correctChoice.reading}）
-                </span>
-              )}
-            </div>
-            <p className="text-sm text-slate-200 leading-relaxed">{currentQuestion.explanation}</p>
-          </button>
-        ) : (
-          <div className="flex flex-col gap-2">
-            {currentQuestion.choices.map((choice, idx) => {
-              const isSelected = selectedChoiceId === choice.id;
-              const isAnswer = choice.id === currentQuestion.answerId;
-              let stateClass =
-                "border-slate-600 bg-slate-900/95 hover:border-sky-400 hover:bg-slate-800/95 text-slate-100";
-
-              if (phase === "attack_anim" && isAnswer) {
-                stateClass = "border-cyan-300 bg-cyan-950/90 text-white";
-              } else if (phase === "enemy_attack_anim") {
-                if (isAnswer) {
-                  stateClass = "border-emerald-400 bg-emerald-950/90 text-emerald-100";
-                } else if (isSelected) {
-                  stateClass = "border-rose-500 bg-rose-950/90 text-rose-100";
-                } else {
-                  stateClass = "border-slate-800 bg-slate-950/60 text-slate-500";
-                }
-              }
-
-              return (
-                <button
-                  key={choice.id}
-                  type="button"
-                  disabled={phase !== "question" || paused}
-                  onClick={() => handleAnswer(choice.id)}
-                  className={`w-full min-h-[50px] px-3.5 py-2.5 flex items-center gap-3 text-left border-2 rounded-md transition-colors cursor-pointer active:scale-[0.99] disabled:cursor-default ${stateClass}`}
-                >
-                  <span className="shrink-0 w-7 h-7 flex items-center justify-center rounded bg-slate-800 border border-slate-600 text-xs font-black text-sky-300 tabular-nums">
-                    {idx + 1}
-                  </span>
-                  <span className="text-[15px] sm:text-base font-bold leading-snug">
-                    {choice.text}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </footer>
 
       {/* タブ復帰時の一時停止オーバーレイ */}
       {paused && (
