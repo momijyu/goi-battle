@@ -14,183 +14,237 @@
       "Hiragino Sans",
       "Yu Gothic UI",
       "Meiryo",
-      "Noto Sans JP",
       sans-serif;
+    background-color: #0b0a0e;
+    color: #f4f1ea;
     touch-action: manipulation;
     overflow-x: hidden;
   }
 }
 
-/* 擬似3D背景グリッド（背景のみCSS 3Dを使用し、UIと敵は2D平面でシャープに描画） */
-.battle-stage-bg {
+.font-display-jp {
+  font-family:
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    "Hiragino Kaku Gothic ProN",
+    serif;
+}
+
+/* 漢字でGO!風の奥行きある暗い闘技場背景（チープなネオン感を排した墨・藍・朱トーン） */
+.arcade-arena {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 50% 30%, rgba(56, 189, 248, 0.22), transparent 60%),
-    linear-gradient(180deg, #070b14 0%, #0f1b33 52%, #0a1020 100%);
+    radial-gradient(ellipse at 50% 42%, rgba(92, 74, 52, 0.18) 0%, transparent 56%),
+    radial-gradient(circle at 50% 100%, rgba(16, 20, 32, 0.9) 0%, transparent 65%),
+    linear-gradient(180deg, #07070a 0%, #111218 46%, #09080c 100%);
 }
 
-.battle-stage-bg[data-mode="boss"] {
+.arcade-arena[data-mode="boss"] {
   background:
-    radial-gradient(ellipse at 50% 28%, rgba(244, 63, 94, 0.28), transparent 62%),
-    linear-gradient(180deg, #12060d 0%, #2a0c1b 52%, #0d0712 100%);
+    radial-gradient(ellipse at 50% 42%, rgba(185, 28, 28, 0.34) 0%, transparent 58%),
+    radial-gradient(circle at 50% 100%, rgba(69, 10, 10, 0.65) 0%, transparent 65%),
+    linear-gradient(180deg, #0a0405 0%, #1b0709 48%, #090405 100%);
 }
 
-.perspective-floor-wrap {
+.arcade-arena[data-danger="true"] {
+  box-shadow: inset 0 0 90px rgba(220, 38, 38, 0.42);
+}
+
+/* 奥から手前へ迫ってくる床のパース線 */
+.corridor-wrap {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  perspective: 320px;
+  perspective: 260px;
 }
 
-.perspective-floor {
+.corridor-floor {
   position: absolute;
-  left: -50%;
-  right: -50%;
-  bottom: -18%;
-  height: 75%;
-  transform: rotateX(68deg);
+  left: -70%;
+  right: -70%;
+  bottom: -14%;
+  height: 70%;
+  transform: rotateX(70deg);
   transform-origin: center bottom;
   background-image:
-    linear-gradient(to right, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.22) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0) 88%);
-  animation: floor-scroll 3.6s linear infinite;
+    linear-gradient(to right, rgba(214, 198, 165, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(214, 198, 165, 0.14) 1px, transparent 1px);
+  background-size: 64px 56px;
+  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 82%);
+  animation: corridor-rush 2.8s linear infinite;
 }
 
-.battle-stage-bg[data-mode="boss"] .perspective-floor {
+.arcade-arena[data-mode="boss"] .corridor-floor {
   background-image:
-    linear-gradient(to right, rgba(251, 113, 133, 0.26) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(251, 113, 133, 0.26) 1px, transparent 1px);
-  animation-duration: 2.2s;
+    linear-gradient(to right, rgba(239, 68, 68, 0.2) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 68, 68, 0.24) 1px, transparent 1px);
+  animation-duration: 1.5s;
 }
 
-@keyframes floor-scroll {
+@keyframes corridor-rush {
   from {
     background-position: 0 0;
   }
   to {
-    background-position: 0 48px;
+    background-position: 0 56px;
   }
 }
 
-/* ドット絵用（将来のPNGスプライト差し替え時もシャープに表示） */
-.pixel-art {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+/* 地平線の薄い光帯 */
+.horizon-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(214, 198, 165, 0.25), transparent);
+  pointer-events: none;
 }
 
-/* 演出アニメーション */
-@keyframes enemy-idle {
+.arcade-arena[data-mode="boss"] .horizon-glow {
+  background: linear-gradient(90deg, transparent, rgba(248, 113, 113, 0.45), transparent);
+}
+
+/* 中央の薄い集中円（単語の背後の気配） */
+.target-halo {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(244, 241, 234, 0.08) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.arcade-arena[data-mode="boss"] .target-halo {
+  width: 310px;
+  height: 310px;
+  background: radial-gradient(circle, rgba(220, 38, 38, 0.26) 0%, transparent 70%);
+}
+
+/* 残り時間ピンチ時の微振動 */
+@keyframes word-tremble {
   0%,
   100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-@keyframes enemy-hit {
-  0% {
-    transform: translateX(0) scale(1);
-    filter: brightness(2.8);
+    transform: translate3d(0, 0, 0);
   }
   25% {
-    transform: translateX(10px) scale(0.94);
-    filter: brightness(2.2);
+    transform: translate3d(-1.5px, 1px, 0);
   }
-  55% {
-    transform: translateX(-8px) scale(0.92);
-    filter: brightness(1.4);
+  50% {
+    transform: translate3d(1.5px, -1px, 0);
+  }
+  75% {
+    transform: translate3d(-1px, -1.5px, 0);
+  }
+}
+
+/* 正解時：一刀両断っぽい斬撃・散り */
+@keyframes word-slashed {
+  0% {
+    opacity: 1;
+    transform: scale(1.06);
+    filter: brightness(2.5);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.12) skewX(-6deg);
+    filter: brightness(1.8);
   }
   100% {
-    transform: translateX(0) scale(0.65);
     opacity: 0;
+    transform: scale(1.24) translateY(-10px) skewX(-12deg);
+    filter: blur(4px);
+  }
+}
+
+/* 不正解・時間切れ：単語が手前へ激突 */
+@keyframes word-impact {
+  0% {
+    transform: scale(1.05);
     filter: brightness(1);
   }
-}
-
-@keyframes enemy-lunge {
-  0% {
-    transform: translateY(0) scale(1);
-  }
-  35% {
-    transform: translateY(-10px) scale(0.94);
-  }
-  65% {
-    transform: translateY(28px) scale(1.22);
+  45% {
+    transform: scale(1.52);
+    color: #fca5a5;
+    filter: brightness(1.5);
   }
   100% {
-    transform: translateY(0) scale(1);
+    transform: scale(1.18);
+    opacity: 0.35;
   }
 }
 
-@keyframes screen-shake {
+@keyframes katana-slash {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) scaleX(0);
+  }
+  20% {
+    opacity: 1;
+    transform: rotate(-18deg) scaleX(1.08);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-18deg) scaleX(1.2) scaleY(0.25);
+  }
+}
+
+@keyframes arena-shake {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
   }
   15% {
-    transform: translate3d(-8px, 4px, 0);
+    transform: translate3d(-10px, 5px, 0);
   }
   35% {
-    transform: translate3d(8px, -5px, 0);
+    transform: translate3d(9px, -6px, 0);
   }
   55% {
-    transform: translate3d(-6px, -3px, 0);
+    transform: translate3d(-7px, -3px, 0);
   }
   75% {
     transform: translate3d(5px, 4px, 0);
   }
 }
 
-@keyframes slash-sweep {
+@keyframes flash-out {
   0% {
-    opacity: 0;
-    transform: rotate(-28deg) scaleX(0.1) translateX(-40px);
-  }
-  25% {
-    opacity: 1;
-    transform: rotate(-28deg) scaleX(1.1) translateX(0);
-  }
-  100% {
-    opacity: 0;
-    transform: rotate(-28deg) scaleX(1.25) translateX(48px);
-  }
-}
-
-@keyframes flash-fade {
-  0% {
-    opacity: 0.72;
+    opacity: 0.65;
   }
   100% {
     opacity: 0;
   }
 }
 
-.animate-enemy-idle {
-  animation: enemy-idle 2.4s ease-in-out infinite;
+.animate-word-tremble {
+  animation: word-tremble 0.14s linear infinite;
 }
 
-.animate-enemy-hit {
-  animation: enemy-hit 0.36s ease-out forwards;
+.animate-word-slashed {
+  animation: word-slashed 0.34s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
-.animate-enemy-lunge {
-  animation: enemy-lunge 0.38s ease-in-out;
+.animate-word-impact {
+  animation: word-impact 0.38s ease-out forwards;
 }
 
-.animate-screen-shake {
-  animation: screen-shake 0.32s ease-out;
+.animate-katana-slash {
+  animation: katana-slash 0.28s ease-out forwards;
 }
 
-.animate-slash-sweep {
-  animation: slash-sweep 0.28s ease-out forwards;
+.animate-arena-shake {
+  animation: arena-shake 0.32s ease-out;
 }
 
-.animate-flash-fade {
-  animation: flash-fade 0.28s ease-out forwards;
+.animate-flash-out {
+  animation: flash-out 0.26s ease-out forwards;
+}
+
+/* ドット絵差し替え用 */
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 }
