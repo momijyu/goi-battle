@@ -15,11 +15,15 @@ dist-ssr/
 .env.*
 !.env.example
 
-# Data pipeline raw dictionaries (large SQLite DBs etc.)
+# Data pipeline raw dictionaries & large intermediates
 data_pipeline/raw/*.db
 data_pipeline/raw/*.sqlite
 data_pipeline/raw/*.sqlite3
 data_pipeline/raw/*.db-*
+data_pipeline/raw/*.gz
+data_pipeline/work/01_candidates.jsonl
+data_pipeline/work/02_scored.jsonl
+data_pipeline/work/03_drafts.jsonl
 data_pipeline/work/03_drafts_cache.jsonl
 
 # Python

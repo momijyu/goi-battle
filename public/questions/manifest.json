@@ -1,9 +1,9 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.1-dev",
-  "generatedAt": "2026-12-24T13:55:00Z",
+  "datasetVersion": "2026.12.2",
+  "generatedAt": "2026-12-24T08:50:09.882792Z",
   "licenseNotices": [
-    "プロトタイプ用ダミー問題データ（source.kind = manual）。WordNet 抽出データへ差し替え予定。"
+    "Japanese WordNet (wn-ja v1.1) - Copyright (c) 2009-2011 NICT / Bond et al."
   ],
   "difficulties": {
     "normal": {
@@ -15,9 +15,12 @@
           "stageId": "normal_s1",
           "order": 1,
           "title": "日常の基本語彙",
-          "description": "普段の会話や仕事でよく使う10語を攻略",
+          "description": "普段の会話や仕事でよく使う基本語を攻略",
           "questionCount": 11,
-          "allowedTypes": ["meaning", "relation"],
+          "allowedTypes": [
+            "meaning",
+            "relation"
+          ],
           "bossEnemyId": "slime_king"
         }
       ]
@@ -31,9 +34,12 @@
           "stageId": "hard_s1",
           "order": 1,
           "title": "評論文・硬質語彙",
-          "description": "手ごわい硬質表現10語に挑戦",
+          "description": "手ごわい硬質表現に挑戦",
           "questionCount": 11,
-          "allowedTypes": ["meaning", "relation"],
+          "allowedTypes": [
+            "meaning",
+            "relation"
+          ],
           "bossEnemyId": "golem_sage"
         }
       ]

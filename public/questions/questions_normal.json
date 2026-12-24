@@ -1,11 +1,10 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.1-dev",
+  "datasetVersion": "2026.12.2",
   "difficulty": "normal",
   "questions": [
     {
       "id": "n_mean_0001",
-      "type": "meaning",
       "difficulty": "normal",
       "stageId": "normal_s1",
       "role": "normal",
@@ -14,43 +13,38 @@
       "reading": "かつあい",
       "prompt": "「割愛」の意味はどれ？",
       "choices": [
-        { "id": "a", "text": "惜しみながら省くこと" },
-        { "id": "b", "text": "すべて漏れなく集めること" },
-        { "id": "c", "text": "疑いや不安を取り除くこと" },
-        { "id": "d", "text": "原因をはっきり確かめること" }
+        {
+          "id": "a",
+          "text": "惜しみながら省くこと"
+        },
+        {
+          "id": "b",
+          "text": "すべて漏れなく集めること"
+        },
+        {
+          "id": "c",
+          "text": "疑いや不安を取り除くこと"
+        },
+        {
+          "id": "d",
+          "text": "原因をはっきり確かめること"
+        }
       ],
       "answerId": "a",
       "explanation": "大切なものでも事情により思い切って省くこと。",
       "timeLimitMs": 11000,
-      "tags": ["ビジネス", "意味当て"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
-    },
-    {
-      "id": "n_rel_0001",
-      "type": "relation",
-      "relationType": "synonym",
-      "difficulty": "normal",
-      "stageId": "normal_s1",
-      "role": "normal",
-      "pos": "v",
-      "targetWord": "把握",
-      "reading": "はあく",
-      "prompt": "「把握」と意味が最も近い語はどれ？",
-      "choices": [
-        { "id": "a", "text": "理解", "reading": "りかい" },
-        { "id": "b", "text": "放棄", "reading": "ほうき" },
-        { "id": "c", "text": "否定", "reading": "ひてい" },
-        { "id": "d", "text": "遅延", "reading": "ちえん" }
+      "tags": [
+        "ビジネス",
+        "意味当て"
       ],
-      "answerId": "a",
-      "explanation": "物事の内容や状況をしっかりと捉えて理解すること。",
-      "timeLimitMs": 8000,
-      "tags": ["ビジネス", "類義語"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
     },
     {
       "id": "n_mean_0002",
-      "type": "meaning",
       "difficulty": "normal",
       "stageId": "normal_s1",
       "role": "normal",
@@ -59,43 +53,39 @@
       "reading": "もうら",
       "prompt": "「網羅」の意味はどれ？",
       "choices": [
-        { "id": "a", "text": "漏れなくすべて集めること" },
-        { "id": "b", "text": "不要な部分を削ること" },
-        { "id": "c", "text": "別の案に差し替えること" },
-        { "id": "d", "text": "急いで結論を出すこと" }
+        {
+          "id": "a",
+          "text": "漏れなくすべて集めること"
+        },
+        {
+          "id": "b",
+          "text": "不要な部分を削ること"
+        },
+        {
+          "id": "c",
+          "text": "別の案に差し替えること"
+        },
+        {
+          "id": "d",
+          "text": "急いで結論を出すこと"
+        }
       ],
       "answerId": "a",
       "explanation": "網を張るように、該当するものをすべて取り入れること。",
       "timeLimitMs": 11000,
-      "tags": ["ビジネス", "意味当て"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
-    },
-    {
-      "id": "n_rel_0002",
-      "type": "relation",
-      "relationType": "antonym",
-      "difficulty": "normal",
-      "stageId": "normal_s1",
-      "role": "normal",
-      "pos": "a",
-      "targetWord": "妥当",
-      "reading": "だとう",
-      "prompt": "「妥当」の対義語に近い語はどれ？",
-      "choices": [
-        { "id": "a", "text": "不当", "reading": "ふとう" },
-        { "id": "b", "text": "適切", "reading": "てきせつ" },
-        { "id": "c", "text": "正確", "reading": "せいかく" },
-        { "id": "d", "text": "穏当", "reading": "おんとう" }
+      "tags": [
+        "ビジネス",
+        "意味当て"
       ],
-      "answerId": "a",
-      "explanation": "「妥当」は理にかなうこと。反対は「不当」。",
-      "timeLimitMs": 8000,
-      "tags": ["対義語"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "02629793-v",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
     },
     {
       "id": "n_mean_0003",
-      "type": "meaning",
       "difficulty": "normal",
       "stageId": "normal_s1",
       "role": "normal",
@@ -104,20 +94,39 @@
       "reading": "けねん",
       "prompt": "「懸念」の意味はどれ？",
       "choices": [
-        { "id": "a", "text": "気がかりに思い心配すること" },
-        { "id": "b", "text": "期待して楽しみにすること" },
-        { "id": "c", "text": "過去に感謝すること" },
-        { "id": "d", "text": "深く納得して賛成すること" }
+        {
+          "id": "a",
+          "text": "気がかりに思い心配すること"
+        },
+        {
+          "id": "b",
+          "text": "期待して楽しみにすること"
+        },
+        {
+          "id": "c",
+          "text": "過去に感謝すること"
+        },
+        {
+          "id": "d",
+          "text": "深く納得して賛成すること"
+        }
       ],
       "answerId": "a",
       "explanation": "先行きや問題点を心配し、心に引っかけること。",
       "timeLimitMs": 11000,
-      "tags": ["ニュース", "意味当て"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
+      "tags": [
+        "ニュース",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "07524242-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
     },
     {
       "id": "n_mean_0004",
-      "type": "meaning",
       "difficulty": "normal",
       "stageId": "normal_s1",
       "role": "normal",
@@ -126,43 +135,39 @@
       "reading": "かんけつ",
       "prompt": "「簡潔」の意味はどれ？",
       "choices": [
-        { "id": "a", "text": "手短ではっきりしていること" },
-        { "id": "b", "text": "細かくて複雑なこと" },
-        { "id": "c", "text": "あいまいで分かりにくいこと" },
-        { "id": "d", "text": "長々と丁寧なこと" }
+        {
+          "id": "a",
+          "text": "手短ではっきりしていること"
+        },
+        {
+          "id": "b",
+          "text": "細かくて複雑なこと"
+        },
+        {
+          "id": "c",
+          "text": "あいまいで分かりにくいこと"
+        },
+        {
+          "id": "d",
+          "text": "長々と丁寧なこと"
+        }
       ],
       "answerId": "a",
       "explanation": "無駄がなく、短く分かりやすい表現を指す。",
       "timeLimitMs": 10000,
-      "tags": ["日常", "意味当て"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
-    },
-    {
-      "id": "n_rel_0003",
-      "type": "relation",
-      "relationType": "synonym",
-      "difficulty": "normal",
-      "stageId": "normal_s1",
-      "role": "normal",
-      "pos": "v",
-      "targetWord": "推進",
-      "reading": "すいしん",
-      "prompt": "「推進」と意味が最も近い語はどれ？",
-      "choices": [
-        { "id": "a", "text": "促進", "reading": "そくしん" },
-        { "id": "b", "text": "停止", "reading": "ていし" },
-        { "id": "c", "text": "後退", "reading": "こうたい" },
-        { "id": "d", "text": "保留", "reading": "ほりゅう" }
+      "tags": [
+        "日常",
+        "意味当て"
       ],
-      "answerId": "a",
-      "explanation": "物事を前へ推し進めること。「促進」が近い。",
-      "timeLimitMs": 8000,
-      "tags": ["ビジネス", "類義語"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00547641-a",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
     },
     {
       "id": "n_mean_0005",
-      "type": "meaning",
       "difficulty": "normal",
       "stageId": "normal_s1",
       "role": "normal",
@@ -171,43 +176,966 @@
       "reading": "ふっしょく",
       "prompt": "「払拭」の意味はどれ？",
       "choices": [
-        { "id": "a", "text": "不安や疑いを取り除くこと" },
-        { "id": "b", "text": "問題を一時的に先延ばすこと" },
-        { "id": "c", "text": "意見の違いを広げること" },
-        { "id": "d", "text": "実績を広く知らせること" }
+        {
+          "id": "a",
+          "text": "不安や疑いを取り除くこと"
+        },
+        {
+          "id": "b",
+          "text": "問題を一時的に先延ばすこと"
+        },
+        {
+          "id": "c",
+          "text": "意見の違いを広げること"
+        },
+        {
+          "id": "d",
+          "text": "実績を広く知らせること"
+        }
       ],
       "answerId": "a",
       "explanation": "ほこりを払いぬぐうように、悪い印象や不安を消すこと。",
       "timeLimitMs": 11000,
-      "tags": ["ニュース", "意味当て"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
+      "tags": [
+        "ニュース",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "01392918-v",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
     },
     {
-      "id": "n_rel_0004",
-      "type": "relation",
-      "relationType": "antonym",
+      "id": "n_mean_0007",
       "difficulty": "normal",
       "stageId": "normal_s1",
       "role": "normal",
       "pos": "v",
+      "targetWord": "模索",
+      "reading": "もさく",
+      "prompt": "「模索」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "手がかりを探し求めること"
+        },
+        {
+          "id": "b",
+          "text": "決まった手順をそのまま守ること"
+        },
+        {
+          "id": "c",
+          "text": "結果を早々に諦めること"
+        },
+        {
+          "id": "d",
+          "text": "他人の案を丸写しすること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "暗い所で探るように、解決策を手探りで探すこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "ニュース",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "01314738-v",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0008",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "妥協",
+      "reading": "だきょう",
+      "prompt": "「妥協」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "双方が譲り合って折れ合うこと"
+        },
+        {
+          "id": "b",
+          "text": "自分の意見だけを通すこと"
+        },
+        {
+          "id": "c",
+          "text": "話し合いを打ち切ること"
+        },
+        {
+          "id": "d",
+          "text": "相手にすべて任せること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "対立する立場が互いに少しずつ譲ってまとめること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "日常",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "07179342-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0009",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "迅速",
+      "reading": "じんそく",
+      "prompt": "「迅速」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "とても素早く的確なこと"
+        },
+        {
+          "id": "b",
+          "text": "ゆっくり慎重に進むこと"
+        },
+        {
+          "id": "c",
+          "text": "気分次第で遅れること"
+        },
+        {
+          "id": "d",
+          "text": "力を抜いて流すこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "手際よく極めて速く物事を処理するさま。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ビジネス",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00979697-a",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0010",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "抑制",
+      "reading": "よくせい",
+      "prompt": "「抑制」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "勢いや感情を抑え止めること"
+        },
+        {
+          "id": "b",
+          "text": "勢いをさらにあおること"
+        },
+        {
+          "id": "c",
+          "text": "自由に任せて放っておくこと"
+        },
+        {
+          "id": "d",
+          "text": "成果を広く褒めること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "行き過ぎないように押さえつけてコントロールすること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ニュース",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "01145359-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0011",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "顕著",
+      "reading": "けんちょ",
+      "prompt": "「顕著」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "誰の目にもはっきり目立つこと"
+        },
+        {
+          "id": "b",
+          "text": "わずかで気づきにくいこと"
+        },
+        {
+          "id": "c",
+          "text": "少しずつ隠れていくこと"
+        },
+        {
+          "id": "d",
+          "text": "一時的に紛れていること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "違いや傾向が明らかに表れているさま。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "ニュース",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "02163602-a",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0012",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "定着",
+      "reading": "ていちゃく",
+      "prompt": "「定着」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "広く浸透し根づくこと"
+        },
+        {
+          "id": "b",
+          "text": "すぐに消えてなくなること"
+        },
+        {
+          "id": "c",
+          "text": "あちこち移り変わること"
+        },
+        {
+          "id": "d",
+          "text": "表面だけ真似すること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "新しい習慣や考えが安定して根づくこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "日常",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00415398-v",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0013",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "抜本",
+      "reading": "ばっぽん",
+      "prompt": "「抜本」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "根本から改め直すさま"
+        },
+        {
+          "id": "b",
+          "text": "表面だけ軽く直すさま"
+        },
+        {
+          "id": "c",
+          "text": "先延ばしにして様子を見るさま"
+        },
+        {
+          "id": "d",
+          "text": "以前のまま据え置くさま"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "物事の大本（根）を引き抜くように根本から変えること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "ニュース",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0001",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "把握",
+      "reading": "はあく",
+      "prompt": "「把握」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "理解",
+          "reading": "りかい"
+        },
+        {
+          "id": "b",
+          "text": "放棄",
+          "reading": "ほうき"
+        },
+        {
+          "id": "c",
+          "text": "否定",
+          "reading": "ひてい"
+        },
+        {
+          "id": "d",
+          "text": "遅延",
+          "reading": "ちえん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "状況や内容をしっかり捉えて理解すること。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ビジネス",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "05805475-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0003",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "推進",
+      "reading": "すいしん",
+      "prompt": "「推進」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "促進",
+          "reading": "そくしん"
+        },
+        {
+          "id": "b",
+          "text": "停止",
+          "reading": "ていし"
+        },
+        {
+          "id": "c",
+          "text": "後退",
+          "reading": "こうたい"
+        },
+        {
+          "id": "d",
+          "text": "保留",
+          "reading": "ほりゅう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "物事を前へ推し進めること。「促進」が近い。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ビジネス",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00045250-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0006",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "遂行",
+      "reading": "すいこう",
+      "prompt": "「遂行」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "実行",
+          "reading": "じっこう"
+        },
+        {
+          "id": "b",
+          "text": "撤回",
+          "reading": "てっかい"
+        },
+        {
+          "id": "c",
+          "text": "中断",
+          "reading": "ちゅうだん"
+        },
+        {
+          "id": "d",
+          "text": "見送り",
+          "reading": "みおくり"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "任務や計画を最後までやり遂げること。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ビジネス",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "01127379-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0007",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "是正",
+      "reading": "ぜせい",
+      "prompt": "「是正」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "修正",
+          "reading": "しゅうせい"
+        },
+        {
+          "id": "b",
+          "text": "放置",
+          "reading": "ほうち"
+        },
+        {
+          "id": "c",
+          "text": "黙認",
+          "reading": "もくにん"
+        },
+        {
+          "id": "d",
+          "text": "悪化",
+          "reading": "あっか"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "誤りや不備を正しい状態に改めること。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ニュース",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00258854-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0008",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "着手",
+      "reading": "ちゃくしゅ",
+      "prompt": "「着手」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "開始",
+          "reading": "かいし"
+        },
+        {
+          "id": "b",
+          "text": "終了",
+          "reading": "しゅうりょう"
+        },
+        {
+          "id": "c",
+          "text": "延期",
+          "reading": "えんき"
+        },
+        {
+          "id": "d",
+          "text": "断念",
+          "reading": "だんねん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "仕事や作業に実際に取りかかること。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ビジネス",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00235435-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0009",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "維持",
+      "reading": "いじ",
+      "prompt": "「維持」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "継続",
+          "reading": "けいぞく"
+        },
+        {
+          "id": "b",
+          "text": "廃止",
+          "reading": "はいし"
+        },
+        {
+          "id": "c",
+          "text": "破棄",
+          "reading": "はき"
+        },
+        {
+          "id": "d",
+          "text": "変更",
+          "reading": "へんこう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "今の状態や水準をそのまま保ち続けること。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "日常",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00819024-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0010",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "兆候",
+      "reading": "ちょうこう",
+      "prompt": "「兆候」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "きざし",
+          "reading": "きざし"
+        },
+        {
+          "id": "b",
+          "text": "結末",
+          "reading": "けつまつ"
+        },
+        {
+          "id": "c",
+          "text": "原因",
+          "reading": "げんいん"
+        },
+        {
+          "id": "d",
+          "text": "対策",
+          "reading": "たいさく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "これから起こる事柄の前触れやサイン。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ニュース",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "07286014-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0002",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "妥当",
+      "reading": "だとう",
+      "prompt": "「妥当」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "不当",
+          "reading": "ふとう"
+        },
+        {
+          "id": "b",
+          "text": "適切",
+          "reading": "てきせつ"
+        },
+        {
+          "id": "c",
+          "text": "正確",
+          "reading": "せいかく"
+        },
+        {
+          "id": "d",
+          "text": "穏当",
+          "reading": "おんとう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「妥当」は理にかなうこと。反対は「不当」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "対義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "01943406-a",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0004",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
       "targetWord": "緩和",
       "reading": "かんわ",
       "prompt": "「緩和」の対義語に近い語はどれ？",
       "choices": [
-        { "id": "a", "text": "強化", "reading": "きょうか" },
-        { "id": "b", "text": "軽減", "reading": "けいげん" },
-        { "id": "c", "text": "維持", "reading": "いじ" },
-        { "id": "d", "text": "放置", "reading": "ほうち" }
+        {
+          "id": "a",
+          "text": "強化",
+          "reading": "きょうか"
+        },
+        {
+          "id": "b",
+          "text": "軽減",
+          "reading": "けいげん"
+        },
+        {
+          "id": "c",
+          "text": "維持",
+          "reading": "いじ"
+        },
+        {
+          "id": "d",
+          "text": "放置",
+          "reading": "ほうち"
+        }
       ],
       "answerId": "a",
-      "explanation": "厳しさや痛みを和らげるのが「緩和」。反対は「強化」。",
+      "explanation": "厳しさや規制を和らげる「緩和」の反対は「強化」。",
       "timeLimitMs": 8000,
-      "tags": ["ニュース", "対義語"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
+      "tags": [
+        "ニュース",
+        "対義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00354884-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0011",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "積極",
+      "reading": "せっきょく",
+      "prompt": "「積極」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "消極",
+          "reading": "しょうきょく"
+        },
+        {
+          "id": "b",
+          "text": "活発",
+          "reading": "かっぱつ"
+        },
+        {
+          "id": "c",
+          "text": "前向き",
+          "reading": "まえむき"
+        },
+        {
+          "id": "d",
+          "text": "大胆",
+          "reading": "だいたん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "自ら進んで行う「積極」の反対は「消極」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "日常",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0012",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "増加",
+      "reading": "ぞうか",
+      "prompt": "「増加」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "減少",
+          "reading": "げんしょう"
+        },
+        {
+          "id": "b",
+          "text": "上昇",
+          "reading": "じょうしょう"
+        },
+        {
+          "id": "c",
+          "text": "蓄積",
+          "reading": "ちくせき"
+        },
+        {
+          "id": "d",
+          "text": "維持",
+          "reading": "いじ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "数や量が増える「増加」の反対は「減少」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "日常",
+        "対義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "13497135-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0013",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "肯定",
+      "reading": "こうてい",
+      "prompt": "「肯定」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "否定",
+          "reading": "ひてい"
+        },
+        {
+          "id": "b",
+          "text": "同意",
+          "reading": "どうい"
+        },
+        {
+          "id": "c",
+          "text": "賛成",
+          "reading": "さんせい"
+        },
+        {
+          "id": "d",
+          "text": "承認",
+          "reading": "しょうにん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "正しいと認める「肯定」の反対は「否定」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "日常",
+        "対義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00817311-v",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0014",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "拡大",
+      "reading": "かくだい",
+      "prompt": "「拡大」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "縮小",
+          "reading": "しゅくしょう"
+        },
+        {
+          "id": "b",
+          "text": "拡張",
+          "reading": "かくちょう"
+        },
+        {
+          "id": "c",
+          "text": "延長",
+          "reading": "えんちょう"
+        },
+        {
+          "id": "d",
+          "text": "維持",
+          "reading": "いじ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "規模や範囲を広げる「拡大」の反対は「縮小」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ビジネス",
+        "対義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00367768-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0015",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "抽象",
+      "reading": "ちゅうしょう",
+      "prompt": "「抽象」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "具体",
+          "reading": "ぐたい"
+        },
+        {
+          "id": "b",
+          "text": "概念",
+          "reading": "がいねん"
+        },
+        {
+          "id": "c",
+          "text": "理想",
+          "reading": "りそう"
+        },
+        {
+          "id": "d",
+          "text": "典型",
+          "reading": "てんけい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "漠然と取り出した「抽象」の反対は「具体」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "対義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "05780104-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
     },
     {
       "id": "n_mean_0006",
-      "type": "meaning",
       "difficulty": "normal",
       "stageId": "normal_s1",
       "role": "boss",
@@ -216,21 +1144,38 @@
       "reading": "ばってき",
       "prompt": "「抜擢」の意味はどれ？",
       "choices": [
-        { "id": "a", "text": "多くの人から選び出すこと" },
-        { "id": "b", "text": "全員を平等に扱うこと" },
-        { "id": "c", "text": "規則を厳しく守らせること" },
-        { "id": "d", "text": "古いやり方を続けること" }
+        {
+          "id": "a",
+          "text": "多くの人から選び出すこと"
+        },
+        {
+          "id": "b",
+          "text": "全員を平等に扱うこと"
+        },
+        {
+          "id": "c",
+          "text": "規則を厳しく守らせること"
+        },
+        {
+          "id": "d",
+          "text": "古いやり方を続けること"
+        }
       ],
       "answerId": "a",
       "explanation": "大勢の中から能力のある人を特別に選んで起用すること。",
       "timeLimitMs": 10000,
-      "tags": ["ボス", "意味当て"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
+      "tags": [
+        "ボス",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
     },
     {
       "id": "n_rel_0005",
-      "type": "relation",
-      "relationType": "synonym",
       "difficulty": "normal",
       "stageId": "normal_s1",
       "role": "boss",
@@ -239,16 +1184,128 @@
       "reading": "とうしゅう",
       "prompt": "「踏襲」と意味が最も近い語はどれ？",
       "choices": [
-        { "id": "a", "text": "継承", "reading": "けいしょう" },
-        { "id": "b", "text": "廃止", "reading": "はいし" },
-        { "id": "c", "text": "改革", "reading": "かいかく" },
-        { "id": "d", "text": "中断", "reading": "ちゅうだん" }
+        {
+          "id": "a",
+          "text": "継承",
+          "reading": "けいしょう"
+        },
+        {
+          "id": "b",
+          "text": "廃止",
+          "reading": "はいし"
+        },
+        {
+          "id": "c",
+          "text": "改革",
+          "reading": "かいかく"
+        },
+        {
+          "id": "d",
+          "text": "中断",
+          "reading": "ちゅうだん"
+        }
       ],
       "answerId": "a",
       "explanation": "前例やこれまでのやり方をそのまま受け継ぐこと。",
       "timeLimitMs": 8000,
-      "tags": ["ボス", "類義語"],
-      "source": { "kind": "manual", "rewrittenBy": "human" }
+      "tags": [
+        "ボス",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00150776-v",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_mean_0014",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "刷新",
+      "reading": "さっしん",
+      "prompt": "「刷新」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "古いものを改めて新しくすること"
+        },
+        {
+          "id": "b",
+          "text": "現状をそのまま守ること"
+        },
+        {
+          "id": "c",
+          "text": "欠点を隠してやり過ごすこと"
+        },
+        {
+          "id": "d",
+          "text": "計画を途中で中止すること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "これまでのやり方や体制を一新してよくすること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ボス",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "01248852-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0016",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "牽引",
+      "reading": "けんいん",
+      "prompt": "「牽引」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "先導",
+          "reading": "せんどう"
+        },
+        {
+          "id": "b",
+          "text": "追従",
+          "reading": "ついじゅう"
+        },
+        {
+          "id": "c",
+          "text": "傍観",
+          "reading": "ぼうかん"
+        },
+        {
+          "id": "d",
+          "text": "妨害",
+          "reading": "ぼうがい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "全体を引っ張って前へ導いていくこと。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ボス",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "01256417-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
     }
   ]
 }

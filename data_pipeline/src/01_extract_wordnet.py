@@ -11,6 +11,8 @@ from pathlib import Path
 
 # ひらがな・カタカナ・長音・漢字のみ（2〜8文字）を候補語とする
 VALID_LEMMA_RE = re.compile(r"^[ぁ-んァ-ヶー一-龠々]{2,8}$")
+# 動詞句・説明句（例: 「統治すること」「本から学ぶ」）を弾く簡易フィルタ
+PHRASE_NOISE_RE = re.compile(r"(こと|もの|から|ため|ように|について|として|にする|になる)$")
 # あまりに抽象的な上位概念（例: 「物」「行為」）から兄弟語を集めない上限
 MAX_CHILDREN_PER_HYPERNYM = 80
 TARGET_POS = ("n", "v", "a", "r")
@@ -21,12 +23,16 @@ def normalize_lemma(text: str) -> str:
 
 
 def is_valid_lemma(lemma: str) -> bool:
-    return bool(VALID_LEMMA_RE.match(lemma))
+    return bool(VALID_LEMMA_RE.match(lemma)) and not bool(PHRASE_NOISE_RE.search(lemma))
 
 
 def has_surface_overlap(a: str, b: str) -> bool:
-    """表記が片方に含まれるだけの自明・重複ペア（例: 削減 / 大幅削減）を除外。"""
-    return a == b or a in b or b in a
+    """表記が片方に含まれるだけの自明・重複ペアや長音揺れ（シナゴグ/シナゴーグ）を除外。"""
+    if a == b or a in b or b in a:
+        return True
+    a_no_long = a.replace("ー", "")
+    b_no_long = b.replace("ー", "")
+    return a_no_long == b_no_long
 
 
 def inspect_db(db_path: Path) -> None:

@@ -64,10 +64,17 @@ export function getQuestionWaveKey(q: Question): QuestionWaveKey {
   return q.relationType === "synonym" ? "synonym" : "antonym";
 }
 
+const NORMAL_WAVE_QUOTAS: { key: Exclude<QuestionWaveKey, "boss">; count: number }[] = [
+  { key: "meaning", count: 5 },
+  { key: "synonym", count: 2 },
+  { key: "antonym", count: 2 },
+  { key: "fill_blank", count: 0 },
+];
+
 /**
- * ステージ用に「意味 → 類義語 → 対義語 → （穴埋め） → ボス」の順で問題を並べ、
+ * ステージ用に「意味5 → 類義語2 → 対義語2 → ボス2」の配分で問題を並べ、
  * 各グループ内と選択肢順序をシャッフルする（判定は choice.id のためズレない）。
- * 10問 (5-2-2-1) でも将来の 15問 (5-5-5) でも同じ関数でそのまま動く。
+ * 1ステージに20〜30問以上の予備があっても配分が崩れず、残りは誤答時の差し替えプールになる。
  */
 export function buildStageSession(
   questions: Question[],
@@ -77,7 +84,11 @@ export function buildStageSession(
   const normals = pool.filter((q) => q.role !== "boss");
   const bosses = shuffleArray(pool.filter((q) => q.role === "boss"));
 
-  const byWave = {
+  // ボスは最大2問（2撃で撃破する山場）。1問しかないステージでもそのまま動く。
+  const selectedBosses = bosses.slice(0, Math.min(2, bosses.length, stage.questionCount));
+  const neededNormals = Math.max(0, stage.questionCount - selectedBosses.length);
+
+  const byWave: Record<Exclude<QuestionWaveKey, "boss">, Question[]> = {
     meaning: shuffleArray(normals.filter((q) => q.type === "meaning")),
     synonym: shuffleArray(
       normals.filter((q) => q.type === "relation" && q.relationType === "synonym"),
@@ -88,19 +99,39 @@ export function buildStageSession(
     fill_blank: shuffleArray(normals.filter((q) => q.type === "fill_blank")),
   };
 
-  const orderedNormals = [
-    ...byWave.meaning,
-    ...byWave.synonym,
-    ...byWave.antonym,
-    ...byWave.fill_blank,
+  const pickedByWave: Record<Exclude<QuestionWaveKey, "boss">, Question[]> = {
+    meaning: [],
+    synonym: [],
+    antonym: [],
+    fill_blank: [],
+  };
+
+  let remainingNeeded = neededNormals;
+  for (const { key, count } of NORMAL_WAVE_QUOTAS) {
+    if (remainingNeeded <= 0) break;
+    const take = Math.min(count, byWave[key].length, remainingNeeded);
+    pickedByWave[key].push(...byWave[key].slice(0, take));
+    remainingNeeded -= take;
+  }
+
+  // 配分で足りない分があれば他グループの未使用問題で埋める
+  if (remainingNeeded > 0) {
+    for (const { key } of NORMAL_WAVE_QUOTAS) {
+      if (remainingNeeded <= 0) break;
+      const already = pickedByWave[key].length;
+      const extras = byWave[key].slice(already, already + remainingNeeded);
+      pickedByWave[key].push(...extras);
+      remainingNeeded -= extras.length;
+    }
+  }
+
+  const ordered = [
+    ...pickedByWave.meaning,
+    ...pickedByWave.synonym,
+    ...pickedByWave.antonym,
+    ...pickedByWave.fill_blank,
+    ...selectedBosses,
   ];
-
-  // ボスは最大2問（2撃で撃破する山場）。1問しかないステージでもそのまま動く。
-  const selectedBosses = bosses.slice(0, Math.min(2, bosses.length, stage.questionCount));
-  const neededNormals = Math.max(0, stage.questionCount - selectedBosses.length);
-  const selectedNormals = orderedNormals.slice(0, neededNormals);
-
-  const ordered = [...selectedNormals, ...selectedBosses];
 
   return ordered.map((q) => ({
     ...q,
