@@ -471,9 +471,9 @@ export function BattleScreen({
             <button
               type="button"
               onClick={onExit}
-              className="px-2.5 py-1 text-xs font-bold border border-slate-600 bg-slate-900/80 text-slate-300 hover:text-white hover:border-slate-400 rounded cursor-pointer"
+              className="game-btn-ghost px-2.5 py-1 text-xs font-black cursor-pointer"
             >
-              ← 戻る
+              やめる
             </button>
             <div className="min-w-0">
               <div className="text-[10px] font-bold tracking-wider text-sky-300 uppercase">
@@ -657,17 +657,17 @@ export function BattleScreen({
           )}
         </div>
 
-        {/* 4択（下端に張り付けず、お題のすぐ下に配置） */}
+        {/* 4択（筐体キーキャップ風・押し込みの手触り＋高コントラスト） */}
         <div className="w-full">
           {phase === "feedback" ? (
             <button
               type="button"
               onClick={handleSkipFeedback}
-              className="w-full text-left border-2 border-rose-400/80 bg-slate-950/95 p-4 rounded-md cursor-pointer active:scale-[0.99]"
+              className="w-full text-left border-2 border-rose-500 bg-slate-950/95 p-4 rounded-[3px] shadow-[0_4px_0_#881337] cursor-pointer active:translate-y-[3px] active:shadow-[0_1px_0_#881337]"
             >
-              <div className="flex items-center justify-between gap-2 mb-1">
+              <div className="flex items-center justify-between gap-2 mb-1.5">
                 <span className="text-xs font-black tracking-wider text-rose-400">
-                  {lastOutcome?.kind === "timeout" ? "時間切れ" : "不正解"} — 正解は
+                  {lastOutcome?.kind === "timeout" ? "時間切れ" : "不正解"}
                 </span>
                 <span className="text-[11px] font-bold text-slate-400">タップ / Enter で次へ</span>
               </div>
@@ -678,7 +678,7 @@ export function BattleScreen({
                     （{currentQuestion.reading}）
                   </span>
                 )}
-                <span className="mx-2 text-slate-500">→</span>
+                <span className="mx-2 text-slate-500">＝</span>
                 {correctChoice?.text}
                 {correctChoice?.reading && (
                   <span className="ml-1 text-xs font-semibold text-emerald-200/80">
@@ -689,22 +689,21 @@ export function BattleScreen({
               <p className="text-sm text-slate-200 leading-relaxed">{currentQuestion.explanation}</p>
             </button>
           ) : (
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2.5">
               {currentQuestion.choices.map((choice, idx) => {
                 const isSelected = selectedChoiceId === choice.id;
                 const isAnswer = choice.id === currentQuestion.answerId;
-                let stateClass =
-                  "border-slate-600 bg-slate-900/95 hover:border-sky-400 hover:bg-slate-800/95 text-slate-100";
+                let stateClass = "game-key";
 
                 if (phase === "attack_anim" && isAnswer) {
-                  stateClass = "border-cyan-300 bg-cyan-950/90 text-white";
+                  stateClass = "game-key game-key-correct";
                 } else if (phase === "enemy_attack_anim") {
                   if (isAnswer) {
-                    stateClass = "border-emerald-400 bg-emerald-950/90 text-emerald-100";
+                    stateClass = "game-key game-key-correct";
                   } else if (isSelected) {
-                    stateClass = "border-rose-500 bg-rose-950/90 text-rose-100";
+                    stateClass = "game-key game-key-wrong";
                   } else {
-                    stateClass = "border-slate-800 bg-slate-950/60 text-slate-500";
+                    stateClass = "game-key game-key-dim";
                   }
                 }
 
@@ -714,12 +713,12 @@ export function BattleScreen({
                     type="button"
                     disabled={phase !== "question" || paused}
                     onClick={() => handleAnswer(choice.id)}
-                    className={`w-full min-h-[50px] px-3.5 py-2.5 flex items-center gap-3 text-left border-2 rounded-md transition-colors cursor-pointer active:scale-[0.99] disabled:cursor-default ${stateClass}`}
+                    className={`w-full min-h-[52px] px-3 py-2 flex items-center gap-3 text-left cursor-pointer disabled:cursor-default ${stateClass}`}
                   >
-                    <span className="shrink-0 w-7 h-7 flex items-center justify-center rounded bg-slate-800 border border-slate-600 text-xs font-black text-sky-300 tabular-nums">
+                    <span className="game-key-cap shrink-0 w-7 h-7 flex items-center justify-center text-xs font-black tabular-nums">
                       {idx + 1}
                     </span>
-                    <span className="text-[15px] sm:text-base font-bold leading-snug">
+                    <span className="text-[15px] sm:text-base font-black tracking-wide leading-snug">
                       {choice.text}
                     </span>
                   </button>
@@ -770,7 +769,7 @@ export function BattleScreen({
                 lastTickRef.current = performance.now();
                 setPaused(false);
               }}
-              className="w-full py-2.5 font-black bg-sky-500 hover:bg-sky-400 text-slate-950 rounded cursor-pointer"
+              className="game-btn-primary w-full py-2.5 font-black cursor-pointer"
             >
               再開する
             </button>

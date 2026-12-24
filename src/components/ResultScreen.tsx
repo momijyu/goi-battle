@@ -104,20 +104,20 @@ export function ResultScreen({
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row gap-2.5">
+        <div className="flex flex-col sm:flex-row gap-3">
           <button
             type="button"
             onClick={onRetry}
-            className="flex-1 py-3 font-black bg-sky-500 hover:bg-sky-400 text-slate-950 rounded cursor-pointer"
+            className="game-btn-primary flex-1 py-3 font-black cursor-pointer"
           >
             もう一度挑戦
           </button>
           <button
             type="button"
             onClick={onBackToStages}
-            className="flex-1 py-3 font-black border-2 border-slate-500 hover:border-slate-300 text-slate-100 rounded cursor-pointer"
+            className="game-btn-ghost flex-1 py-3 font-black cursor-pointer"
           >
-            ステージ選択へ
+            ステージ選択
           </button>
         </div>
       </div>
