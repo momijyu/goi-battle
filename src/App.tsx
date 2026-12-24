@@ -155,7 +155,7 @@ export function App() {
                     </div>
                     <div
                       className={`text-xs font-bold ${
-                        isHard ? "text-rose-950/80" : "text-sky-950/80"
+                        isHard ? "text-rose-200/80" : "text-sky-200/80"
                       }`}
                     >
                       {isHard ? "評論文・硬質語彙（10〜13秒）" : "日常・仕事の基本語（8〜11秒）"}
@@ -208,28 +208,30 @@ export function App() {
                     type="button"
                     disabled={isLoading}
                     onClick={() => void startStage(screen.difficulty, stage)}
-                    className="game-key w-full p-4 text-left cursor-pointer disabled:opacity-60"
+                    className={`w-full p-4 text-left cursor-pointer disabled:opacity-60 ${
+                      screen.difficulty === "hard" ? "game-btn-danger" : "game-btn-primary"
+                    }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-xs font-black text-slate-600">
+                      <span className="text-xs font-black text-slate-300">
                         ステージ {stage.order}
                       </span>
                       {prog?.cleared && (
-                        <span className="px-2 py-0.5 text-[10px] font-black bg-emerald-600 text-white rounded-[2px]">
+                        <span className="px-2 py-0.5 text-[10px] font-black bg-emerald-500/20 border border-emerald-400 text-emerald-200 rounded-[2px]">
                           クリア済
                         </span>
                       )}
                     </div>
-                    <div className="text-xl font-black text-slate-900 mb-1">{stage.title}</div>
-                    <div className="text-xs font-bold text-slate-600 mb-2">{stage.description}</div>
-                    <div className="flex items-center justify-between text-[11px] font-black text-slate-700">
+                    <div className="text-xl font-black text-white mb-1">{stage.title}</div>
+                    <div className="text-xs font-bold text-slate-200/80 mb-2">{stage.description}</div>
+                    <div className="flex items-center justify-between text-[11px] font-black text-slate-200/90">
                       <span>{stage.questionCount}問（通常9 + ボス1）/ ライフ3</span>
                       {prog ? (
-                        <span className="text-amber-700 tabular-nums">
+                        <span className="text-amber-300 tabular-nums">
                           最高 {prog.bestScore.toLocaleString()}
                         </span>
                       ) : (
-                        <span className="text-sky-700">
+                        <span className={screen.difficulty === "hard" ? "text-rose-200" : "text-sky-200"}>
                           {isLoading ? "読込中..." : "挑戦する"}
                         </span>
                       )}

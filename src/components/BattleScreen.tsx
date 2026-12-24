@@ -544,13 +544,15 @@ export function BattleScreen({
             />
           </div>
 
+          {/* 種別バッジ（敵の頭に被らないよう少し上に配置） */}
+          <span
+            className={`absolute top-1 sm:top-2 z-20 px-2.5 py-0.5 text-[10px] font-black tracking-[0.2em] rounded backdrop-blur-[2px] pointer-events-none ${waveMeta.badgeClass}`}
+          >
+            {isBoss ? `BOSS・${typeBadge}` : typeBadge}
+          </span>
+
           {/* お題（敵に重ねて迫ってくる表示） */}
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
-            <span
-              className={`mb-1.5 px-2.5 py-0.5 text-[10px] font-black tracking-[0.2em] rounded backdrop-blur-[2px] ${waveMeta.badgeClass}`}
-            >
-              {isBoss ? `BOSS・${typeBadge}` : typeBadge}
-            </span>
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center pt-5 pointer-events-none">
 
             <div className={isDanger && phase === "question" ? "animate-word-tremble" : ""}>
               {currentQuestion.type === "fill_blank" ? (
@@ -663,30 +665,33 @@ export function BattleScreen({
             <button
               type="button"
               onClick={handleSkipFeedback}
-              className="w-full text-left border-2 border-rose-500 bg-slate-950/95 p-4 rounded-[3px] shadow-[0_4px_0_#881337] cursor-pointer active:translate-y-[3px] active:shadow-[0_1px_0_#881337]"
+              className="w-full text-left border-2 border-rose-500/80 bg-[#1a0b12]/95 p-4 rounded-[3px] shadow-[inset_0_1px_0_rgba(254,205,211,0.22),0_4px_0_#4c0519] cursor-pointer active:translate-y-[3px] active:shadow-[0_1px_0_#4c0519]"
             >
-              <div className="flex items-center justify-between gap-2 mb-1.5">
-                <span className="text-xs font-black tracking-wider text-rose-400">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-xs font-black tracking-wider text-rose-300">
                   {lastOutcome?.kind === "timeout" ? "時間切れ" : "不正解"}
                 </span>
                 <span className="text-[11px] font-bold text-slate-400">タップ / Enter で次へ</span>
               </div>
-              <div className="text-base sm:text-lg font-black text-emerald-300 mb-1">
+              <div className="text-base font-black text-white leading-snug">
                 {currentQuestion.targetWord}
                 {currentQuestion.reading && (
                   <span className="ml-1.5 text-xs font-bold text-slate-300">
                     （{currentQuestion.reading}）
                   </span>
                 )}
-                <span className="mx-2 text-slate-500">＝</span>
-                {correctChoice?.text}
+              </div>
+              <div className="text-sm sm:text-base font-black text-emerald-300 mt-0.5 mb-1.5 leading-snug">
+                正解：{correctChoice?.text}
                 {correctChoice?.reading && (
                   <span className="ml-1 text-xs font-semibold text-emerald-200/80">
                     （{correctChoice.reading}）
                   </span>
                 )}
               </div>
-              <p className="text-sm text-slate-200 leading-relaxed">{currentQuestion.explanation}</p>
+              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                {currentQuestion.explanation}
+              </p>
             </button>
           ) : (
             <div className="flex flex-col gap-2.5">
