@@ -2,7 +2,7 @@ interface EnemySpriteProps {
   index: number;
   isBoss: boolean;
   bossEnemyId: string;
-  animState: "idle" | "hit" | "lunge";
+  animState: "idle" | "hit" | "damaged" | "lunge";
 }
 
 interface PixelPalette {
@@ -141,9 +141,11 @@ export function EnemySprite({ index, isBoss, bossEnemyId, animState }: EnemySpri
   const animClass =
     animState === "hit"
       ? "animate-enemy-hit"
-      : animState === "lunge"
-        ? "animate-enemy-lunge"
-        : "animate-enemy-idle";
+      : animState === "damaged"
+        ? "animate-enemy-damaged"
+        : animState === "lunge"
+          ? "animate-enemy-lunge"
+          : "animate-enemy-idle";
 
   return (
     <div className="flex flex-col items-center gap-1 select-none">

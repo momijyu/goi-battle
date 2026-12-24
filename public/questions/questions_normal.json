@@ -226,6 +226,29 @@
       "timeLimitMs": 10000,
       "tags": ["ボス", "意味当て"],
       "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_rel_0005",
+      "type": "relation",
+      "relationType": "synonym",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "boss",
+      "pos": "v",
+      "targetWord": "踏襲",
+      "reading": "とうしゅう",
+      "prompt": "「踏襲」と意味が最も近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "継承", "reading": "けいしょう" },
+        { "id": "b", "text": "廃止", "reading": "はいし" },
+        { "id": "c", "text": "改革", "reading": "かいかく" },
+        { "id": "d", "text": "中断", "reading": "ちゅうだん" }
+      ],
+      "answerId": "a",
+      "explanation": "前例やこれまでのやり方をそのまま受け継ぐこと。",
+      "timeLimitMs": 8000,
+      "tags": ["ボス", "類義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
     }
   ]
 }

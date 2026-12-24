@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   getQuestionTimeLimitMs,
   getQuestionWaveKey,
+  pickReplacementQuestion,
+  reshuffleQuestionChoices,
   type QuestionWaveKey,
 } from "../lib/questions";
 import { recordMistake } from "../lib/storage";
@@ -12,6 +14,7 @@ import { EnemySprite } from "./EnemySprite";
 export const MAX_LIVES = 3;
 const FEEDBACK_AUTO_MS = 1900;
 const CUTIN_AUTO_MS = 1150;
+const HITSTOP_MS = 50;
 const ATTACK_ANIM_MS = 480;
 const ENEMY_ANIM_MS = 400;
 const INPUT_GUARD_MS = 200;
@@ -83,6 +86,8 @@ export interface BattleOutcome {
   score: number;
   maxCombo: number;
   correctCount: number;
+  defeatedCount: number;
+  enemyTotal: number;
   livesLeft: number;
   mistakes: { question: Question; reason: "wrong" | "timeout" }[];
 }
@@ -92,6 +97,7 @@ interface BattleScreenProps {
   difficultyLabel: string;
   defaultTimeLimitMs: number;
   questions: Question[];
+  stagePool: Question[];
   onFinish: (outcome: BattleOutcome) => void;
   onExit: () => void;
 }
@@ -101,28 +107,37 @@ export function BattleScreen({
   difficultyLabel,
   defaultTimeLimitMs,
   questions,
+  stagePool,
   onFinish,
   onExit,
 }: BattleScreenProps) {
-  const [index, setIndex] = useState(0);
+  const [queue, setQueue] = useState<Question[]>(() => questions);
+  const [attemptSeq, setAttemptSeq] = useState(0);
+  const [isRetryTurn, setIsRetryTurn] = useState(false);
   const [phase, setPhase] = useState<BattlePhase>("cutin");
   const [lives, setLives] = useState(MAX_LIVES);
   const [score, setScore] = useState(0);
+  const [displayScore, setDisplayScore] = useState(0);
+  const [scoreBumpKey, setScoreBumpKey] = useState(0);
   const [combo, setCombo] = useState(0);
   const [selectedChoiceId, setSelectedChoiceId] = useState<string | null>(null);
   const [lastOutcome, setLastOutcome] = useState<{
     kind: "correct" | "wrong" | "timeout";
     gain?: number;
     critical?: boolean;
+    speedTier?: "normal" | "fast" | "godspeed";
+    comboAtHit?: number;
+    bossDefeated?: boolean;
   } | null>(null);
   const [remainingMs, setRemainingMs] = useState(() =>
     questions[0] ? getQuestionTimeLimitMs(questions[0], defaultTimeLimitMs) : defaultTimeLimitMs,
   );
   const [paused, setPaused] = useState(false);
   const [flashKind, setFlashKind] = useState<"hit" | "damage" | null>(null);
+  const [hitstop, setHitstop] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
 
-  const currentQuestion = questions[index];
+  const currentQuestion = queue[0];
   const timeLimitMs = currentQuestion
     ? getQuestionTimeLimitMs(currentQuestion, defaultTimeLimitMs)
     : defaultTimeLimitMs;
@@ -136,9 +151,13 @@ export function BattleScreen({
   const timersRef = useRef<number[]>([]);
   const livesRef = useRef(MAX_LIVES);
   const scoreRef = useRef(0);
+  const displayScoreRef = useRef(0);
   const comboRef = useRef(0);
   const maxComboRef = useRef(0);
   const correctRef = useRef(0);
+  const defeatedNormalRef = useRef(0);
+  const usedIdsRef = useRef<Set<string>>(new Set(questions.map((q) => q.id)));
+  const queueRef = useRef<Question[]>(questions);
   const mistakesRef = useRef<{ question: Question; reason: "wrong" | "timeout" }[]>([]);
 
   const clearScheduledTimers = useCallback(() => {
@@ -160,6 +179,29 @@ export function BattleScreen({
   useEffect(() => {
     return () => clearScheduledTimers();
   }, [clearScheduledTimers]);
+
+  // スコアのカウントアップ表示（増えた手応えを出す）
+  useEffect(() => {
+    const startVal = displayScoreRef.current;
+    const diff = score - startVal;
+    if (diff === 0) return;
+    const duration = 260;
+    const startTime = performance.now();
+    let rafId = 0;
+
+    const step = (now: number) => {
+      const t = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const val = Math.round(startVal + diff * eased);
+      displayScoreRef.current = val;
+      setDisplayScore(val);
+      if (t < 1) {
+        rafId = window.requestAnimationFrame(step);
+      }
+    };
+    rafId = window.requestAnimationFrame(step);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [score]);
 
   // 開始時の最初のカットイン
   useEffect(() => {
@@ -187,52 +229,94 @@ export function BattleScreen({
   const finishBattle = useCallback(
     (cleared: boolean) => {
       clearScheduledTimers();
+      const normalTotalCount = questions.filter((q) => q.role !== "boss").length;
+      const hasBossInStage = questions.some((q) => q.role === "boss");
+      const totalEnemies = normalTotalCount + (hasBossInStage ? 1 : 0);
+      const defeated = cleared ? totalEnemies : defeatedNormalRef.current;
       onFinish({
         cleared,
         score: scoreRef.current,
         maxCombo: maxComboRef.current,
         correctCount: correctRef.current,
+        defeatedCount: defeated,
+        enemyTotal: totalEnemies,
         livesLeft: livesRef.current,
         mistakes: mistakesRef.current,
       });
     },
-    [clearScheduledTimers, onFinish],
+    [clearScheduledTimers, onFinish, questions],
   );
 
-  const advanceNext = useCallback(() => {
-    clearScheduledTimers();
-    if (livesRef.current <= 0) {
-      finishBattle(false);
-      return;
-    }
-    const nextIdx = index + 1;
-    if (nextIdx >= questions.length) {
-      finishBattle(true);
-      return;
-    }
-    const prevWave = getQuestionWaveKey(questions[index]);
-    const nextWave = getQuestionWaveKey(questions[nextIdx]);
-    const nextLimit = getQuestionTimeLimitMs(questions[nextIdx], defaultTimeLimitMs);
-    remainingRef.current = nextLimit;
-    lastTickRef.current = performance.now();
-    setIndex(nextIdx);
-    setSelectedChoiceId(null);
-    setLastOutcome(null);
-    setFlashKind(null);
-    setRemainingMs(nextLimit);
+  const advanceNext = useCallback(
+    (wasCorrect: boolean) => {
+      clearScheduledTimers();
+      if (livesRef.current <= 0) {
+        finishBattle(false);
+        return;
+      }
 
-    if (prevWave !== nextWave) {
-      setPhaseSafe("cutin");
-      schedule(() => {
-        if (phaseRef.current === "cutin") {
-          lastTickRef.current = performance.now();
-          setPhaseSafe("question");
+      const prevQueue = queueRef.current;
+      const current = prevQueue[0];
+      if (!current) {
+        finishBattle(true);
+        return;
+      }
+
+      const prevWave = getQuestionWaveKey(current);
+      let nextQueue: Question[];
+
+      if (wasCorrect) {
+        // 正解して倒したときだけ次へ進む
+        nextQueue = prevQueue.slice(1);
+        if (nextQueue.length === 0) {
+          finishBattle(true);
+          return;
         }
-      }, CUTIN_AUTO_MS);
-    } else {
-      setPhaseSafe("question");
-    }
-  }, [clearScheduledTimers, defaultTimeLimitMs, finishBattle, index, questions, schedule, setPhaseSafe]);
+      } else {
+        // 誤答・時間切れ時は同じ敵（進行位置）に留まり、別問題へ差し替える
+        const replacement = pickReplacementQuestion(stagePool, current, usedIdsRef.current);
+        if (replacement) {
+          usedIdsRef.current.add(replacement.id);
+          nextQueue = [replacement, ...prevQueue.slice(1)];
+        } else {
+          // 予備問題がない小規模プールでは、同じ陣の最後尾へ回して別問題から再挑戦
+          const rest = prevQueue.slice(1);
+          const sameWaveEnd = rest.findIndex((q) => getQuestionWaveKey(q) !== prevWave);
+          const insertAt = sameWaveEnd === -1 ? rest.length : sameWaveEnd;
+          const retryCopy = reshuffleQuestionChoices(current);
+          nextQueue = [...rest.slice(0, insertAt), retryCopy, ...rest.slice(insertAt)];
+        }
+      }
+
+      queueRef.current = nextQueue;
+      const nextQuestion = nextQueue[0];
+      const nextWave = getQuestionWaveKey(nextQuestion);
+      const nextLimit = getQuestionTimeLimitMs(nextQuestion, defaultTimeLimitMs);
+      remainingRef.current = nextLimit;
+      lastTickRef.current = performance.now();
+      setQueue(nextQueue);
+      setAttemptSeq((s) => s + 1);
+      setIsRetryTurn(!wasCorrect);
+      setSelectedChoiceId(null);
+      setLastOutcome(null);
+      setFlashKind(null);
+      setHitstop(false);
+      setRemainingMs(nextLimit);
+
+      if (wasCorrect && prevWave !== nextWave) {
+        setPhaseSafe("cutin");
+        schedule(() => {
+          if (phaseRef.current === "cutin") {
+            lastTickRef.current = performance.now();
+            setPhaseSafe("question");
+          }
+        }, CUTIN_AUTO_MS);
+      } else {
+        setPhaseSafe("question");
+      }
+    },
+    [clearScheduledTimers, defaultTimeLimitMs, finishBattle, schedule, setPhaseSafe, stagePool],
+  );
 
   const handleWrongOrTimeout = useCallback(
     (reason: "wrong" | "timeout", choiceId: string | null) => {
@@ -256,7 +340,7 @@ export function BattleScreen({
         setFlashKind(null);
         setPhaseSafe("feedback");
         schedule(() => {
-          advanceNext();
+          advanceNext(false);
         }, FEEDBACK_AUTO_MS);
       }, ENEMY_ANIM_MS);
     },
@@ -276,31 +360,54 @@ export function BattleScreen({
       clearScheduledTimers();
       setPhaseSafe("attack_anim");
       setSelectedChoiceId(choiceId);
-      setFlashKind("hit");
+      setHitstop(true);
 
       const ratio = Math.max(0, Math.min(1, remainingRef.current / timeLimitMs));
       const nextCombo = comboRef.current + 1;
       const nextMaxCombo = Math.max(maxComboRef.current, nextCombo);
-      const critical = ratio >= 0.6;
+      const speedTier: "normal" | "fast" | "godspeed" =
+        ratio >= 0.78 ? "godspeed" : ratio >= 0.6 ? "fast" : "normal";
+      const critical = speedTier !== "normal";
       const speedBonus = Math.round(ratio * 150);
-      const comboBonus = Math.min(nextCombo - 1, 10) * 20;
-      const bossBonus = currentQuestion.role === "boss" ? 200 : 0;
-      const gain = (100 + speedBonus + comboBonus + bossBonus) * (critical ? 2 : 1);
+      const comboBonus = Math.min(nextCombo - 1, 10) * 25;
+      const bossBonus = currentQuestion.role === "boss" ? 250 : 0;
+      const tierMult = speedTier === "godspeed" ? 2.5 : speedTier === "fast" ? 2 : 1;
+      const gain = Math.round((100 + speedBonus + comboBonus + bossBonus) * tierMult);
 
       comboRef.current = nextCombo;
       maxComboRef.current = nextMaxCombo;
       correctRef.current += 1;
+      if (currentQuestion.role !== "boss") {
+        defeatedNormalRef.current += 1;
+      }
       scoreRef.current += gain;
+
+      const nextBossRemaining = queueRef.current.filter((q) => q.role === "boss").length;
+      const bossDefeated = currentQuestion.role === "boss" && nextBossRemaining <= 1;
 
       setCombo(nextCombo);
       setScore(scoreRef.current);
-      setLastOutcome({ kind: "correct", gain, critical });
-      setBurstKey((k) => k + 1);
+      setScoreBumpKey((k) => k + 1);
+      setLastOutcome({
+        kind: "correct",
+        gain,
+        critical,
+        speedTier,
+        comboAtHit: nextCombo,
+        bossDefeated,
+      });
+
+      // 極短ヒットストップ（50ms）後にフラッシュ＋花火バーストを解放
+      schedule(() => {
+        setHitstop(false);
+        setFlashKind("hit");
+        setBurstKey((k) => k + 1);
+      }, HITSTOP_MS);
 
       schedule(() => {
         setFlashKind(null);
-        advanceNext();
-      }, ATTACK_ANIM_MS);
+        advanceNext(true);
+      }, (bossDefeated ? ATTACK_ANIM_MS + 140 : ATTACK_ANIM_MS) + HITSTOP_MS);
     },
     [
       advanceNext,
@@ -316,7 +423,7 @@ export function BattleScreen({
   const handleSkipFeedback = useCallback(() => {
     if (phaseRef.current !== "feedback") return;
     if (performance.now() - phaseEnteredAtRef.current < INPUT_GUARD_MS) return;
-    advanceNext();
+    advanceNext(false);
   }, [advanceNext]);
 
   const handleSkipCutin = useCallback(() => {
@@ -350,7 +457,7 @@ export function BattleScreen({
 
     rafId = window.requestAnimationFrame(tick);
     return () => window.cancelAnimationFrame(rafId);
-  }, [handleWrongOrTimeout, index, paused, phase]);
+  }, [currentQuestion, handleWrongOrTimeout, paused, phase]);
 
   // キーボード操作（1〜4キー / テンキー / Enter・Spaceで解説スキップ）
   useEffect(() => {
@@ -409,12 +516,45 @@ export function BattleScreen({
   const warningRatio = Math.max(0, Math.min(1, remainingMs / TIMER_WARNING_MS));
   const isDanger = showWarningTimer;
   const isBoss = currentQuestion.role === "boss";
+  const normalTotal = questions.filter((q) => q.role !== "boss").length;
+  const bossHpMax = questions.filter((q) => q.role === "boss").length;
+  const enemyTotal = normalTotal + (bossHpMax > 0 ? 1 : 0);
+  const bossRemainingBeforeHit = queue.filter((q) => q.role === "boss").length;
+  const bossHpDisplay =
+    isBoss && phase === "attack_anim" && !hitstop
+      ? Math.max(0, bossRemainingBeforeHit - 1)
+      : bossRemainingBeforeHit;
+
+  // 正解して倒した数だけ進める（誤答・時間切れでは同じ敵のまま）
+  const baseDefeated = isBoss ? normalTotal : Math.min(normalTotal, defeatedNormalRef.current);
+  const defeatedCount =
+    phase === "attack_anim" && !hitstop
+      ? isBoss
+        ? bossHpDisplay === 0
+          ? enemyTotal
+          : normalTotal
+        : Math.min(enemyTotal, baseDefeated + 1)
+      : baseDefeated;
+  const currentEnemyNum = Math.min(
+    enemyTotal,
+    defeatedCount +
+      (phase === "attack_anim" && !hitstop && (!isBoss || bossHpDisplay === 0) ? 0 : 1),
+  );
+  const remainingEnemies = Math.max(0, enemyTotal - defeatedCount);
+  const enemySlotIndex = isBoss ? normalTotal : defeatedNormalRef.current;
+  const inZone = combo >= 5;
   const waveKey = getQuestionWaveKey(currentQuestion);
   const waveMeta = WAVE_META[waveKey];
   const correctChoice = currentQuestion.choices.find((c) => c.id === currentQuestion.answerId);
 
   const enemyAnimState =
-    phase === "attack_anim" ? "hit" : phase === "enemy_attack_anim" ? "lunge" : "idle";
+    phase === "attack_anim"
+      ? isBoss && bossRemainingBeforeHit > 1
+        ? "damaged"
+        : "hit"
+      : phase === "enemy_attack_anim"
+        ? "lunge"
+        : "idle";
 
   // 単語が奥から手前へ迫るスケール（2乗寄りカーブで終盤ほどグッと迫る）
   const approachScale = 0.62 + Math.pow(elapsed, 1.3) * 0.62;
@@ -433,7 +573,9 @@ export function BattleScreen({
   // その陣の何問目か（カットイン用）
   const waveQuestionsCount = questions.filter((q) => getQuestionWaveKey(q) === waveKey).length;
   const cutinSubText = isBoss
-    ? `${typeBadge} / ${waveMeta.sub}`
+    ? bossHpMax >= 2
+      ? `${bossHpMax}撃で撃破 / ${waveMeta.sub}`
+      : `${typeBadge} / ${waveMeta.sub}`
     : `${waveQuestionsCount}問連続 / ${waveMeta.sub}`;
 
   const wordLen = currentQuestion.targetWord.length;
@@ -455,6 +597,7 @@ export function BattleScreen({
       }`}
       data-mode={isBoss ? "boss" : "normal"}
       data-wave={waveKey}
+      data-zone={inZone ? "true" : "false"}
     >
       {/* 擬似3D背景グリッド */}
       <div className="perspective-floor-wrap" aria-hidden="true">
@@ -486,8 +629,21 @@ export function BattleScreen({
               <div className="text-[10px] font-bold tracking-wider text-sky-300 uppercase">
                 {difficultyLabel} / {stage.title}
               </div>
-              <div className="text-sm font-black tabular-nums">
-                {index + 1} <span className="text-slate-400 font-semibold">/ {questions.length}</span>
+              <div className="text-sm font-black tabular-nums flex items-baseline gap-1.5">
+                {remainingEnemies === 0 ? (
+                  <span className="text-yellow-300">{enemyTotal}体 撃破!</span>
+                ) : isBoss ? (
+                  <span className="text-rose-300">最終 {currentEnemyNum} / {enemyTotal} 体目</span>
+                ) : (
+                  <>
+                    <span>
+                      {defeatedCount} <span className="text-slate-400 font-semibold">/ {enemyTotal} 体</span>
+                    </span>
+                    <span className="text-[10px] font-bold text-slate-400">
+                      (あと{remainingEnemies})
+                    </span>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -507,47 +663,106 @@ export function BattleScreen({
               ))}
             </div>
             <div className="text-right tabular-nums leading-tight">
-              <div className="text-xs font-black text-amber-300">{score.toLocaleString()}</div>
-              <div className="text-[10px] font-bold text-slate-300">
-                {combo > 0 ? `${combo} COMBO` : "0 COMBO"}
+              <div
+                key={scoreBumpKey}
+                className={`text-sm font-black text-amber-300 ${scoreBumpKey > 0 ? "animate-hud-bump" : ""}`}
+              >
+                {displayScore.toLocaleString()}
+              </div>
+              <div
+                className={`text-[10px] font-black tracking-wider ${
+                  inZone
+                    ? "text-yellow-300 animate-pulse"
+                    : combo >= 3
+                      ? "text-sky-300"
+                      : "text-slate-300"
+                }`}
+              >
+                {inZone ? `ZONE ×${combo}` : combo > 0 ? `${combo} COMBO` : "0 COMBO"}
               </div>
             </div>
           </div>
         </div>
 
-        {/* 進行ゲージ（10問分・陣ごとに色分けして全体の流れを可視化） */}
+        {/* 進行ゲージ（敵10体分：通常9体＋ボス1体＝計10マス、ボス枠はHP2で半分→全点灯） */}
         <div className="w-full flex gap-1 mt-2" aria-hidden="true">
-          {questions.map((q, idx) => {
-            const qWave = WAVE_META[getQuestionWaveKey(q)];
-            return (
-              <div
-                key={q.id}
-                className={`h-1.5 flex-1 rounded-sm ${
-                  idx < index
-                    ? qWave.pipDoneClass
-                    : idx === index
-                      ? `${qWave.pipActiveClass} ring-1 ring-white/80`
-                      : q.role === "boss"
-                        ? "bg-rose-950"
+          {questions
+            .filter((q) => q.role !== "boss")
+            .map((q, idx) => {
+              const qWave = WAVE_META[getQuestionWaveKey(q)];
+              return (
+                <div
+                  key={q.id}
+                  className={`h-1.5 flex-1 rounded-sm ${
+                    idx < defeatedCount
+                      ? qWave.pipDoneClass
+                      : idx === defeatedCount && !isBoss
+                        ? `${qWave.pipActiveClass} ring-1 ring-white/80`
                         : "bg-slate-800/90"
-                }`}
+                  }`}
+                />
+              );
+            })}
+          {bossHpMax > 0 && (
+            <div
+              className={`h-1.5 flex-[1.5] rounded-sm overflow-hidden bg-rose-950 ${
+                isBoss ? "ring-1 ring-rose-300/90" : ""
+              }`}
+            >
+              <div
+                className="h-full bg-rose-400 transition-all duration-200"
+                style={{
+                  width: `${
+                    bossHpMax > 0 ? ((bossHpMax - bossHpDisplay) / bossHpMax) * 100 : 0
+                  }%`,
+                }}
               />
-            );
-          })}
+            </div>
+          )}
         </div>
       </header>
 
       {/* 敵＋お題（重ね表示）と4択を画面中央寄りにまとめる */}
       <main className="relative z-10 flex-1 w-full max-w-2xl mx-auto px-3 pb-6 flex flex-col items-center justify-center select-none">
+        {/* ボスHPバー（通常フローに置いて頭上バッジと重ならないようにする） */}
+        {isBoss && bossHpMax >= 2 && (
+          <div className="mb-1.5 flex items-center gap-2 pointer-events-none">
+            <span className="text-[11px] font-black tracking-widest text-rose-300 drop-shadow">
+              BOSS HP
+            </span>
+            <div className="flex gap-1.5">
+              {Array.from({ length: bossHpMax }).map((_, i) => (
+                <span
+                  key={i}
+                  className={`block w-12 h-2.5 border rounded-[2px] transition-all duration-200 ${
+                    i < bossHpDisplay
+                      ? "bg-gradient-to-r from-rose-500 to-amber-300 border-rose-200 shadow-[0_0_8px_rgba(244,63,94,0.75)]"
+                      : "bg-slate-950/80 border-slate-700"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* 敵にお題を重ねたバトルステージ */}
         <div className="relative w-full h-[210px] sm:h-[250px] flex items-center justify-center">
-          {/* 敵スプライト（お題の背後に配置） */}
-          <div className="scale-110 sm:scale-125 opacity-90 flex items-center justify-center">
+          {/* 敵スプライト（倒すまで同じ敵が留まり、ボスはHP2を削り切るまで踏みとどまる） */}
+          <div
+            key={isBoss ? "boss-enemy" : `enemy-slot-${enemySlotIndex}`}
+            className={`scale-110 sm:scale-125 opacity-90 flex items-center justify-center ${
+              phase === "question" &&
+              !isRetryTurn &&
+              !(isBoss && bossRemainingBeforeHit < bossHpMax)
+                ? "animate-enemy-enter"
+                : ""
+            } ${hitstop ? "hitstop-freeze" : ""}`}
+          >
             <EnemySprite
-              index={index}
+              index={enemySlotIndex}
               isBoss={isBoss}
               bossEnemyId={stage.bossEnemyId}
-              animState={enemyAnimState}
+              animState={hitstop ? "idle" : enemyAnimState}
             />
           </div>
 
@@ -585,6 +800,7 @@ export function BattleScreen({
                 </p>
               ) : (
                 <div
+                  key={`word-${attemptSeq}`}
                   className={`font-black tracking-[0.12em] leading-none whitespace-nowrap will-change-transform ${wordSizeClass} ${
                     phase === "attack_anim"
                       ? "animate-word-slashed"
@@ -630,8 +846,8 @@ export function BattleScreen({
             isBoss={isBoss}
           />
 
-          {/* 衝撃波・閃光・クロス斬撃エフェクト */}
-          {phase === "attack_anim" && (
+          {/* 衝撃波・閃光・クロス斬撃エフェクト（ヒットストップ解除と同時に解放） */}
+          {phase === "attack_anim" && !hitstop && (
             <>
               <div
                 className={`pointer-events-none absolute w-48 h-48 rounded-full animate-hit-bloom z-10 ${
@@ -678,24 +894,59 @@ export function BattleScreen({
             </>
           )}
 
-          {/* ダメージ / スコアポップ */}
-          {phase === "attack_anim" && lastOutcome?.kind === "correct" && (
+          {/* 連撃コールアウト（2コンボ以上は敵の左にデカく跳ねさせる） */}
+          {phase === "attack_anim" && !hitstop && (lastOutcome?.comboAtHit ?? 0) >= 2 && (
+            <div className="pointer-events-none absolute top-4 left-2 sm:left-10 text-left animate-combo-pop z-30">
+              <div
+                className={`text-3xl sm:text-4xl font-black italic tabular-nums leading-none ${
+                  (lastOutcome?.comboAtHit ?? 0) >= 5 ? "text-yellow-300" : "text-sky-300"
+                }`}
+                style={{
+                  textShadow:
+                    (lastOutcome?.comboAtHit ?? 0) >= 5
+                      ? "0 0 18px rgba(250,204,21,0.85), 0 3px 0 #713f12"
+                      : "0 0 14px rgba(56,189,248,0.8), 0 3px 0 #0c4a6e",
+                }}
+              >
+                {lastOutcome?.comboAtHit}
+              </div>
+              <div className="text-[10px] font-black tracking-[0.22em] text-white drop-shadow">
+                {(lastOutcome?.comboAtHit ?? 0) >= 5 ? "ZONE!" : "COMBO!"}
+              </div>
+            </div>
+          )}
+
+          {/* ダメージ / スコアポップ（速度別に 快撃 / 電光石火 / 神速） */}
+          {phase === "attack_anim" && !hitstop && lastOutcome?.kind === "correct" && (
             <div className="pointer-events-none absolute top-0 right-2 sm:right-10 text-right animate-score-pop z-30">
-              {(lastOutcome.critical || isBoss) && (
-                <div
-                  className={`text-xs font-black tracking-[0.2em] drop-shadow ${
-                    isBoss ? "text-rose-300" : "text-yellow-300"
-                  }`}
-                >
-                  {isBoss ? "BOSS 撃破!" : "CRITICAL!"}
-                </div>
-              )}
+              <div
+                className={`text-xs font-black tracking-[0.2em] drop-shadow ${
+                  isBoss
+                    ? "text-rose-300"
+                    : lastOutcome.speedTier === "godspeed"
+                      ? "text-yellow-200"
+                      : lastOutcome.speedTier === "fast"
+                        ? "text-amber-300"
+                        : "text-cyan-200"
+                }`}
+              >
+                {isBoss
+                  ? lastOutcome.bossDefeated
+                    ? "BOSS 撃破!"
+                    : `あと ${Math.max(1, bossRemainingBeforeHit - 1)} 撃!`
+                  : lastOutcome.speedTier === "godspeed"
+                    ? "神速!!"
+                    : lastOutcome.speedTier === "fast"
+                      ? "電光石火!"
+                      : "快撃!"}
+              </div>
               <div
                 className="text-3xl sm:text-4xl font-black text-white tabular-nums"
                 style={{
-                  textShadow: lastOutcome.critical
-                    ? "0 0 18px rgba(253,224,71,0.9), 0 3px 0 #713f12"
-                    : "0 0 16px rgba(56,189,248,0.85), 0 3px 0 #0c4a6e",
+                  textShadow:
+                    lastOutcome.speedTier === "godspeed" || lastOutcome.critical
+                      ? "0 0 20px rgba(253,224,71,0.95), 0 3px 0 #713f12"
+                      : "0 0 16px rgba(56,189,248,0.85), 0 3px 0 #0c4a6e",
                 }}
               >
                 +{lastOutcome.gain}
@@ -782,7 +1033,7 @@ export function BattleScreen({
 
                 return (
                   <button
-                    key={choice.id}
+                    key={`${attemptSeq}-${choice.id}`}
                     type="button"
                     disabled={phase !== "question" || paused}
                     onClick={() => handleAnswer(choice.id)}

@@ -226,6 +226,29 @@
       "timeLimitMs": 12000,
       "tags": ["ボス", "意味当て"],
       "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_rel_0005",
+      "type": "relation",
+      "relationType": "synonym",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "逡巡",
+      "reading": "しゅんじゅん",
+      "prompt": "「逡巡」と意味が最も近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "ためらい", "reading": "ためらい" },
+        { "id": "b", "text": "決断", "reading": "けつだん" },
+        { "id": "c", "text": "確信", "reading": "かくしん" },
+        { "id": "d", "text": "強行", "reading": "きょうこう" }
+      ],
+      "answerId": "a",
+      "explanation": "決心できずにぐずぐずためらうこと。",
+      "timeLimitMs": 10000,
+      "tags": ["ボス", "類義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
     }
   ]
 }

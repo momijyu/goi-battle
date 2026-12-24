@@ -18,13 +18,21 @@ import type { Difficulty, Manifest, Question, StageMeta } from "./types/question
 type Screen =
   | { kind: "home" }
   | { kind: "stages"; difficulty: Difficulty }
-  | { kind: "battle"; difficulty: Difficulty; stage: StageMeta; questions: Question[] }
+  | {
+      kind: "battle";
+      difficulty: Difficulty;
+      stage: StageMeta;
+      questions: Question[];
+      stagePool: Question[];
+    }
   | {
       kind: "result";
       difficulty: Difficulty;
       stage: StageMeta;
       outcome: BattleOutcome;
       progress: StageProgress;
+      isNewBestScore: boolean;
+      isNewBestCombo: boolean;
     };
 
 export function App() {
@@ -57,11 +65,12 @@ export function App() {
     setLoadingStageId(stage.stageId);
     try {
       const qFile = await loadQuestionsForDifficulty(manifest, difficulty);
+      const stagePool = qFile.questions.filter((q) => q.stageId === stage.stageId);
       const session = buildStageSession(qFile.questions, stage);
       if (session.length === 0) {
         throw new Error(`ステージ ${stage.stageId} の問題が見つかりません`);
       }
-      setScreen({ kind: "battle", difficulty, stage, questions: session });
+      setScreen({ kind: "battle", difficulty, stage, questions: session, stagePool });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "問題データの読み込みに失敗しました");
     } finally {
@@ -77,11 +86,15 @@ export function App() {
         difficultyLabel={diffMeta.label}
         defaultTimeLimitMs={diffMeta.defaultTimeLimitMs}
         questions={screen.questions}
+        stagePool={screen.stagePool}
         onExit={() => {
           refreshLocalMeta();
           setScreen({ kind: "stages", difficulty: screen.difficulty });
         }}
         onFinish={(outcome) => {
+          const prev = loadStageProgress()[screen.stage.stageId];
+          const isNewBestScore = outcome.score > (prev?.bestScore ?? 0);
+          const isNewBestCombo = outcome.maxCombo > (prev?.bestCombo ?? 0);
           const progress = saveStageResult(
             screen.stage.stageId,
             outcome.cleared,
@@ -95,6 +108,8 @@ export function App() {
             stage: screen.stage,
             outcome,
             progress,
+            isNewBestScore,
+            isNewBestCombo,
           });
         }}
       />
@@ -109,6 +124,8 @@ export function App() {
         difficultyLabel={diffMeta.label}
         outcome={screen.outcome}
         progress={screen.progress}
+        isNewBestScore={screen.isNewBestScore}
+        isNewBestCombo={screen.isNewBestCombo}
         onRetry={() => void startStage(screen.difficulty, screen.stage)}
         onBackToStages={() => setScreen({ kind: "stages", difficulty: screen.difficulty })}
       />
@@ -224,7 +241,7 @@ export function App() {
                     <div className="text-xl font-black text-white mb-1">{stage.title}</div>
                     <div className="text-xs font-bold text-slate-200/80 mb-2">{stage.description}</div>
                     <div className="flex items-center justify-between text-[11px] font-black text-slate-200/90">
-                      <span>{stage.questionCount}問（通常9 + ボス1）/ ライフ3</span>
+                      <span>敵10体撃破 / ライフ3</span>
                       {prog ? (
                         <span className="text-amber-300 tabular-nums">
                           最高 {prog.bestScore.toLocaleString()}

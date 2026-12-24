@@ -16,7 +16,7 @@
           "order": 1,
           "title": "日常の基本語彙",
           "description": "普段の会話や仕事でよく使う10語を攻略",
-          "questionCount": 10,
+          "questionCount": 11,
           "allowedTypes": ["meaning", "relation"],
           "bossEnemyId": "slime_king"
         }
@@ -32,7 +32,7 @@
           "order": 1,
           "title": "評論文・硬質語彙",
           "description": "手ごわい硬質表現10語に挑戦",
-          "questionCount": 10,
+          "questionCount": 11,
           "allowedTypes": ["meaning", "relation"],
           "bossEnemyId": "golem_sage"
         }

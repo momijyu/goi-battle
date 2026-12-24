@@ -95,18 +95,41 @@ export function buildStageSession(
     ...byWave.fill_blank,
   ];
 
-  const neededNormals = Math.max(0, stage.questionCount - (bosses.length > 0 ? 1 : 0));
+  // ボスは最大2問（2撃で撃破する山場）。1問しかないステージでもそのまま動く。
+  const selectedBosses = bosses.slice(0, Math.min(2, bosses.length, stage.questionCount));
+  const neededNormals = Math.max(0, stage.questionCount - selectedBosses.length);
   const selectedNormals = orderedNormals.slice(0, neededNormals);
-  const selectedBoss = bosses[0];
 
-  const ordered = selectedBoss
-    ? [...selectedNormals, selectedBoss]
-    : orderedNormals.slice(0, stage.questionCount);
+  const ordered = [...selectedNormals, ...selectedBosses];
 
   return ordered.map((q) => ({
     ...q,
     choices: shuffleArray(q.choices) as Question["choices"],
   }));
+}
+
+export function pickReplacementQuestion(
+  pool: readonly Question[],
+  currentQuestion: Question,
+  usedIds: ReadonlySet<string>,
+): Question | null {
+  const wave = getQuestionWaveKey(currentQuestion);
+  const candidates = pool.filter(
+    (q) => q.id !== currentQuestion.id && !usedIds.has(q.id) && getQuestionWaveKey(q) === wave,
+  );
+  if (candidates.length === 0) return null;
+  const picked = candidates[Math.floor(Math.random() * candidates.length)];
+  return {
+    ...picked,
+    choices: shuffleArray(picked.choices) as Question["choices"],
+  };
+}
+
+export function reshuffleQuestionChoices(question: Question): Question {
+  return {
+    ...question,
+    choices: shuffleArray(question.choices) as Question["choices"],
+  };
 }
 
 export function getQuestionTimeLimitMs(

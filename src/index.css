@@ -666,3 +666,171 @@
 .animate-hit-bloom {
   animation: hit-bloom 0.34s ease-out forwards;
 }
+
+/* 5コンボ以上のゾーン状態（床が加速し、周囲が熱を帯びる） */
+.battle-stage-bg[data-zone="true"] .perspective-floor {
+  animation-duration: 1.45s;
+}
+
+.battle-stage-bg[data-zone="true"] {
+  box-shadow: inset 0 0 84px rgba(250, 204, 21, 0.2);
+}
+
+/* 次の敵が奥から飛び込んでくる登場演出 */
+@keyframes enemy-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.32) translateY(-16px);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-enemy-enter {
+  animation: enemy-enter 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* コンボ数ポップ（敵のすぐ左に跳ねる） */
+@keyframes combo-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.45) rotate(-8deg);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.28) rotate(-4deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1) rotate(-3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08) translateY(-16px) rotate(-2deg);
+  }
+}
+
+.animate-combo-pop {
+  animation: combo-pop 0.56s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* スコア数字の跳ね上がり */
+@keyframes hud-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.32);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-hud-bump {
+  animation: hud-bump 0.28s ease-out;
+}
+
+/* ヒットストップ中の一瞬の白飛び */
+.hitstop-freeze {
+  filter: brightness(2.2) contrast(1.15);
+}
+
+/* リザルト評価印（丸いハンコが上から降ってきて着地） */
+@keyframes rank-stamp {
+  0% {
+    opacity: 0;
+    transform: translateY(-48px) scale(3) rotate(-22deg);
+  }
+  52% {
+    opacity: 1;
+    transform: translateY(2px) scale(0.9) rotate(-9deg);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1.04) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(-8deg);
+  }
+}
+
+@keyframes stamp-ring {
+  0%,
+  48% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  56% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes stamp-thud {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  20% {
+    transform: translate3d(0, 6px, 0) scale(0.992);
+  }
+  48% {
+    transform: translate3d(0, -3px, 0);
+  }
+  75% {
+    transform: translate3d(0, 2px, 0);
+  }
+}
+
+.animate-rank-stamp {
+  animation: rank-stamp 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-stamp-ring {
+  animation: stamp-ring 0.62s ease-out forwards;
+}
+
+.animate-stamp-thud {
+  animation: stamp-thud 0.28s ease-out 0.22s;
+}
+
+/* ボス1撃目（消えずに踏みとどまる被弾演出） */
+@keyframes enemy-damaged {
+  0% {
+    transform: translateX(0) scale(1);
+    filter: brightness(2.8);
+  }
+  20% {
+    transform: translateX(14px) scale(0.92);
+    filter: brightness(2.1);
+  }
+  45% {
+    transform: translateX(-12px) scale(0.95);
+    filter: brightness(1.5);
+  }
+  70% {
+    transform: translateX(6px) scale(0.98);
+    filter: brightness(1.2);
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+}
+
+.animate-enemy-damaged {
+  animation: enemy-damaged 0.4s ease-out forwards;
+}
