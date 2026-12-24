@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+.wrangler/
+.dev.vars
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Data pipeline raw dictionaries (large SQLite DBs etc.)
+data_pipeline/raw/*.db
+data_pipeline/raw/*.sqlite
+data_pipeline/raw/*.sqlite3
+data_pipeline/raw/*.db-*
+data_pipeline/work/03_drafts_cache.jsonl
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.local
+.vscode/*
+!.vscode/extensions.json
+.idea/
