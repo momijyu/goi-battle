@@ -133,6 +133,7 @@ export function BattleScreen({
     questions[0] ? getQuestionTimeLimitMs(questions[0], defaultTimeLimitMs) : defaultTimeLimitMs,
   );
   const [paused, setPaused] = useState(false);
+  const [confirmExit, setConfirmExit] = useState(false);
   const [flashKind, setFlashKind] = useState<"hit" | "damage" | null>(null);
   const [hitstop, setHitstop] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
@@ -464,6 +465,17 @@ export function BattleScreen({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat) return;
 
+      if (confirmExit) {
+        if (e.key === "Escape") {
+          e.preventDefault();
+          setConfirmExit(false);
+          pausedRef.current = false;
+          lastTickRef.current = performance.now();
+          setPaused(false);
+        }
+        return;
+      }
+
       if (pausedRef.current) {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -506,7 +518,7 @@ export function BattleScreen({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [currentQuestion, handleAnswer, handleSkipCutin, handleSkipFeedback]);
+  }, [confirmExit, currentQuestion, handleAnswer, handleSkipCutin, handleSkipFeedback]);
 
   if (!currentQuestion) return null;
 
@@ -525,7 +537,7 @@ export function BattleScreen({
       ? Math.max(0, bossRemainingBeforeHit - 1)
       : bossRemainingBeforeHit;
 
-  // 正解して倒した数だけ進める（誤答・時間切れでは同じ敵のまま）
+  // 正解して倒した数だけ進める（handleAnswer で既に +1 済みのため二重加算しない）
   const baseDefeated = isBoss ? normalTotal : Math.min(normalTotal, defeatedNormalRef.current);
   const defeatedCount =
     phase === "attack_anim" && !hitstop
@@ -533,15 +545,20 @@ export function BattleScreen({
         ? bossHpDisplay === 0
           ? enemyTotal
           : normalTotal
-        : Math.min(enemyTotal, baseDefeated + 1)
-      : baseDefeated;
+        : baseDefeated
+      : phase === "attack_anim" && hitstop && !isBoss
+        ? Math.max(0, baseDefeated - 1)
+        : baseDefeated;
   const currentEnemyNum = Math.min(
     enemyTotal,
     defeatedCount +
       (phase === "attack_anim" && !hitstop && (!isBoss || bossHpDisplay === 0) ? 0 : 1),
   );
   const remainingEnemies = Math.max(0, enemyTotal - defeatedCount);
-  const enemySlotIndex = isBoss ? normalTotal : defeatedNormalRef.current;
+  // 撃破アニメーション中は直前に倒した敵をそのまま表示し続ける
+  const enemySlotIndex = isBoss
+    ? normalTotal
+    : Math.max(0, defeatedNormalRef.current - (phase === "attack_anim" ? 1 : 0));
   const inZone = combo >= 5;
   const waveKey = getQuestionWaveKey(currentQuestion);
   const waveMeta = WAVE_META[waveKey];
@@ -620,7 +637,13 @@ export function BattleScreen({
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
-              onClick={onExit}
+              onClick={() => {
+                if (phaseRef.current === "question") {
+                  pausedRef.current = true;
+                  setPaused(true);
+                }
+                setConfirmExit(true);
+              }}
               className="game-btn-ghost px-2.5 py-1 text-xs font-black cursor-pointer"
             >
               やめる
@@ -775,10 +798,18 @@ export function BattleScreen({
             </span>
           )}
 
-          {/* お題（敵に重ねて迫ってくる表示） */}
+          {/* お題（敵に重ねて迫ってくる表示・真後ろに薄い暗幕を敷いて明るい敵の上でも読めるようにする） */}
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center pt-5 pointer-events-none">
-
-            <div className={isDanger && phase === "question" ? "animate-word-tremble" : ""}>
+            <div
+              className="relative flex items-center justify-center px-6 py-2"
+              style={{
+                background:
+                  phase === "attack_anim"
+                    ? undefined
+                    : "radial-gradient(ellipse at center, rgba(2, 6, 23, 0.72) 0%, rgba(2, 6, 23, 0.34) 55%, rgba(2, 6, 23, 0) 78%)",
+              }}
+            >
+              <div className={isDanger && phase === "question" ? "animate-word-tremble" : ""}>
               {currentQuestion.type === "fill_blank" ? (
                 <p
                   className="text-xl sm:text-2xl font-black text-center text-white leading-snug tracking-wide px-3"
@@ -835,6 +866,7 @@ export function BattleScreen({
                   {currentQuestion.targetWord}
                 </div>
               )}
+              </div>
             </div>
           </div>
 
@@ -1078,8 +1110,41 @@ export function BattleScreen({
         </button>
       )}
 
+      {/* 終了確認モーダル（誤タップでの途中終了を防止） */}
+      {confirmExit && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4">
+          <div className="w-full max-w-xs border-2 border-slate-500 bg-slate-900 p-5 rounded-[3px] shadow-[0_6px_0_#020617] text-center">
+            <h2 className="text-lg font-black text-white mb-2">バトルをやめますか？</h2>
+            <p className="text-xs text-slate-300 mb-4 leading-relaxed">
+              ここまでの進行とスコアは破棄されます。
+            </p>
+            <div className="flex gap-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmExit(false);
+                  pausedRef.current = false;
+                  lastTickRef.current = performance.now();
+                  setPaused(false);
+                }}
+                className="game-btn-primary flex-1 py-2.5 text-sm font-black cursor-pointer"
+              >
+                続ける
+              </button>
+              <button
+                type="button"
+                onClick={onExit}
+                className="game-btn-danger flex-1 py-2.5 text-sm font-black cursor-pointer"
+              >
+                やめる
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* タブ復帰時の一時停止オーバーレイ */}
-      {paused && (
+      {paused && !confirmExit && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/85 p-4">
           <div className="w-full max-w-xs border-2 border-sky-400 bg-slate-900 p-5 rounded-md text-center">
             <h2 className="text-lg font-black text-white mb-2">一時停止中</h2>
