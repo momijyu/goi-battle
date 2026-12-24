@@ -362,6 +362,6 @@ data_pipeline/
 ## 7. 次のステップ
 
 - [x] 基本仕様・不安点対策（ライフ3・1問1体・横書き1列4段・入力ガード・復習保存・段階的演出）を確定
-- [ ] React + Vite + TypeScript の最小構成＋ダミー10問（`meaning` + `relation`）でバトル1周のプロトタイプを作成
+- [x] React + Vite + TypeScript の最小構成＋ダミー10問（`meaning` + `relation`）でバトル1周のプロトタイプを作成
 - [ ] `data_pipeline/` の初期版（WordNet抽出・ルール生成・`manifest.json` 出力検証）を作成
 - [ ] 敵ドット絵アセット方針の決定と演出強化（擬似3D背景・斬撃・シェイク・SE）
