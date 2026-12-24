@@ -6,12 +6,13 @@ import {
 } from "../lib/questions";
 import { recordMistake } from "../lib/storage";
 import type { Question, StageMeta } from "../types/question";
+import { AttackBurstCanvas } from "./AttackBurstCanvas";
 import { EnemySprite } from "./EnemySprite";
 
 export const MAX_LIVES = 3;
 const FEEDBACK_AUTO_MS = 1900;
 const CUTIN_AUTO_MS = 1150;
-const ATTACK_ANIM_MS = 380;
+const ATTACK_ANIM_MS = 480;
 const ENEMY_ANIM_MS = 400;
 const INPUT_GUARD_MS = 200;
 const TIMER_WARNING_MS = 5000;
@@ -119,6 +120,7 @@ export function BattleScreen({
   );
   const [paused, setPaused] = useState(false);
   const [flashKind, setFlashKind] = useState<"hit" | "damage" | null>(null);
+  const [burstKey, setBurstKey] = useState(0);
 
   const currentQuestion = questions[index];
   const timeLimitMs = currentQuestion
@@ -293,6 +295,7 @@ export function BattleScreen({
       setCombo(nextCombo);
       setScore(scoreRef.current);
       setLastOutcome({ kind: "correct", gain, critical });
+      setBurstKey((k) => k + 1);
 
       schedule(() => {
         setFlashKind(null);
@@ -444,7 +447,11 @@ export function BattleScreen({
   return (
     <div
       className={`battle-stage-bg min-h-dvh w-full flex flex-col justify-between ${
-        flashKind === "damage" ? "animate-screen-shake" : ""
+        flashKind === "damage"
+          ? "animate-screen-shake"
+          : flashKind === "hit"
+            ? "animate-attack-recoil"
+            : ""
       }`}
       data-mode={isBoss ? "boss" : "normal"}
       data-wave={waveKey}
@@ -544,12 +551,14 @@ export function BattleScreen({
             />
           </div>
 
-          {/* 種別バッジ（敵の頭に被らないよう少し上に配置） */}
-          <span
-            className={`absolute top-1 sm:top-2 z-20 px-2.5 py-0.5 text-[10px] font-black tracking-[0.2em] rounded backdrop-blur-[2px] pointer-events-none ${waveMeta.badgeClass}`}
-          >
-            {isBoss ? `BOSS・${typeBadge}` : typeBadge}
-          </span>
+          {/* 種別バッジ（敵の頭に被らないよう少し上に配置・撃破中は消してスッキリさせる） */}
+          {phase !== "attack_anim" && (
+            <span
+              className={`absolute top-1 sm:top-2 z-20 px-2.5 py-0.5 text-[10px] font-black tracking-[0.2em] rounded backdrop-blur-[2px] pointer-events-none ${waveMeta.badgeClass}`}
+            >
+              {isBoss ? `BOSS・${typeBadge}` : typeBadge}
+            </span>
+          )}
 
           {/* お題（敵に重ねて迫ってくる表示） */}
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center pt-5 pointer-events-none">
@@ -613,23 +622,82 @@ export function BattleScreen({
             </div>
           </div>
 
-          {/* 斬撃エフェクト（敵とお題をまとめて斬る） */}
+          {/* ドット火花パーティクル（Canvas 2D） */}
+          <AttackBurstCanvas
+            burstKey={burstKey}
+            wave={waveKey}
+            critical={Boolean(lastOutcome?.critical)}
+            isBoss={isBoss}
+          />
+
+          {/* 衝撃波・閃光・クロス斬撃エフェクト */}
           {phase === "attack_anim" && (
-            <div
-              className="pointer-events-none absolute w-72 h-3 bg-gradient-to-r from-transparent via-cyan-200 to-white rounded-full shadow-[0_0_24px_#38bdf8] animate-slash-sweep z-20"
-              aria-hidden="true"
-            />
+            <>
+              <div
+                className={`pointer-events-none absolute w-48 h-48 rounded-full animate-hit-bloom z-10 ${
+                  lastOutcome?.critical || isBoss
+                    ? "bg-[radial-gradient(circle,rgba(254,240,138,0.85)_0%,rgba(255,255,255,0.45)_35%,transparent_72%)]"
+                    : "bg-[radial-gradient(circle,rgba(224,242,254,0.8)_0%,rgba(56,189,248,0.45)_38%,transparent_72%)]"
+                }`}
+                aria-hidden="true"
+              />
+              <div
+                className={`pointer-events-none absolute w-48 h-48 rounded-full border-solid animate-shockwave z-20 ${
+                  isBoss
+                    ? "border-rose-300"
+                    : lastOutcome?.critical
+                      ? "border-yellow-200"
+                      : "border-cyan-200"
+                }`}
+                aria-hidden="true"
+              />
+              {(lastOutcome?.critical || isBoss) && (
+                <div
+                  className="pointer-events-none absolute w-56 h-56 rounded-full border-solid border-white/80 animate-shockwave-delay z-20"
+                  aria-hidden="true"
+                />
+              )}
+              <div
+                className={`pointer-events-none absolute w-96 sm:w-[28rem] h-4 rounded-full animate-slash-cross-a z-20 ${
+                  lastOutcome?.critical || isBoss
+                    ? "bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_32px_#fde047,0_0_12px_#ffffff]"
+                    : "bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_0_28px_#38bdf8,0_0_10px_#e0f2fe]"
+                }`}
+                aria-hidden="true"
+              />
+              <div
+                className={`pointer-events-none absolute w-80 sm:w-96 h-3 rounded-full animate-slash-cross-b z-20 ${
+                  isBoss
+                    ? "bg-gradient-to-r from-transparent via-rose-100 to-transparent shadow-[0_0_26px_#fb7185]"
+                    : lastOutcome?.critical
+                      ? "bg-gradient-to-r from-transparent via-yellow-100 to-transparent shadow-[0_0_24px_#fde047]"
+                      : "bg-gradient-to-r from-transparent via-sky-100 to-transparent shadow-[0_0_22px_#38bdf8]"
+                }`}
+                aria-hidden="true"
+              />
+            </>
           )}
 
           {/* ダメージ / スコアポップ */}
           {phase === "attack_anim" && lastOutcome?.kind === "correct" && (
-            <div className="pointer-events-none absolute top-2 right-4 sm:right-12 text-right animate-bounce z-20">
-              {lastOutcome.critical && (
-                <div className="text-[11px] font-black tracking-widest text-amber-300 drop-shadow">
-                  CRITICAL!
+            <div className="pointer-events-none absolute top-0 right-2 sm:right-10 text-right animate-score-pop z-30">
+              {(lastOutcome.critical || isBoss) && (
+                <div
+                  className={`text-xs font-black tracking-[0.2em] drop-shadow ${
+                    isBoss ? "text-rose-300" : "text-yellow-300"
+                  }`}
+                >
+                  {isBoss ? "BOSS 撃破!" : "CRITICAL!"}
                 </div>
               )}
-              <div className="text-2xl font-black text-cyan-200 tabular-nums drop-shadow">
+              <div
+                className="text-3xl sm:text-4xl font-black text-white tabular-nums"
+                style={{
+                  textShadow: lastOutcome.critical
+                    ? "0 0 18px rgba(253,224,71,0.9), 0 3px 0 #713f12"
+                    : "0 0 16px rgba(56,189,248,0.85), 0 3px 0 #0c4a6e",
+                }}
+              >
                 +{lastOutcome.gain}
               </div>
             </div>

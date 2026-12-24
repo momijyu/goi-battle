@@ -548,3 +548,121 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 1px 0 #1e293b;
 }
+
+/* 攻撃ヒット時の派手な演出（衝撃波・クロス斬撃・軽快な反動・スコアポップ） */
+@keyframes shockwave-ring {
+  0% {
+    opacity: 0.95;
+    transform: scale(0.18);
+    border-width: 8px;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+    border-width: 1px;
+  }
+}
+
+@keyframes slash-cross-a {
+  0% {
+    opacity: 0;
+    transform: rotate(-28deg) scaleX(0.05) scaleY(1.8);
+  }
+  20% {
+    opacity: 1;
+    transform: rotate(-28deg) scaleX(1.15) scaleY(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(-28deg) scaleX(1.35) scaleY(0.15);
+  }
+}
+
+@keyframes slash-cross-b {
+  0% {
+    opacity: 0;
+    transform: rotate(24deg) scaleX(0.05) scaleY(1.6);
+  }
+  24% {
+    opacity: 1;
+    transform: rotate(24deg) scaleX(1.12) scaleY(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(24deg) scaleX(1.32) scaleY(0.15);
+  }
+}
+
+@keyframes attack-recoil {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(4px, -3px, 0);
+  }
+  38% {
+    transform: translate3d(-4px, 2px, 0);
+  }
+  65% {
+    transform: translate3d(2px, -1px, 0);
+  }
+}
+
+@keyframes score-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.24);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.95);
+  }
+}
+
+@keyframes hit-bloom {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+.animate-shockwave {
+  animation: shockwave-ring 0.42s cubic-bezier(0.12, 0.8, 0.2, 1) forwards;
+}
+
+.animate-shockwave-delay {
+  animation: shockwave-ring 0.48s cubic-bezier(0.12, 0.8, 0.2, 1) 0.06s forwards;
+}
+
+.animate-slash-cross-a {
+  animation: slash-cross-a 0.34s cubic-bezier(0.15, 0.9, 0.25, 1) forwards;
+}
+
+.animate-slash-cross-b {
+  animation: slash-cross-b 0.36s cubic-bezier(0.15, 0.9, 0.25, 1) 0.04s forwards;
+}
+
+.animate-attack-recoil {
+  animation: attack-recoil 0.26s ease-out;
+}
+
+.animate-score-pop {
+  animation: score-pop 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hit-bloom {
+  animation: hit-bloom 0.34s ease-out forwards;
+}
