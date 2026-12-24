@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0",
+  "datasetVersion": "2026.12.1-dev",
+  "difficulty": "normal",
+  "questions": [
+    {
+      "id": "n_mean_0001",
+      "type": "meaning",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "割愛",
+      "reading": "かつあい",
+      "prompt": "「割愛」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "惜しみながら省くこと" },
+        { "id": "b", "text": "すべて漏れなく集めること" },
+        { "id": "c", "text": "疑いや不安を取り除くこと" },
+        { "id": "d", "text": "原因をはっきり確かめること" }
+      ],
+      "answerId": "a",
+      "explanation": "大切なものでも事情により思い切って省くこと。",
+      "timeLimitMs": 11000,
+      "tags": ["ビジネス", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_rel_0001",
+      "type": "relation",
+      "relationType": "synonym",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "把握",
+      "reading": "はあく",
+      "prompt": "「把握」と意味が最も近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "理解", "reading": "りかい" },
+        { "id": "b", "text": "放棄", "reading": "ほうき" },
+        { "id": "c", "text": "否定", "reading": "ひてい" },
+        { "id": "d", "text": "遅延", "reading": "ちえん" }
+      ],
+      "answerId": "a",
+      "explanation": "物事の内容や状況をしっかりと捉えて理解すること。",
+      "timeLimitMs": 8000,
+      "tags": ["ビジネス", "類義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_mean_0002",
+      "type": "meaning",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "網羅",
+      "reading": "もうら",
+      "prompt": "「網羅」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "漏れなくすべて集めること" },
+        { "id": "b", "text": "不要な部分を削ること" },
+        { "id": "c", "text": "別の案に差し替えること" },
+        { "id": "d", "text": "急いで結論を出すこと" }
+      ],
+      "answerId": "a",
+      "explanation": "網を張るように、該当するものをすべて取り入れること。",
+      "timeLimitMs": 11000,
+      "tags": ["ビジネス", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_rel_0002",
+      "type": "relation",
+      "relationType": "antonym",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "妥当",
+      "reading": "だとう",
+      "prompt": "「妥当」の対義語に近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "不当", "reading": "ふとう" },
+        { "id": "b", "text": "適切", "reading": "てきせつ" },
+        { "id": "c", "text": "正確", "reading": "せいかく" },
+        { "id": "d", "text": "穏当", "reading": "おんとう" }
+      ],
+      "answerId": "a",
+      "explanation": "「妥当」は理にかなうこと。反対は「不当」。",
+      "timeLimitMs": 8000,
+      "tags": ["対義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_mean_0003",
+      "type": "meaning",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "懸念",
+      "reading": "けねん",
+      "prompt": "「懸念」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "気がかりに思い心配すること" },
+        { "id": "b", "text": "期待して楽しみにすること" },
+        { "id": "c", "text": "過去に感謝すること" },
+        { "id": "d", "text": "深く納得して賛成すること" }
+      ],
+      "answerId": "a",
+      "explanation": "先行きや問題点を心配し、心に引っかけること。",
+      "timeLimitMs": 11000,
+      "tags": ["ニュース", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_mean_0004",
+      "type": "meaning",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "簡潔",
+      "reading": "かんけつ",
+      "prompt": "「簡潔」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "手短ではっきりしていること" },
+        { "id": "b", "text": "細かくて複雑なこと" },
+        { "id": "c", "text": "あいまいで分かりにくいこと" },
+        { "id": "d", "text": "長々と丁寧なこと" }
+      ],
+      "answerId": "a",
+      "explanation": "無駄がなく、短く分かりやすい表現を指す。",
+      "timeLimitMs": 10000,
+      "tags": ["日常", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_rel_0003",
+      "type": "relation",
+      "relationType": "synonym",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "推進",
+      "reading": "すいしん",
+      "prompt": "「推進」と意味が最も近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "促進", "reading": "そくしん" },
+        { "id": "b", "text": "停止", "reading": "ていし" },
+        { "id": "c", "text": "後退", "reading": "こうたい" },
+        { "id": "d", "text": "保留", "reading": "ほりゅう" }
+      ],
+      "answerId": "a",
+      "explanation": "物事を前へ推し進めること。「促進」が近い。",
+      "timeLimitMs": 8000,
+      "tags": ["ビジネス", "類義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_mean_0005",
+      "type": "meaning",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "払拭",
+      "reading": "ふっしょく",
+      "prompt": "「払拭」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "不安や疑いを取り除くこと" },
+        { "id": "b", "text": "問題を一時的に先延ばすこと" },
+        { "id": "c", "text": "意見の違いを広げること" },
+        { "id": "d", "text": "実績を広く知らせること" }
+      ],
+      "answerId": "a",
+      "explanation": "ほこりを払いぬぐうように、悪い印象や不安を消すこと。",
+      "timeLimitMs": 11000,
+      "tags": ["ニュース", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_rel_0004",
+      "type": "relation",
+      "relationType": "antonym",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "緩和",
+      "reading": "かんわ",
+      "prompt": "「緩和」の対義語に近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "強化", "reading": "きょうか" },
+        { "id": "b", "text": "軽減", "reading": "けいげん" },
+        { "id": "c", "text": "維持", "reading": "いじ" },
+        { "id": "d", "text": "放置", "reading": "ほうち" }
+      ],
+      "answerId": "a",
+      "explanation": "厳しさや痛みを和らげるのが「緩和」。反対は「強化」。",
+      "timeLimitMs": 8000,
+      "tags": ["ニュース", "対義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "n_mean_0006",
+      "type": "meaning",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "boss",
+      "pos": "v",
+      "targetWord": "抜擢",
+      "reading": "ばってき",
+      "prompt": "「抜擢」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "多くの人から選び出すこと" },
+        { "id": "b", "text": "全員を平等に扱うこと" },
+        { "id": "c", "text": "規則を厳しく守らせること" },
+        { "id": "d", "text": "古いやり方を続けること" }
+      ],
+      "answerId": "a",
+      "explanation": "大勢の中から能力のある人を特別に選んで起用すること。",
+      "timeLimitMs": 10000,
+      "tags": ["ボス", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    }
+  ]
+}

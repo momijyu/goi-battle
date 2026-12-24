@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "1.0",
+  "datasetVersion": "2026.12.1-dev",
+  "difficulty": "hard",
+  "questions": [
+    {
+      "id": "h_mean_0001",
+      "type": "meaning",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "齟齬",
+      "reading": "そご",
+      "prompt": "「齟齬」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "意見や物事が食い違うこと" },
+        { "id": "b", "text": "互いに譲って合意すること" },
+        { "id": "c", "text": "努力が実り成功すること" },
+        { "id": "d", "text": "古くからの伝統を守ること" }
+      ],
+      "answerId": "a",
+      "explanation": "歯車がかみ合わず、考えや認識が食い違っている状態。",
+      "timeLimitMs": 13000,
+      "tags": ["評論文", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_rel_0001",
+      "type": "relation",
+      "relationType": "synonym",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "喧騒",
+      "reading": "けんそう",
+      "prompt": "「喧騒」と意味が最も近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "騒がしさ", "reading": "さわがしさ" },
+        { "id": "b", "text": "静寂", "reading": "せいじゃく" },
+        { "id": "c", "text": "哀愁", "reading": "あいしゅう" },
+        { "id": "d", "text": "調和", "reading": "ちょうわ" }
+      ],
+      "answerId": "a",
+      "explanation": "やかましく騒がしいこと。反対語は「静寂」。",
+      "timeLimitMs": 10000,
+      "tags": ["評論文", "類義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_mean_0002",
+      "type": "meaning",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "頓挫",
+      "reading": "とんざ",
+      "prompt": "「頓挫」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "計画が行き詰まり止まること" },
+        { "id": "b", "text": "準備が整って出発すること" },
+        { "id": "c", "text": "意見がまとまり決まること" },
+        { "id": "d", "text": "勢いが増して広まること" }
+      ],
+      "answerId": "a",
+      "explanation": "順調に進んでいた物事がつまずいて中断すること。",
+      "timeLimitMs": 13000,
+      "tags": ["ニュース", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_rel_0002",
+      "type": "relation",
+      "relationType": "antonym",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "普遍",
+      "reading": "ふへん",
+      "prompt": "「普遍」の対義語に近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "特殊", "reading": "とくしゅ" },
+        { "id": "b", "text": "共通", "reading": "きょうつう" },
+        { "id": "c", "text": "一定", "reading": "いってい" },
+        { "id": "d", "text": "永遠", "reading": "えいえん" }
+      ],
+      "answerId": "a",
+      "explanation": "広くすべてに当てはまる「普遍」の反対は「特殊」。",
+      "timeLimitMs": 10000,
+      "tags": ["評論文", "対義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_mean_0003",
+      "type": "meaning",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "婉曲",
+      "reading": "えんきょく",
+      "prompt": "「婉曲」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "角が立たず遠回しなこと" },
+        { "id": "b", "text": "遠慮なく直接に言うこと" },
+        { "id": "c", "text": "理屈っぽく難解なこと" },
+        { "id": "d", "text": "勢いが強く激しいこと" }
+      ],
+      "answerId": "a",
+      "explanation": "はっきり言わず、柔らかく遠回しに表現するさま。",
+      "timeLimitMs": 13000,
+      "tags": ["評論文", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_mean_0004",
+      "type": "meaning",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "閑散",
+      "reading": "かんさん",
+      "prompt": "「閑散」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "静かで人気が少ないこと" },
+        { "id": "b", "text": "人があふれて賑やかなこと" },
+        { "id": "c", "text": "仕事が山積みで忙しいこと" },
+        { "id": "d", "text": "明るく華やかなこと" }
+      ],
+      "answerId": "a",
+      "explanation": "ひっそりと静まり返って、にぎわいがない様子。",
+      "timeLimitMs": 12000,
+      "tags": ["意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_rel_0003",
+      "type": "relation",
+      "relationType": "synonym",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "瓦解",
+      "reading": "がかい",
+      "prompt": "「瓦解」と意味が最も近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "崩壊", "reading": "ほうかい" },
+        { "id": "b", "text": "再建", "reading": "さいけん" },
+        { "id": "c", "text": "維持", "reading": "いじ" },
+        { "id": "d", "text": "調和", "reading": "ちょうわ" }
+      ],
+      "answerId": "a",
+      "explanation": "組織や計画が根本から崩れ去ること。",
+      "timeLimitMs": 10000,
+      "tags": ["評論文", "類義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_mean_0005",
+      "type": "meaning",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "涵養",
+      "reading": "かんよう",
+      "prompt": "「涵養」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "時間をかけて育て養うこと" },
+        { "id": "b", "text": "一度に激しく攻めること" },
+        { "id": "c", "text": "無理に押し付けて従わせること" },
+        { "id": "d", "text": "素早く捨て去ること" }
+      ],
+      "answerId": "a",
+      "explanation": "水がしみ込むように、自然に能力や心を養い育てること。",
+      "timeLimitMs": 13000,
+      "tags": ["評論文", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_rel_0004",
+      "type": "relation",
+      "relationType": "antonym",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "饒舌",
+      "reading": "じょうぜつ",
+      "prompt": "「饒舌」の対義語に近い語はどれ？",
+      "choices": [
+        { "id": "a", "text": "無口", "reading": "むくち" },
+        { "id": "b", "text": "多弁", "reading": "たべん" },
+        { "id": "c", "text": "雄弁", "reading": "ゆうべん" },
+        { "id": "d", "text": "軽快", "reading": "けいかい" }
+      ],
+      "answerId": "a",
+      "explanation": "よくしゃべるのが「饒舌」。反対は「無口」。",
+      "timeLimitMs": 10000,
+      "tags": ["対義語"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    },
+    {
+      "id": "h_mean_0006",
+      "type": "meaning",
+      "difficulty": "hard",
+      "stageId": "hard_s1",
+      "role": "boss",
+      "pos": "a",
+      "targetWord": "狡猾",
+      "reading": "こうかつ",
+      "prompt": "「狡猾」の意味はどれ？",
+      "choices": [
+        { "id": "a", "text": "ずる賢く悪巧みをすること" },
+        { "id": "b", "text": "素直で裏表がないこと" },
+        { "id": "c", "text": "冷静で判断が正確なこと" },
+        { "id": "d", "text": "寛大で小さなことを許すこと" }
+      ],
+      "answerId": "a",
+      "explanation": "悪賢くて油断ならないさまを指す語。",
+      "timeLimitMs": 12000,
+      "tags": ["ボス", "意味当て"],
+      "source": { "kind": "manual", "rewrittenBy": "human" }
+    }
+  ]
+}

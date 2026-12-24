@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "datasetVersion": "2026.12.1-dev",
+  "generatedAt": "2026-12-24T13:55:00Z",
+  "licenseNotices": [
+    "プロトタイプ用ダミー問題データ（source.kind = manual）。WordNet 抽出データへ差し替え予定。"
+  ],
+  "difficulties": {
+    "normal": {
+      "label": "普通",
+      "defaultTimeLimitMs": 10000,
+      "file": "/questions/questions_normal.json",
+      "stages": [
+        {
+          "stageId": "normal_s1",
+          "order": 1,
+          "title": "日常の基本語彙",
+          "description": "普段の会話や仕事でよく使う10語を攻略",
+          "questionCount": 10,
+          "allowedTypes": ["meaning", "relation"],
+          "bossEnemyId": "slime_king"
+        }
+      ]
+    },
+    "hard": {
+      "label": "難しい",
+      "defaultTimeLimitMs": 12000,
+      "file": "/questions/questions_hard.json",
+      "stages": [
+        {
+          "stageId": "hard_s1",
+          "order": 1,
+          "title": "評論文・硬質語彙",
+          "description": "手ごわい硬質表現10語に挑戦",
+          "questionCount": 10,
+          "allowedTypes": ["meaning", "relation"],
+          "bossEnemyId": "golem_sage"
+        }
+      ]
+    }
+  }
+}
