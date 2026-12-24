@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { BattleScreen, type BattleOutcome } from "./components/BattleScreen";
+import { GameLogo } from "./components/GameLogo";
 import { ResultScreen } from "./components/ResultScreen";
 import {
   buildStageSession,
@@ -123,11 +124,9 @@ export function App() {
       <div className="relative z-10 flex-1 w-full max-w-xl mx-auto flex flex-col items-center justify-center">
         {screen.kind === "home" && (
           <div className="w-full text-center">
-            <h1 className="text-5xl sm:text-6xl font-black tracking-tight text-white drop-shadow-[0_6px_18px_rgba(56,189,248,0.45)] mb-3">
-              goi-battle
-            </h1>
-            <p className="text-sm text-slate-300 mb-8 leading-relaxed">
-              10問連続撃破の4択語彙バトル（PCは1〜4キー対応）
+            <GameLogo />
+            <p className="hidden sm:block text-xs font-bold text-slate-400 mb-7">
+              PCは1〜4キーで即回答
             </p>
 
             {error && (
