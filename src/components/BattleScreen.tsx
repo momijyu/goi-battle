@@ -1,17 +1,81 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { getQuestionTimeLimitMs } from "../lib/questions";
+import {
+  getQuestionTimeLimitMs,
+  getQuestionWaveKey,
+  type QuestionWaveKey,
+} from "../lib/questions";
 import { recordMistake } from "../lib/storage";
 import type { Question, StageMeta } from "../types/question";
 import { EnemySprite } from "./EnemySprite";
 
 export const MAX_LIVES = 3;
 const FEEDBACK_AUTO_MS = 1900;
+const CUTIN_AUTO_MS = 1150;
 const ATTACK_ANIM_MS = 380;
 const ENEMY_ANIM_MS = 400;
 const INPUT_GUARD_MS = 200;
 const TIMER_WARNING_MS = 5000;
 
-type BattlePhase = "question" | "attack_anim" | "enemy_attack_anim" | "feedback";
+type BattlePhase = "cutin" | "question" | "attack_anim" | "enemy_attack_anim" | "feedback";
+
+const WAVE_META: Record<
+  QuestionWaveKey,
+  {
+    label: string;
+    sub: string;
+    bandClass: string;
+    textClass: string;
+    badgeClass: string;
+    pipActiveClass: string;
+    pipDoneClass: string;
+  }
+> = {
+  meaning: {
+    label: "意味当て",
+    sub: "MEANING",
+    bandClass: "border-sky-400 bg-sky-950/92",
+    textClass: "text-sky-200",
+    badgeClass: "bg-slate-950/80 text-sky-200 border border-sky-400/70",
+    pipActiveClass: "bg-sky-400",
+    pipDoneClass: "bg-sky-400/60",
+  },
+  synonym: {
+    label: "類義語",
+    sub: "SYNONYM",
+    bandClass: "border-violet-400 bg-violet-950/92",
+    textClass: "text-violet-200",
+    badgeClass: "bg-slate-950/80 text-violet-200 border border-violet-400/70",
+    pipActiveClass: "bg-violet-400",
+    pipDoneClass: "bg-violet-400/60",
+  },
+  antonym: {
+    label: "対義語",
+    sub: "ANTONYM",
+    bandClass: "border-amber-400 bg-amber-950/92",
+    textClass: "text-amber-200",
+    badgeClass: "bg-slate-950/80 text-amber-200 border border-amber-400/70",
+    pipActiveClass: "bg-amber-400",
+    pipDoneClass: "bg-amber-400/60",
+  },
+  fill_blank: {
+    label: "文脈穴埋め",
+    sub: "FILL BLANK",
+    bandClass: "border-emerald-400 bg-emerald-950/92",
+    textClass: "text-emerald-200",
+    badgeClass: "bg-slate-950/80 text-emerald-200 border border-emerald-400/70",
+    pipActiveClass: "bg-emerald-400",
+    pipDoneClass: "bg-emerald-400/60",
+  },
+  boss: {
+    label: "最終決戦",
+    sub: "BOSS BATTLE",
+    bandClass: "border-rose-400 bg-rose-950/95",
+    textClass: "text-rose-200",
+    badgeClass: "bg-rose-950/85 text-rose-100 border border-rose-400/80",
+    pipActiveClass: "bg-rose-400",
+    pipDoneClass: "bg-rose-400/60",
+  },
+};
 
 export interface BattleOutcome {
   cleared: boolean;
@@ -40,7 +104,7 @@ export function BattleScreen({
   onExit,
 }: BattleScreenProps) {
   const [index, setIndex] = useState(0);
-  const [phase, setPhase] = useState<BattlePhase>("question");
+  const [phase, setPhase] = useState<BattlePhase>("cutin");
   const [lives, setLives] = useState(MAX_LIVES);
   const [score, setScore] = useState(0);
   const [combo, setCombo] = useState(0);
@@ -62,7 +126,7 @@ export function BattleScreen({
     : defaultTimeLimitMs;
 
   // 二重発火・クロージャ古さ・誤爆防止用の ref
-  const phaseRef = useRef<BattlePhase>("question");
+  const phaseRef = useRef<BattlePhase>("cutin");
   const pausedRef = useRef(false);
   const phaseEnteredAtRef = useRef<number>(performance.now());
   const remainingRef = useRef<number>(timeLimitMs);
@@ -94,6 +158,17 @@ export function BattleScreen({
   useEffect(() => {
     return () => clearScheduledTimers();
   }, [clearScheduledTimers]);
+
+  // 開始時の最初のカットイン
+  useEffect(() => {
+    if (questions.length === 0) return;
+    schedule(() => {
+      if (phaseRef.current === "cutin") {
+        lastTickRef.current = performance.now();
+        setPhaseSafe("question");
+      }
+    }, CUTIN_AUTO_MS);
+  }, [questions.length, schedule, setPhaseSafe]);
 
   // タブ離脱時にタイマーを一時停止して復帰時の即死を防ぐ
   useEffect(() => {
@@ -133,6 +208,8 @@ export function BattleScreen({
       finishBattle(true);
       return;
     }
+    const prevWave = getQuestionWaveKey(questions[index]);
+    const nextWave = getQuestionWaveKey(questions[nextIdx]);
     const nextLimit = getQuestionTimeLimitMs(questions[nextIdx], defaultTimeLimitMs);
     remainingRef.current = nextLimit;
     lastTickRef.current = performance.now();
@@ -141,8 +218,19 @@ export function BattleScreen({
     setLastOutcome(null);
     setFlashKind(null);
     setRemainingMs(nextLimit);
-    setPhaseSafe("question");
-  }, [clearScheduledTimers, defaultTimeLimitMs, finishBattle, index, questions, setPhaseSafe]);
+
+    if (prevWave !== nextWave) {
+      setPhaseSafe("cutin");
+      schedule(() => {
+        if (phaseRef.current === "cutin") {
+          lastTickRef.current = performance.now();
+          setPhaseSafe("question");
+        }
+      }, CUTIN_AUTO_MS);
+    } else {
+      setPhaseSafe("question");
+    }
+  }, [clearScheduledTimers, defaultTimeLimitMs, finishBattle, index, questions, schedule, setPhaseSafe]);
 
   const handleWrongOrTimeout = useCallback(
     (reason: "wrong" | "timeout", choiceId: string | null) => {
@@ -228,6 +316,14 @@ export function BattleScreen({
     advanceNext();
   }, [advanceNext]);
 
+  const handleSkipCutin = useCallback(() => {
+    if (phaseRef.current !== "cutin") return;
+    if (performance.now() - phaseEnteredAtRef.current < INPUT_GUARD_MS) return;
+    clearScheduledTimers();
+    lastTickRef.current = performance.now();
+    setPhaseSafe("question");
+  }, [clearScheduledTimers, setPhaseSafe]);
+
   // 制限時間カウントダウン（requestAnimationFrame）
   useEffect(() => {
     if (phase !== "question" || paused) return;
@@ -267,6 +363,14 @@ export function BattleScreen({
         return;
       }
 
+      if (phaseRef.current === "cutin") {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          handleSkipCutin();
+        }
+        return;
+      }
+
       if (phaseRef.current === "feedback") {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
@@ -292,7 +396,7 @@ export function BattleScreen({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [currentQuestion, handleAnswer, handleSkipFeedback]);
+  }, [currentQuestion, handleAnswer, handleSkipCutin, handleSkipFeedback]);
 
   if (!currentQuestion) return null;
 
@@ -302,6 +406,8 @@ export function BattleScreen({
   const warningRatio = Math.max(0, Math.min(1, remainingMs / TIMER_WARNING_MS));
   const isDanger = showWarningTimer;
   const isBoss = currentQuestion.role === "boss";
+  const waveKey = getQuestionWaveKey(currentQuestion);
+  const waveMeta = WAVE_META[waveKey];
   const correctChoice = currentQuestion.choices.find((c) => c.id === currentQuestion.answerId);
 
   const enemyAnimState =
@@ -321,6 +427,12 @@ export function BattleScreen({
           : "対義語"
         : "穴埋め";
 
+  // その陣の何問目か（カットイン用）
+  const waveQuestionsCount = questions.filter((q) => getQuestionWaveKey(q) === waveKey).length;
+  const cutinSubText = isBoss
+    ? `${typeBadge} / ${waveMeta.sub}`
+    : `${waveQuestionsCount}問連続 / ${waveMeta.sub}`;
+
   const wordLen = currentQuestion.targetWord.length;
   const wordSizeClass =
     wordLen <= 2
@@ -335,6 +447,7 @@ export function BattleScreen({
         flashKind === "damage" ? "animate-screen-shake" : ""
       }`}
       data-mode={isBoss ? "boss" : "normal"}
+      data-wave={waveKey}
     >
       {/* 擬似3D背景グリッド */}
       <div className="perspective-floor-wrap" aria-hidden="true">
@@ -395,24 +508,25 @@ export function BattleScreen({
           </div>
         </div>
 
-        {/* 進行ゲージ（10問分・上部に寄せて単語と選択肢の間を詰める） */}
+        {/* 進行ゲージ（10問分・陣ごとに色分けして全体の流れを可視化） */}
         <div className="w-full flex gap-1 mt-2" aria-hidden="true">
-          {questions.map((q, idx) => (
-            <div
-              key={q.id}
-              className={`h-1 flex-1 rounded-sm ${
-                idx < index
-                  ? "bg-emerald-400"
-                  : idx === index
-                    ? q.role === "boss"
-                      ? "bg-rose-400"
-                      : "bg-sky-400"
-                    : q.role === "boss"
-                      ? "bg-rose-950"
-                      : "bg-slate-800"
-              }`}
-            />
-          ))}
+          {questions.map((q, idx) => {
+            const qWave = WAVE_META[getQuestionWaveKey(q)];
+            return (
+              <div
+                key={q.id}
+                className={`h-1.5 flex-1 rounded-sm ${
+                  idx < index
+                    ? qWave.pipDoneClass
+                    : idx === index
+                      ? `${qWave.pipActiveClass} ring-1 ring-white/80`
+                      : q.role === "boss"
+                        ? "bg-rose-950"
+                        : "bg-slate-800/90"
+                }`}
+              />
+            );
+          })}
         </div>
       </header>
 
@@ -433,11 +547,7 @@ export function BattleScreen({
           {/* お題（敵に重ねて迫ってくる表示） */}
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center pointer-events-none">
             <span
-              className={`mb-1.5 px-2.5 py-0.5 text-[10px] font-black tracking-[0.2em] rounded backdrop-blur-[2px] ${
-                currentQuestion.type === "meaning"
-                  ? "bg-slate-950/75 text-sky-200 border border-sky-400/70"
-                  : "bg-slate-950/75 text-violet-200 border border-violet-400/70"
-              }`}
+              className={`mb-1.5 px-2.5 py-0.5 text-[10px] font-black tracking-[0.2em] rounded backdrop-blur-[2px] ${waveMeta.badgeClass}`}
             >
               {isBoss ? `BOSS・${typeBadge}` : typeBadge}
             </span>
@@ -619,6 +729,31 @@ export function BattleScreen({
           )}
         </div>
       </main>
+
+      {/* 形式切り替わりカットイン（タップ / Enter でスキップ可） */}
+      {phase === "cutin" && (
+        <button
+          type="button"
+          onClick={handleSkipCutin}
+          className="fixed inset-0 z-40 flex items-center justify-center bg-slate-950/65 backdrop-blur-[2px] cursor-pointer"
+        >
+          <div
+            className={`w-full border-y-2 py-8 px-4 text-center shadow-2xl animate-cutin-band ${waveMeta.bandClass}`}
+          >
+            <div className="animate-cutin-text">
+              <div className={`text-[11px] font-black tracking-[0.35em] mb-1.5 ${waveMeta.textClass}`}>
+                {cutinSubText}
+              </div>
+              <div className="text-4xl sm:text-5xl font-black tracking-[0.18em] text-white drop-shadow-[0_6px_18px_rgba(0,0,0,0.8)]">
+                {waveMeta.label}
+              </div>
+              <div className="text-[11px] font-bold text-slate-300/80 mt-2">
+                タップ / Enter でスキップ
+              </div>
+            </div>
+          </div>
+        </button>
+      )}
 
       {/* タブ復帰時の一時停止オーバーレイ */}
       {paused && (

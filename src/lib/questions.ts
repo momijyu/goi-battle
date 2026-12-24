@@ -55,23 +55,53 @@ export function shuffleArray<T>(items: readonly T[]): T[] {
   return arr;
 }
 
+export type QuestionWaveKey = "meaning" | "synonym" | "antonym" | "fill_blank" | "boss";
+
+export function getQuestionWaveKey(q: Question): QuestionWaveKey {
+  if (q.role === "boss") return "boss";
+  if (q.type === "meaning") return "meaning";
+  if (q.type === "fill_blank") return "fill_blank";
+  return q.relationType === "synonym" ? "synonym" : "antonym";
+}
+
 /**
- * ステージ用に「通常9問（ランダム）＋ボス1問（最後）」を構成し、
- * 各問題の選択肢順序もシャッフルする（判定は choice.id のためズレない）。
+ * ステージ用に「意味 → 類義語 → 対義語 → （穴埋め） → ボス」の順で問題を並べ、
+ * 各グループ内と選択肢順序をシャッフルする（判定は choice.id のためズレない）。
+ * 10問 (5-2-2-1) でも将来の 15問 (5-5-5) でも同じ関数でそのまま動く。
  */
 export function buildStageSession(
   questions: Question[],
   stage: StageMeta,
 ): Question[] {
   const pool = questions.filter((q) => q.stageId === stage.stageId);
-  const normals = shuffleArray(pool.filter((q) => q.role !== "boss"));
+  const normals = pool.filter((q) => q.role !== "boss");
   const bosses = shuffleArray(pool.filter((q) => q.role === "boss"));
 
-  const neededNormals = Math.max(0, stage.questionCount - 1);
-  const selectedNormals = normals.slice(0, neededNormals);
+  const byWave = {
+    meaning: shuffleArray(normals.filter((q) => q.type === "meaning")),
+    synonym: shuffleArray(
+      normals.filter((q) => q.type === "relation" && q.relationType === "synonym"),
+    ),
+    antonym: shuffleArray(
+      normals.filter((q) => q.type === "relation" && q.relationType === "antonym"),
+    ),
+    fill_blank: shuffleArray(normals.filter((q) => q.type === "fill_blank")),
+  };
+
+  const orderedNormals = [
+    ...byWave.meaning,
+    ...byWave.synonym,
+    ...byWave.antonym,
+    ...byWave.fill_blank,
+  ];
+
+  const neededNormals = Math.max(0, stage.questionCount - (bosses.length > 0 ? 1 : 0));
+  const selectedNormals = orderedNormals.slice(0, neededNormals);
   const selectedBoss = bosses[0];
 
-  const ordered = selectedBoss ? [...selectedNormals, selectedBoss] : pool.slice(0, stage.questionCount);
+  const ordered = selectedBoss
+    ? [...selectedNormals, selectedBoss]
+    : orderedNormals.slice(0, stage.questionCount);
 
   return ordered.map((q) => ({
     ...q,

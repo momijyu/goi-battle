@@ -30,6 +30,18 @@
     linear-gradient(180deg, #070b14 0%, #0f1b33 52%, #0a1020 100%);
 }
 
+.battle-stage-bg[data-wave="synonym"] {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(167, 139, 250, 0.24), transparent 60%),
+    linear-gradient(180deg, #0b0816 0%, #1d1238 52%, #0c0918 100%);
+}
+
+.battle-stage-bg[data-wave="antonym"] {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(251, 146, 60, 0.24), transparent 60%),
+    linear-gradient(180deg, #140b06 0%, #2e170a 52%, #120906 100%);
+}
+
 .battle-stage-bg[data-mode="boss"] {
   background:
     radial-gradient(ellipse at 50% 28%, rgba(244, 63, 94, 0.28), transparent 62%),
@@ -58,6 +70,18 @@
   background-size: 48px 48px;
   mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0) 88%);
   animation: floor-scroll 3.6s linear infinite;
+}
+
+.battle-stage-bg[data-wave="synonym"] .perspective-floor {
+  background-image:
+    linear-gradient(to right, rgba(167, 139, 250, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(167, 139, 250, 0.24) 1px, transparent 1px);
+}
+
+.battle-stage-bg[data-wave="antonym"] .perspective-floor {
+  background-image:
+    linear-gradient(to right, rgba(251, 146, 60, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 146, 60, 0.24) 1px, transparent 1px);
 }
 
 .battle-stage-bg[data-mode="boss"] .perspective-floor {
@@ -256,4 +280,51 @@
 
 .animate-word-impact {
   animation: word-impact 0.38s ease-out forwards;
+}
+
+/* 形式切り替わり時のカットイン演出 */
+@keyframes cutin-band {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+  18% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  82% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+}
+
+@keyframes cutin-text {
+  0% {
+    opacity: 0;
+    transform: translateX(-44px) scale(0.95);
+  }
+  20% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateX(6px) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(48px) scale(1.05);
+  }
+}
+
+.animate-cutin-band {
+  animation: cutin-band 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.animate-cutin-text {
+  animation: cutin-text 1.15s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
