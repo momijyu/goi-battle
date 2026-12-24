@@ -146,17 +146,12 @@ export function EnemySprite({ index, isBoss, bossEnemyId, animState }: EnemySpri
         : "animate-enemy-idle";
 
   return (
-    <div className="flex flex-col items-center gap-2 select-none">
-      <div className="flex items-center gap-2">
-        {isBoss && (
-          <span className="px-2 py-0.5 text-[10px] font-black tracking-widest bg-rose-500 text-white uppercase rounded">
-            BOSS
-          </span>
-        )}
-        <span className="text-xs font-bold tracking-wider text-slate-200/90 drop-shadow">
-          {enemy.palette.name}
+    <div className="flex flex-col items-center gap-1 select-none">
+      {isBoss && (
+        <span className="px-2 py-0.5 text-[10px] font-black tracking-widest bg-rose-500 text-white uppercase rounded">
+          BOSS
         </span>
-      </div>
+      )}
 
       <div className={`relative flex items-center justify-center ${sizeClass}`}>
         <div
