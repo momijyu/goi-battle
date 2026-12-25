@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.1",
+  "datasetVersion": "2026.12.3",
   "licenseNotices": [
     "Japanese WordNet (wn-ja v1.1) - Copyright (c) 2009-2011 NICT / Bond et al."
   ],
@@ -18,6 +18,15 @@
           "questionCount": 11,
           "allowedTypes": ["meaning", "relation"],
           "bossEnemyId": "slime_king"
+        },
+        {
+          "stageId": "normal_s2",
+          "order": 2,
+          "title": "ニュース・社会の語彙",
+          "description": "ニュースや文章でよく見かける重要語に挑戦",
+          "questionCount": 11,
+          "allowedTypes": ["meaning", "relation"],
+          "bossEnemyId": "slime_king"
         }
       ]
     },
@@ -31,6 +40,15 @@
           "order": 1,
           "title": "評論文・硬質語彙",
           "description": "手ごわい硬質表現に挑戦",
+          "questionCount": 11,
+          "allowedTypes": ["meaning", "relation"],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "hard_s2",
+          "order": 2,
+          "title": "文章・難語の関門",
+          "description": "誤用しやすい硬質語・慣用表現を制覇",
           "questionCount": 11,
           "allowedTypes": ["meaning", "relation"],
           "bossEnemyId": "golem_sage"

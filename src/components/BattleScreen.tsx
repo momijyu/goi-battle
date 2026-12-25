@@ -6,6 +6,16 @@ import {
   reshuffleQuestionChoices,
   type QuestionWaveKey,
 } from "../lib/questions";
+import {
+  isSoundEnabled,
+  playAttackHit,
+  playCountdownTick,
+  playCutin,
+  playMiss,
+  playTap,
+  setSoundEnabled,
+  unlockAudio,
+} from "../lib/sound";
 import { recordMistake } from "../lib/storage";
 import type { Question, StageMeta } from "../types/question";
 import { AttackBurstCanvas } from "./AttackBurstCanvas";
@@ -134,6 +144,7 @@ export function BattleScreen({
   );
   const [paused, setPaused] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
   const [flashKind, setFlashKind] = useState<"hit" | "damage" | null>(null);
   const [hitstop, setHitstop] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
@@ -160,6 +171,7 @@ export function BattleScreen({
   const defeatedNormalRef = useRef(0);
   const usedIdsRef = useRef<Set<string>>(new Set(questions.map((q) => q.id)));
   const queueRef = useRef<Question[]>(questions);
+  const lastWarnSecRef = useRef<number | null>(null);
   const mistakesRef = useRef<{ question: Question; reason: "wrong" | "timeout" }[]>([]);
 
   const clearScheduledTimers = useCallback(() => {
@@ -208,13 +220,14 @@ export function BattleScreen({
   // 開始時の最初のカットイン
   useEffect(() => {
     if (questions.length === 0) return;
+    playCutin(questions[0].role === "boss");
     schedule(() => {
       if (phaseRef.current === "cutin") {
         lastTickRef.current = performance.now();
         setPhaseSafe("question");
       }
     }, CUTIN_AUTO_MS);
-  }, [questions.length, schedule, setPhaseSafe]);
+  }, [questions, schedule, setPhaseSafe]);
 
   // タブ離脱時にタイマーを一時停止して復帰時の即死を防ぐ
   useEffect(() => {
@@ -296,6 +309,7 @@ export function BattleScreen({
       const nextLimit = getQuestionTimeLimitMs(nextQuestion, defaultTimeLimitMs);
       remainingRef.current = nextLimit;
       lastTickRef.current = performance.now();
+      lastWarnSecRef.current = null;
       setQueue(nextQueue);
       setAttemptSeq((s) => s + 1);
       setIsRetryTurn(!wasCorrect);
@@ -306,6 +320,7 @@ export function BattleScreen({
       setRemainingMs(nextLimit);
 
       if (wasCorrect && prevWave !== nextWave) {
+        playCutin(nextQuestion.role === "boss");
         setPhaseSafe("cutin");
         schedule(() => {
           if (phaseRef.current === "cutin") {
@@ -337,6 +352,7 @@ export function BattleScreen({
       recordMistake(currentQuestion.id, currentQuestion.difficulty, reason);
       mistakesRef.current = [...mistakesRef.current, { question: currentQuestion, reason }];
       setLastOutcome({ kind: reason });
+      playMiss(reason === "timeout");
 
       schedule(() => {
         setFlashKind(null);
@@ -399,11 +415,12 @@ export function BattleScreen({
         bossDefeated,
       });
 
-      // 極短ヒットストップ（50ms）後にフラッシュ＋花火バーストを解放
+      // 極短ヒットストップ（50ms）後にフラッシュ＋花火バースト＋斬撃SEを解放
       schedule(() => {
         setHitstop(false);
         setFlashKind("hit");
         setBurstKey((k) => k + 1);
+        playAttackHit(nextCombo, speedTier, currentQuestion.role === "boss", bossDefeated);
       }, HITSTOP_MS);
 
       schedule(() => {
@@ -495,6 +512,14 @@ export function BattleScreen({
       const next = Math.max(0, remainingRef.current - dt);
       remainingRef.current = next;
       setRemainingMs(next);
+
+      if (next > 0 && next <= TIMER_WARNING_MS) {
+        const sec = Math.ceil(next / 1000);
+        if (lastWarnSecRef.current !== sec) {
+          lastWarnSecRef.current = sec;
+          playCountdownTick(sec);
+        }
+      }
 
       if (next <= 0) {
         handleWrongOrTimeout("timeout", null);
@@ -675,43 +700,38 @@ export function BattleScreen({
         />
       )}
 
-      {/* 上部HUD */}
+      {/* 上部HUD（スマホ360pxでも絶対に折り返さない2段整理） */}
       <header className="relative z-10 w-full max-w-2xl mx-auto px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-1">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={openExitConfirm}
-              className="game-btn-ghost px-2.5 py-1 text-xs font-black cursor-pointer"
+              className="game-btn-ghost px-2.5 py-1 text-xs font-black whitespace-nowrap cursor-pointer"
             >
               やめる
             </button>
-            <div className="min-w-0">
-              <div className="text-[10px] font-bold tracking-wider text-sky-300 uppercase">
-                {difficultyLabel} / {stage.title}
-              </div>
-              <div className="text-sm font-black tabular-nums flex items-baseline gap-1.5">
-                {remainingEnemies === 0 ? (
-                  <span className="text-yellow-300">{enemyTotal}体 撃破!</span>
-                ) : isBoss ? (
-                  <span className="text-rose-300">最終 {currentEnemyNum} / {enemyTotal} 体目</span>
-                ) : (
-                  <>
-                    <span>
-                      {defeatedCount} <span className="text-slate-400 font-semibold">/ {enemyTotal} 体</span>
-                    </span>
-                    <span className="text-[10px] font-bold text-slate-400">
-                      (あと{remainingEnemies})
-                    </span>
-                  </>
-                )}
-              </div>
-            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const next = !soundOn;
+                setSoundEnabled(next);
+                setSoundOn(next);
+                if (next) {
+                  unlockAudio();
+                  playTap();
+                }
+              }}
+              aria-label={soundOn ? "効果音をオフにする" : "効果音をオンにする"}
+              className="game-btn-ghost px-2 py-1 text-[11px] font-black whitespace-nowrap cursor-pointer"
+            >
+              {soundOn ? "音ON" : "消音"}
+            </button>
           </div>
 
           {/* ライフ3 & スコア・コンボ */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-1" aria-label={`ライフ ${lives} / ${MAX_LIVES}`}>
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="flex items-center gap-0.5" aria-label={`ライフ ${lives} / ${MAX_LIVES}`}>
               {Array.from({ length: MAX_LIVES }).map((_, i) => (
                 <span
                   key={i}
@@ -723,7 +743,7 @@ export function BattleScreen({
                 </span>
               ))}
             </div>
-            <div className="text-right tabular-nums leading-tight">
+            <div className="text-right tabular-nums leading-tight whitespace-nowrap min-w-[54px]">
               <div
                 key={scoreBumpKey}
                 className={`text-sm font-black text-amber-300 ${scoreBumpKey > 0 ? "animate-hud-bump" : ""}`}
@@ -743,6 +763,26 @@ export function BattleScreen({
               </div>
             </div>
           </div>
+        </div>
+
+        <div className="mt-1.5 flex items-center justify-between gap-2 text-[11px]">
+          <span className="truncate font-bold text-sky-300">
+            {difficultyLabel} / {stage.title}
+          </span>
+          <span className="shrink-0 whitespace-nowrap font-black tabular-nums text-white">
+            {remainingEnemies === 0 ? (
+              <span className="text-yellow-300">{enemyTotal}体 撃破!</span>
+            ) : isBoss ? (
+              <span className="text-rose-300">最終 {currentEnemyNum} / {enemyTotal} 体目</span>
+            ) : (
+              <>
+                {defeatedCount} <span className="text-slate-400 font-semibold">/ {enemyTotal} 体</span>
+                <span className="ml-1 text-[10px] font-bold text-slate-400">
+                  (あと{remainingEnemies})
+                </span>
+              </>
+            )}
+          </span>
         </div>
 
         {/* 進行ゲージ（敵10体分：通常9体＋ボス1体＝計10マス、ボス枠はHP2で半分→全点灯） */}

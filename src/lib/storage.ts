@@ -57,6 +57,16 @@ export function recordMistake(
   safeWriteJson(WRONG_WORDS_KEY, map);
 }
 
+export function removeMistake(questionId: string): void {
+  const map = loadWrongWords();
+  delete map[questionId];
+  safeWriteJson(WRONG_WORDS_KEY, map);
+}
+
+export function clearMistakes(): void {
+  safeWriteJson(WRONG_WORDS_KEY, {});
+}
+
 export function loadStageProgress(): Record<string, StageProgress> {
   return safeReadJson<Record<string, StageProgress>>(STAGE_PROGRESS_KEY, {});
 }

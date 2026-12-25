@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { playResultFanfare, playStampLand } from "../lib/sound";
 import type { StageProgress } from "../lib/storage";
 import type { StageMeta } from "../types/question";
 import { AttackBurstCanvas } from "./AttackBurstCanvas";
@@ -82,10 +83,15 @@ export function ResultScreen({
   const [burstKey, setBurstKey] = useState(0);
 
   useEffect(() => {
-    if (!outcome.cleared) return;
-    const t = window.setTimeout(() => setBurstKey(1), 230);
+    const t = window.setTimeout(() => {
+      playStampLand();
+      playResultFanfare(rank);
+      if (outcome.cleared) {
+        setBurstKey(1);
+      }
+    }, 230);
     return () => window.clearTimeout(t);
-  }, [outcome.cleared]);
+  }, [outcome.cleared, rank]);
 
   return (
     <div className="battle-stage-bg min-h-dvh w-full flex flex-col items-center justify-center p-4">

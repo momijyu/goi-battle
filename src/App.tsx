@@ -2,11 +2,18 @@ import { useEffect, useState } from "react";
 import { BattleScreen, type BattleOutcome } from "./components/BattleScreen";
 import { GameLogo } from "./components/GameLogo";
 import { ResultScreen } from "./components/ResultScreen";
+import { ReviewModal } from "./components/ReviewModal";
 import {
   buildStageSession,
   loadManifest,
   loadQuestionsForDifficulty,
 } from "./lib/questions";
+import {
+  isSoundEnabled,
+  playTap,
+  setSoundEnabled,
+  unlockAudio,
+} from "./lib/sound";
 import {
   loadStageProgress,
   loadWrongWords,
@@ -43,7 +50,9 @@ export function App() {
     loadStageProgress(),
   );
   const [wrongCount, setWrongCount] = useState<number>(() => Object.keys(loadWrongWords()).length);
+  const [showReview, setShowReview] = useState(false);
   const [showLicense, setShowLicense] = useState(false);
+  const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
   const [screen, setScreen] = useState<Screen>({ kind: "home" });
 
   useEffect(() => {
@@ -61,6 +70,8 @@ export function App() {
 
   const startStage = async (difficulty: Difficulty, stage: StageMeta) => {
     if (!manifest) return;
+    unlockAudio();
+    playTap();
     setError(null);
     setLoadingStageId(stage.stageId);
     try {
@@ -161,7 +172,11 @@ export function App() {
                     key={diff}
                     type="button"
                     disabled={!manifest}
-                    onClick={() => setScreen({ kind: "stages", difficulty: diff })}
+                    onClick={() => {
+                      unlockAudio();
+                      playTap();
+                      setScreen({ kind: "stages", difficulty: diff });
+                    }}
                     className={`p-5 text-left cursor-pointer disabled:opacity-50 ${
                       isHard ? "game-btn-danger" : "game-btn-primary"
                     }`}
@@ -181,10 +196,18 @@ export function App() {
               })}
             </div>
 
-            {wrongCount > 0 && (
-              <div className="text-xs text-slate-300/80">
-                復習用に記録済み: <span className="font-black text-rose-300">{wrongCount}語</span>
-              </div>
+            {wrongCount > 0 && manifest && (
+              <button
+                type="button"
+                onClick={() => {
+                  unlockAudio();
+                  playTap();
+                  setShowReview(true);
+                }}
+                className="game-btn-ghost px-4 py-2 text-xs font-black cursor-pointer"
+              >
+                間違えた語彙を見る（<span className="text-rose-300 tabular-nums">{wrongCount}語</span>）
+              </button>
             )}
           </div>
         )}
@@ -260,16 +283,41 @@ export function App() {
         )}
       </div>
 
-      <footer className="relative z-10 w-full max-w-xl mx-auto pt-4 flex items-center justify-between text-[11px] text-slate-500">
+      <footer className="relative z-10 w-full max-w-xl mx-auto pt-4 flex items-center justify-between gap-2 text-[11px] text-slate-500">
         <span>Dataset v{manifest?.datasetVersion ?? "-"}</span>
-        <button
-          type="button"
-          onClick={() => setShowLicense(true)}
-          className="hover:text-slate-300 underline cursor-pointer"
-        >
-          クレジット / ライセンス
-        </button>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              const next = !soundOn;
+              setSoundEnabled(next);
+              setSoundOn(next);
+              if (next) {
+                unlockAudio();
+                playTap();
+              }
+            }}
+            className="hover:text-slate-300 underline cursor-pointer"
+          >
+            効果音: {soundOn ? "ON" : "OFF"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setShowLicense(true)}
+            className="hover:text-slate-300 underline cursor-pointer"
+          >
+            クレジット / ライセンス
+          </button>
+        </div>
       </footer>
+
+      {showReview && manifest && (
+        <ReviewModal
+          manifest={manifest}
+          onClose={() => setShowReview(false)}
+          onChangeCount={setWrongCount}
+        />
+      )}
 
       {showLicense && (
         <div
