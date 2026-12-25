@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { setBgmMood } from "../lib/bgm";
-import { playResultFanfare, playStampLand } from "../lib/sound";
+import { buildShareText, buildXIntentUrl } from "../lib/share";
+import { playResultFanfare, playStampLand, playTap } from "../lib/sound";
 import type { StageProgress } from "../lib/storage";
 import type { StageMeta } from "../types/question";
 import { AttackBurstCanvas } from "./AttackBurstCanvas";
@@ -82,6 +83,31 @@ export function ResultScreen({
   const rank = computeRank(outcome);
   const rankStyle = RANK_STYLES[rank];
   const [burstKey, setBurstKey] = useState(0);
+  const [copied, setCopied] = useState(false);
+
+  const lastMistakeWord = outcome.mistakes[outcome.mistakes.length - 1]?.question.targetWord;
+  const shareText = buildShareText({
+    difficultyLabel,
+    stageTitle: stage.title,
+    cleared: outcome.cleared,
+    rank,
+    score: outcome.score,
+    maxCombo: outcome.maxCombo,
+    defeatedCount: outcome.defeatedCount,
+    enemyTotal: outcome.enemyTotal,
+    lastMistakeWord,
+  });
+
+  const handleCopyShare = async () => {
+    playTap();
+    try {
+      await navigator.clipboard.writeText(shareText);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1800);
+    } catch {
+      // クリップボード非対応環境では何もしない
+    }
+  };
 
   useEffect(() => {
     const t = window.setTimeout(() => {
@@ -260,6 +286,25 @@ export function ResultScreen({
             className="game-btn-ghost flex-1 py-3 font-black cursor-pointer"
           >
             ステージ選択
+          </button>
+        </div>
+
+        <div className="relative z-10 mt-3 flex items-center justify-center gap-3 text-xs font-bold">
+          <a
+            href={buildXIntentUrl(shareText)}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => playTap()}
+            className="px-3 py-1.5 border border-slate-600 bg-slate-900/90 hover:border-sky-400 hover:text-sky-200 text-slate-200 rounded-[3px] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            Xで共有
+          </a>
+          <button
+            type="button"
+            onClick={() => void handleCopyShare()}
+            className="px-3 py-1.5 border border-slate-600 bg-slate-900/90 hover:border-emerald-400 hover:text-emerald-200 text-slate-200 rounded-[3px] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            {copied ? "コピーしました" : "結果をコピー"}
           </button>
         </div>
       </div>
