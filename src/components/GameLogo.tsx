@@ -178,10 +178,10 @@ export function GameLogo() {
   const battle = layoutWord("BATTLE", 20, 102);
 
   return (
-    <div className="flex flex-col items-center select-none mb-7">
+    <div className="flex flex-col items-center select-none mb-4 sm:mb-5">
       <svg
         viewBox="0 0 390 186"
-        className="w-full max-w-[360px] sm:max-w-[460px] h-auto overflow-visible drop-shadow-[0_14px_24px_rgba(0,0,0,0.65)]"
+        className="w-full max-w-[360px] sm:max-w-[420px] h-auto overflow-visible drop-shadow-[0_14px_24px_rgba(0,0,0,0.65)]"
         shapeRendering="crispEdges"
         role="img"
         aria-label="goi-battle"

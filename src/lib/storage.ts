@@ -15,9 +15,12 @@ export interface StageProgress {
   clearedAt?: string;
 }
 
+export type PlayMode = "vocab" | "fill_blank";
+
 const WRONG_WORDS_KEY = "goi-battle:wrong-words:v1";
 const STAGE_PROGRESS_KEY = "goi-battle:stage-progress:v1";
 const RECENT_QUESTIONS_KEY = "goi-battle:recent-questions:v1";
+const PLAY_MODE_KEY = "goi-battle:play-mode:v1";
 
 function safeReadJson<T>(key: string, fallback: T): T {
   try {
@@ -111,4 +114,21 @@ export function recordRecentQuestionIds(
   const merged = [...kept, ...questionIds];
   all[stageId] = merged.length > maxKeep ? merged.slice(merged.length - maxKeep) : merged;
   safeWriteJson(RECENT_QUESTIONS_KEY, all);
+}
+
+export function loadPlayMode(): PlayMode {
+  try {
+    const raw = window.localStorage.getItem(PLAY_MODE_KEY);
+    return raw === "fill_blank" ? "fill_blank" : "vocab";
+  } catch {
+    return "vocab";
+  }
+}
+
+export function savePlayMode(mode: PlayMode): void {
+  try {
+    window.localStorage.setItem(PLAY_MODE_KEY, mode);
+  } catch {
+    // ストレージ不可時はメモリのみ
+  }
 }

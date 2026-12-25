@@ -21,11 +21,14 @@ import {
   unlockAudio,
 } from "./lib/sound";
 import {
+  loadPlayMode,
   loadRecentQuestionIds,
   loadStageProgress,
   loadWrongWords,
   recordRecentQuestionIds,
+  savePlayMode,
   saveStageResult,
+  type PlayMode,
   type StageProgress,
 } from "./lib/storage";
 import type { Difficulty, Manifest, Question, StageMeta } from "./types/question";
@@ -62,7 +65,58 @@ export function App() {
   const [showLicense, setShowLicense] = useState(false);
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
   const [bgmOn, setBgmOn] = useState(() => isBgmEnabled());
+  const [playMode, setPlayMode] = useState<PlayMode>(() => loadPlayMode());
   const [screen, setScreen] = useState<Screen>({ kind: "home" });
+
+  const selectPlayMode = (next: PlayMode) => {
+    if (next === playMode) return;
+    unlockAudio();
+    playTap();
+    setPlayMode(next);
+    savePlayMode(next);
+  };
+
+  const filterStagesByMode = (stages: readonly StageMeta[]): StageMeta[] =>
+    playMode === "fill_blank"
+      ? stages.filter((s) => s.allowedTypes.includes("fill_blank"))
+      : stages.filter((s) => !s.allowedTypes.every((t) => t === "fill_blank"));
+
+  const renderModeTabs = (compact = false) => (
+    <div
+      role="tablist"
+      aria-label="出題モード"
+      className={`grid grid-cols-2 gap-1.5 p-1 rounded-[4px] border-2 border-slate-700 bg-slate-950/85 ${
+        compact ? "mb-4" : "mb-5"
+      }`}
+    >
+      <button
+        type="button"
+        role="tab"
+        aria-selected={playMode === "vocab"}
+        onClick={() => selectPlayMode("vocab")}
+        className={`py-2 px-2 text-xs sm:text-sm font-black rounded-[3px] border transition-colors cursor-pointer whitespace-nowrap ${
+          playMode === "vocab"
+            ? "border-sky-400 bg-sky-950/90 text-sky-100 shadow-[inset_0_-2px_0_rgba(56,189,248,0.65)]"
+            : "border-transparent text-slate-400 hover:text-slate-200"
+        }`}
+      >
+        意味・類義・対義
+      </button>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={playMode === "fill_blank"}
+        onClick={() => selectPlayMode("fill_blank")}
+        className={`py-2 px-2 text-xs sm:text-sm font-black rounded-[3px] border transition-colors cursor-pointer whitespace-nowrap ${
+          playMode === "fill_blank"
+            ? "border-emerald-400 bg-emerald-950/90 text-emerald-100 shadow-[inset_0_-2px_0_rgba(52,211,153,0.65)]"
+            : "border-transparent text-slate-400 hover:text-slate-200"
+        }`}
+      >
+        文脈穴埋め
+      </button>
+    </div>
+  );
 
   // 画面に応じた BGM 切り替え（バトル中は BattleScreen、結果画面は ResultScreen 側で制御）
   useEffect(() => {
@@ -189,11 +243,8 @@ export function App() {
 
       <div className="relative z-10 flex-1 w-full max-w-xl mx-auto flex flex-col items-center justify-center">
         {screen.kind === "home" && (
-          <div className="w-full text-center">
+          <div className="w-full text-center pb-8 sm:pb-20">
             <GameLogo />
-            <p className="hidden sm:block text-xs font-bold text-slate-400 mb-7">
-              PCは1〜4キーで即回答
-            </p>
 
             {error && (
               <div className="mb-4 border-2 border-rose-500 bg-rose-950/85 p-3 text-xs font-bold text-rose-100 rounded-[3px]">
@@ -201,10 +252,20 @@ export function App() {
               </div>
             )}
 
+            {renderModeTabs()}
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
               {(["normal", "hard"] as Difficulty[]).map((diff) => {
                 const meta = manifest?.difficulties[diff];
                 const isHard = diff === "hard";
+                const subtitle =
+                  playMode === "fill_blank"
+                    ? isHard
+                      ? "硬質な文脈穴埋め（12〜13秒）"
+                      : "日常・仕事の穴埋め（11〜12秒）"
+                    : isHard
+                      ? "評論文・硬質語彙（10〜13秒）"
+                      : "日常・仕事の基本語（8〜11秒）";
                 return (
                   <button
                     key={diff}
@@ -219,15 +280,22 @@ export function App() {
                       isHard ? "game-btn-danger" : "game-btn-primary"
                     }`}
                   >
-                    <div className="text-2xl font-black mb-1">
-                      {meta?.label ?? (isHard ? "難しい" : "普通")}
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="text-2xl font-black">
+                        {meta?.label ?? (isHard ? "難しい" : "普通")}
+                      </span>
+                      {playMode === "fill_blank" && (
+                        <span className="px-2 py-0.5 text-[10px] font-black border border-emerald-400/80 bg-emerald-950/80 text-emerald-200 rounded-[2px]">
+                          穴埋め
+                        </span>
+                      )}
                     </div>
                     <div
                       className={`text-xs font-bold ${
                         isHard ? "text-rose-200/80" : "text-sky-200/80"
                       }`}
                     >
-                      {isHard ? "評論文・硬質語彙（10〜13秒）" : "日常・仕事の基本語（8〜11秒）"}
+                      {subtitle}
                     </div>
                   </button>
                 );
@@ -247,6 +315,10 @@ export function App() {
                 間違えた語彙を見る（<span className="text-rose-300 tabular-nums">{wrongCount}語</span>）
               </button>
             )}
+
+            <p className="hidden sm:block mt-5 text-[11px] font-bold text-slate-500">
+              PCは1〜4キーで即回答
+            </p>
           </div>
         )}
 
@@ -275,47 +347,65 @@ export function App() {
               </div>
             )}
 
+            {renderModeTabs(true)}
+
             <div className="flex flex-col gap-3">
-              {manifest.difficulties[screen.difficulty].stages.map((stage) => {
-                const prog = progressMap[stage.stageId];
-                const isLoading = loadingStageId === stage.stageId;
-                return (
-                  <button
-                    key={stage.stageId}
-                    type="button"
-                    disabled={isLoading}
-                    onClick={() => void startStage(screen.difficulty, stage)}
-                    className={`w-full p-4 text-left cursor-pointer disabled:opacity-60 ${
-                      screen.difficulty === "hard" ? "game-btn-danger" : "game-btn-primary"
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-xs font-black text-slate-300">
-                        ステージ {stage.order}
-                      </span>
-                      {prog?.cleared && (
-                        <span className="px-2 py-0.5 text-[10px] font-black bg-emerald-500/20 border border-emerald-400 text-emerald-200 rounded-[2px]">
-                          クリア済
-                        </span>
-                      )}
-                    </div>
-                    <div className="text-xl font-black text-white mb-1">{stage.title}</div>
-                    <div className="text-xs font-bold text-slate-200/80 mb-2">{stage.description}</div>
-                    <div className="flex items-center justify-between text-[11px] font-black text-slate-200/90">
-                      <span>敵10体撃破 / ライフ3</span>
-                      {prog ? (
-                        <span className="text-amber-300 tabular-nums">
-                          最高 {prog.bestScore.toLocaleString()}
-                        </span>
-                      ) : (
-                        <span className={screen.difficulty === "hard" ? "text-rose-200" : "text-sky-200"}>
-                          {isLoading ? "読込中..." : "挑戦する"}
-                        </span>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
+              {filterStagesByMode(manifest.difficulties[screen.difficulty].stages).map(
+                (stage, idx) => {
+                  const prog = progressMap[stage.stageId];
+                  const isLoading = loadingStageId === stage.stageId;
+                  const isFillBlank = stage.allowedTypes.includes("fill_blank");
+                  return (
+                    <button
+                      key={stage.stageId}
+                      type="button"
+                      disabled={isLoading}
+                      onClick={() => void startStage(screen.difficulty, stage)}
+                      className={`w-full p-4 text-left cursor-pointer disabled:opacity-60 ${
+                        screen.difficulty === "hard" ? "game-btn-danger" : "game-btn-primary"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-black text-slate-300">
+                            ステージ {idx + 1}
+                          </span>
+                          {isFillBlank && (
+                            <span className="px-1.5 py-0.5 text-[10px] font-black border border-emerald-400/80 bg-emerald-950/80 text-emerald-200 rounded-[2px]">
+                              穴埋め
+                            </span>
+                          )}
+                        </div>
+                        {prog?.cleared && (
+                          <span className="px-2 py-0.5 text-[10px] font-black bg-emerald-500/20 border border-emerald-400 text-emerald-200 rounded-[2px]">
+                            クリア済
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-xl font-black text-white mb-1">{stage.title}</div>
+                      <div className="text-xs font-bold text-slate-200/80 mb-2">
+                        {stage.description}
+                      </div>
+                      <div className="flex items-center justify-between text-[11px] font-black text-slate-200/90">
+                        <span>敵10体撃破 / ライフ3</span>
+                        {prog ? (
+                          <span className="text-amber-300 tabular-nums">
+                            最高 {prog.bestScore.toLocaleString()}
+                          </span>
+                        ) : (
+                          <span
+                            className={
+                              screen.difficulty === "hard" ? "text-rose-200" : "text-sky-200"
+                            }
+                          >
+                            {isLoading ? "読込中..." : "挑戦する"}
+                          </span>
+                        )}
+                      </div>
+                    </button>
+                  );
+                },
+              )}
             </div>
           </div>
         )}

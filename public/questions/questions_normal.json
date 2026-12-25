@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.5",
+  "datasetVersion": "2026.12.6",
   "difficulty": "normal",
   "questions": [
     {
@@ -7014,6 +7014,2658 @@
       ],
       "answerId": "a",
       "explanation": "千年に一度あるかないかのめったにない好機。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0101",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "財源",
+      "reading": "ざいげん",
+      "prompt": "新制度を続けるための確かな{{blank}}がまだ見えない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "財源",
+          "reading": "ざいげん"
+        },
+        {
+          "id": "b",
+          "text": "世論",
+          "reading": "よろん"
+        },
+        {
+          "id": "c",
+          "text": "懸案",
+          "reading": "けんあん"
+        },
+        {
+          "id": "d",
+          "text": "規制",
+          "reading": "きせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "政策や事業をまかなう資金の出どころ。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "ニュース"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0102",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "懸案",
+      "reading": "けんあん",
+      "prompt": "長年先送りされた{{blank}}の解決にようやく道筋が出た。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "懸案",
+          "reading": "けんあん"
+        },
+        {
+          "id": "b",
+          "text": "成果",
+          "reading": "せいか"
+        },
+        {
+          "id": "c",
+          "text": "財源",
+          "reading": "ざいげん"
+        },
+        {
+          "id": "d",
+          "text": "景気",
+          "reading": "けいき"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "まだ片付いていない気がかりな課題。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "ニュース"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0103",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "開示",
+      "reading": "かいじ",
+      "prompt": "企業は事故の経緯と再発防止策を速やかに{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "開示",
+          "reading": "かいじ"
+        },
+        {
+          "id": "b",
+          "text": "隠蔽",
+          "reading": "いんぺい"
+        },
+        {
+          "id": "c",
+          "text": "規制",
+          "reading": "きせい"
+        },
+        {
+          "id": "d",
+          "text": "削減",
+          "reading": "さくげん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "情報や内容を公にして見せること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0104",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "見解",
+      "reading": "けんかい",
+      "prompt": "この問題については専門家の間でも{{blank}}が割れている。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "見解",
+          "reading": "けんかい"
+        },
+        {
+          "id": "b",
+          "text": "規制",
+          "reading": "きせい"
+        },
+        {
+          "id": "c",
+          "text": "財源",
+          "reading": "ざいげん"
+        },
+        {
+          "id": "d",
+          "text": "黒字",
+          "reading": "くろじ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "物事に対する考え方や判断。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "ニュース"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0105",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "低迷",
+      "reading": "ていめい",
+      "prompt": "長引く円安の影響で、輸入関連の業績が{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "低迷",
+          "reading": "ていめい"
+        },
+        {
+          "id": "b",
+          "text": "好調",
+          "reading": "こうちょう"
+        },
+        {
+          "id": "c",
+          "text": "繁栄",
+          "reading": "はんえい"
+        },
+        {
+          "id": "d",
+          "text": "隆盛",
+          "reading": "りゅうせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "勢いが弱まり、伸び悩んで落ち込むこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "経済"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0106",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "規制",
+      "reading": "きせい",
+      "prompt": "安全確保のため、ドローン飛行に関する{{blank}}が強化された。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "規制",
+          "reading": "きせい"
+        },
+        {
+          "id": "b",
+          "text": "緩和",
+          "reading": "かんわ"
+        },
+        {
+          "id": "c",
+          "text": "減税",
+          "reading": "げんぜい"
+        },
+        {
+          "id": "d",
+          "text": "供給",
+          "reading": "きょうきゅう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "規則や基準を設けて行動や取引を制限すること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0107",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "黒字",
+      "reading": "くろじ",
+      "prompt": "コスト見直しが実り、三年ぶりに営業{{blank}}へ転換した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "黒字",
+          "reading": "くろじ"
+        },
+        {
+          "id": "b",
+          "text": "赤字",
+          "reading": "あかじ"
+        },
+        {
+          "id": "c",
+          "text": "低迷",
+          "reading": "ていめい"
+        },
+        {
+          "id": "d",
+          "text": "過疎",
+          "reading": "かそ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "収入が支出を上回るプラスの収支。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "経済"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0108",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "需要",
+      "reading": "じゅよう",
+      "prompt": "夏休みに入り、国内旅行の{{blank}}が一気に高まった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "需要",
+          "reading": "じゅよう"
+        },
+        {
+          "id": "b",
+          "text": "赤字",
+          "reading": "あかじ"
+        },
+        {
+          "id": "c",
+          "text": "規制",
+          "reading": "きせい"
+        },
+        {
+          "id": "d",
+          "text": "懸案",
+          "reading": "けんあん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "商品やサービスを求め、買おうとする動き。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "経済"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0109",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "供給",
+      "reading": "きょうきゅう",
+      "prompt": "猛暑の不作で、一部野菜の{{blank}}が追いついていない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "供給",
+          "reading": "きょうきゅう"
+        },
+        {
+          "id": "b",
+          "text": "需要",
+          "reading": "じゅよう"
+        },
+        {
+          "id": "c",
+          "text": "世論",
+          "reading": "よろん"
+        },
+        {
+          "id": "d",
+          "text": "減税",
+          "reading": "げんぜい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "必要な商品や資源を市場に届けること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "経済"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0110",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "物価高",
+      "reading": "ぶっかだか",
+      "prompt": "{{blank}}が家計を圧迫し、節約志向が強まっている。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "物価高",
+          "reading": "ぶっかだか"
+        },
+        {
+          "id": "b",
+          "text": "黒字化",
+          "reading": "くろじか"
+        },
+        {
+          "id": "c",
+          "text": "民主化",
+          "reading": "みんしゅか"
+        },
+        {
+          "id": "d",
+          "text": "好景気",
+          "reading": "こうけいき"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "日用品などの価格水準が全般に上昇している状態。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "経済"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0111",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "雇用",
+      "reading": "こよう",
+      "prompt": "省人化が進む一方、介護分野では{{blank}}不足が続く。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "雇用",
+          "reading": "こよう"
+        },
+        {
+          "id": "b",
+          "text": "財源",
+          "reading": "ざいげん"
+        },
+        {
+          "id": "c",
+          "text": "世論",
+          "reading": "よろん"
+        },
+        {
+          "id": "d",
+          "text": "増税",
+          "reading": "ぞうぜい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "労働者を雇い入れることや、働く場のこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0112",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "過疎",
+      "reading": "かそ",
+      "prompt": "若者の都市流出により、山間部の{{blank}}が深刻化した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "過疎",
+          "reading": "かそ"
+        },
+        {
+          "id": "b",
+          "text": "過密",
+          "reading": "かみつ"
+        },
+        {
+          "id": "c",
+          "text": "繁栄",
+          "reading": "はんえい"
+        },
+        {
+          "id": "d",
+          "text": "隆盛",
+          "reading": "りゅうせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "地域の人口が減りすぎて活力が失われる状態。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0113",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "福祉",
+      "reading": "ふくし",
+      "prompt": "高齢者が安心して暮らせる地域{{blank}}の充実が急務だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "福祉",
+          "reading": "ふくし"
+        },
+        {
+          "id": "b",
+          "text": "黒字",
+          "reading": "くろじ"
+        },
+        {
+          "id": "c",
+          "text": "赤字",
+          "reading": "あかじ"
+        },
+        {
+          "id": "d",
+          "text": "相場",
+          "reading": "そうば"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "人々の暮らしを支え、幸せを守る公的な仕組み。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0114",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "増税",
+      "reading": "ぞうぜい",
+      "prompt": "社会保障を支えるため、将来的な{{blank}}が議論された。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "増税",
+          "reading": "ぞうぜい"
+        },
+        {
+          "id": "b",
+          "text": "減税",
+          "reading": "げんぜい"
+        },
+        {
+          "id": "c",
+          "text": "黒字",
+          "reading": "くろじ"
+        },
+        {
+          "id": "d",
+          "text": "好調",
+          "reading": "こうちょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "税率を上げたり新しい税を設けたりすること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "政治"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0115",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "減税",
+      "reading": "げんぜい",
+      "prompt": "家計の負担を軽くするため、一時的な{{blank}}が決まった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "減税",
+          "reading": "げんぜい"
+        },
+        {
+          "id": "b",
+          "text": "増税",
+          "reading": "ぞうぜい"
+        },
+        {
+          "id": "c",
+          "text": "過疎",
+          "reading": "かそ"
+        },
+        {
+          "id": "d",
+          "text": "低迷",
+          "reading": "ていめい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "税金を引き下げて納税者の負担を軽減すること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "政治"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0116",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "精査",
+      "reading": "せいさ",
+      "prompt": "予算案に無駄がないか、項目ごとに細かく{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "精査",
+          "reading": "せいさ"
+        },
+        {
+          "id": "b",
+          "text": "放置",
+          "reading": "ほうち"
+        },
+        {
+          "id": "c",
+          "text": "黙認",
+          "reading": "もくにん"
+        },
+        {
+          "id": "d",
+          "text": "概算",
+          "reading": "がいさん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "細部まで丁寧に調べて確かめること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "ニュース"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0117",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "折衝",
+      "reading": "せっしょう",
+      "prompt": "関係省庁との{{blank}}がまとまり、来年度の実施が決まった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "折衝",
+          "reading": "せっしょう"
+        },
+        {
+          "id": "b",
+          "text": "黙殺",
+          "reading": "もくさつ"
+        },
+        {
+          "id": "c",
+          "text": "放置",
+          "reading": "ほうち"
+        },
+        {
+          "id": "d",
+          "text": "中断",
+          "reading": "ちゅうだん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "合意を目指して相手と利害を調整し交渉すること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "政治"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0118",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "相違",
+      "reading": "そうい",
+      "prompt": "両社の説明には、日程や費用の面で大きな{{blank}}がある。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "相違",
+          "reading": "そうい"
+        },
+        {
+          "id": "b",
+          "text": "一致",
+          "reading": "いっち"
+        },
+        {
+          "id": "c",
+          "text": "合意",
+          "reading": "ごうい"
+        },
+        {
+          "id": "d",
+          "text": "妥結",
+          "reading": "だけつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "比べる二つのものの間に違いがあること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "ニュース"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0119",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "停滞",
+      "reading": "ていたい",
+      "prompt": "法案の審議が{{blank}}し、会期内の成立が危ぶまれる。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "停滞",
+          "reading": "ていたい"
+        },
+        {
+          "id": "b",
+          "text": "推進",
+          "reading": "すいしん"
+        },
+        {
+          "id": "c",
+          "text": "発展",
+          "reading": "はってん"
+        },
+        {
+          "id": "d",
+          "text": "加速",
+          "reading": "かそく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "進みが滞り、止まったまま動かないこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "政治"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0120",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "推進",
+      "reading": "すいしん",
+      "prompt": "自治体は再生エネルギーの導入を積極的に{{blank}}している。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "推進",
+          "reading": "すいしん"
+        },
+        {
+          "id": "b",
+          "text": "阻害",
+          "reading": "そがい"
+        },
+        {
+          "id": "c",
+          "text": "抑制",
+          "reading": "よくせい"
+        },
+        {
+          "id": "d",
+          "text": "撤回",
+          "reading": "てっかい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "目的の実現に向けて物事を前へ進めること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0121",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "抑制",
+      "reading": "よくせい",
+      "prompt": "電気代の上昇を{{blank}}する支援策が検討されている。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "抑制",
+          "reading": "よくせい"
+        },
+        {
+          "id": "b",
+          "text": "拡大",
+          "reading": "かくだい"
+        },
+        {
+          "id": "c",
+          "text": "促進",
+          "reading": "そくしん"
+        },
+        {
+          "id": "d",
+          "text": "上昇",
+          "reading": "じょうしょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "伸びや勢いを抑えて高まりすぎないようにすること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "経済"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0122",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "推移",
+      "reading": "すいい",
+      "prompt": "過去五年の出生率の{{blank}}をグラフで確認した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "推移",
+          "reading": "すいい"
+        },
+        {
+          "id": "b",
+          "text": "財源",
+          "reading": "ざいげん"
+        },
+        {
+          "id": "c",
+          "text": "規制",
+          "reading": "きせい"
+        },
+        {
+          "id": "d",
+          "text": "雇用",
+          "reading": "こよう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "時間の流れとともに状態が移り変わっていくこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "ニュース"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0123",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "繁栄",
+      "reading": "はんえい",
+      "prompt": "交易の拠点として栄えた港町は、長い{{blank}}を享受した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "繁栄",
+          "reading": "はんえい"
+        },
+        {
+          "id": "b",
+          "text": "衰退",
+          "reading": "すいたい"
+        },
+        {
+          "id": "c",
+          "text": "過疎",
+          "reading": "かそ"
+        },
+        {
+          "id": "d",
+          "text": "低迷",
+          "reading": "ていめい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "勢いが盛んに栄えて発展していること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0124",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "高齢化",
+      "reading": "こうれいか",
+      "prompt": "{{blank}}が進み、公共交通の維持が各地の課題になった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "高齢化",
+          "reading": "こうれいか"
+        },
+        {
+          "id": "b",
+          "text": "黒字化",
+          "reading": "くろじか"
+        },
+        {
+          "id": "c",
+          "text": "過密化",
+          "reading": "かみつか"
+        },
+        {
+          "id": "d",
+          "text": "民主化",
+          "reading": "みんしゅか"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "総人口に占める高齢者の割合が増えていく現象。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0125",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "既得権益",
+      "reading": "きとくけんえき",
+      "prompt": "改革を進めるには、根強い{{blank}}に切り込む覚悟がいる。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "既得権益",
+          "reading": "きとくけんえき"
+        },
+        {
+          "id": "b",
+          "text": "合意形成",
+          "reading": "ごういけいせい"
+        },
+        {
+          "id": "c",
+          "text": "世論調査",
+          "reading": "よろんちょうさ"
+        },
+        {
+          "id": "d",
+          "text": "是正措置",
+          "reading": "ぜせいそち"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "すでに得て手放したくない特権や利益。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "ニュース",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0126",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "合意形成",
+      "reading": "ごういけいせい",
+      "prompt": "住民説明会を丁寧に重ね、時間をかけて{{blank}}を図った。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "合意形成",
+          "reading": "ごういけいせい"
+        },
+        {
+          "id": "b",
+          "text": "既得権益",
+          "reading": "きとくけんえき"
+        },
+        {
+          "id": "c",
+          "text": "公私混同",
+          "reading": "こうしこんどう"
+        },
+        {
+          "id": "d",
+          "text": "針小棒大",
+          "reading": "しんしょうぼうだい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "立場の違う人同士が話し合って納得できる結論を作ること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "社会",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0127",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "抜本改革",
+      "reading": "ばっぽんかいかく",
+      "prompt": "小手先の手直しではなく、制度の{{blank}}が必要だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "抜本改革",
+          "reading": "ばっぽんかいかく"
+        },
+        {
+          "id": "b",
+          "text": "世論調査",
+          "reading": "よろんちょうさ"
+        },
+        {
+          "id": "c",
+          "text": "既得権益",
+          "reading": "きとくけんえき"
+        },
+        {
+          "id": "d",
+          "text": "現状維持",
+          "reading": "げんじょういじ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "根底から大きく作り変える徹底的な改革。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "政治",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0128",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "世論調査",
+      "reading": "よろんちょうさ",
+      "prompt": "週末に実施された{{blank}}で、政策への賛否が分かれた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "世論調査",
+          "reading": "よろんちょうさ"
+        },
+        {
+          "id": "b",
+          "text": "抜本改革",
+          "reading": "ばっぽんかいかく"
+        },
+        {
+          "id": "c",
+          "text": "是正措置",
+          "reading": "ぜせいそち"
+        },
+        {
+          "id": "d",
+          "text": "合意形成",
+          "reading": "ごういけいせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "市民全体の意識や意見の傾向を統計的に調べる調査。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "社会",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0129",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "是正措置",
+      "reading": "ぜせいそち",
+      "prompt": "法令違反が確認され、監督官庁が{{blank}}を命じた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "是正措置",
+          "reading": "ぜせいそち"
+        },
+        {
+          "id": "b",
+          "text": "既得権益",
+          "reading": "きとくけんえき"
+        },
+        {
+          "id": "c",
+          "text": "世論調査",
+          "reading": "よろんちょうさ"
+        },
+        {
+          "id": "d",
+          "text": "現状維持",
+          "reading": "げんじょういじ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "不正や誤りを正しく直すための具体的な対策。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "社会",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0130",
+      "difficulty": "normal",
+      "stageId": "normal_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "脱炭素",
+      "reading": "だつたんそ",
+      "prompt": "2050年に向け、産業界で{{blank}}への投資が広がる。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "脱炭素",
+          "reading": "だつたんそ"
+        },
+        {
+          "id": "b",
+          "text": "過疎化",
+          "reading": "かそか"
+        },
+        {
+          "id": "c",
+          "text": "高齢化",
+          "reading": "こうれいか"
+        },
+        {
+          "id": "d",
+          "text": "低迷化",
+          "reading": "ていめいか"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "二酸化炭素などの温室効果ガス排出を実質ゼロにする動き。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "環境",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0201",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一石二鳥",
+      "reading": "いっせきにちょう",
+      "prompt": "通勤を徒歩にすれば運動と節約になり{{blank}}だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一石二鳥",
+          "reading": "いっせきにちょう"
+        },
+        {
+          "id": "b",
+          "text": "一長一短",
+          "reading": "いっちょういったん"
+        },
+        {
+          "id": "c",
+          "text": "三日坊主",
+          "reading": "みっかぼうず"
+        },
+        {
+          "id": "d",
+          "text": "公私混同",
+          "reading": "こうしこんどう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "一つの行動で二つの良い結果を同時に得ること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0202",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一長一短",
+      "reading": "いっちょういったん",
+      "prompt": "どちらの案にも{{blank}}があり、すぐには決めきれない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一長一短",
+          "reading": "いっちょういったん"
+        },
+        {
+          "id": "b",
+          "text": "一石二鳥",
+          "reading": "いっせきにちょう"
+        },
+        {
+          "id": "c",
+          "text": "十人十色",
+          "reading": "じゅうにんといろ"
+        },
+        {
+          "id": "d",
+          "text": "以心伝心",
+          "reading": "いしんでんしん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "良い点と悪い点の両方があること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0203",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "三日坊主",
+      "reading": "みっかぼうず",
+      "prompt": "張り切って始めた日記も、気づけば{{blank}}で終わった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "三日坊主",
+          "reading": "みっかぼうず"
+        },
+        {
+          "id": "b",
+          "text": "初志貫徹",
+          "reading": "しょしかんてつ"
+        },
+        {
+          "id": "c",
+          "text": "有言実行",
+          "reading": "ゆうげんじっこう"
+        },
+        {
+          "id": "d",
+          "text": "大器晩成",
+          "reading": "たいきばんせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "飽きっぽく長続きしないこと、またはそういう人。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0204",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "以心伝心",
+      "reading": "いしんでんしん",
+      "prompt": "長年の相棒とは言葉にしなくても{{blank}}で通じ合う。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "以心伝心",
+          "reading": "いしんでんしん"
+        },
+        {
+          "id": "b",
+          "text": "馬耳東風",
+          "reading": "ばじとうふう"
+        },
+        {
+          "id": "c",
+          "text": "半信半疑",
+          "reading": "はんしんはんぎ"
+        },
+        {
+          "id": "d",
+          "text": "異口同音",
+          "reading": "いくどうおん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "言葉を使わなくても心と心が通じ合うこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0205",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "公私混同",
+      "reading": "こうしこんどう",
+      "prompt": "会社の備品を私用に使うのは{{blank}}にあたるので厳禁だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "公私混同",
+          "reading": "こうしこんどう"
+        },
+        {
+          "id": "b",
+          "text": "適材適所",
+          "reading": "てきざいてきしょ"
+        },
+        {
+          "id": "c",
+          "text": "温故知新",
+          "reading": "おんこちしん"
+        },
+        {
+          "id": "d",
+          "text": "一心不乱",
+          "reading": "いっしんふらん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "公的な立場と私的な事情を区別せず混ぜること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0206",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "十人十色",
+      "reading": "じゅうにんといろ",
+      "prompt": "好みや価値観は{{blank}}なので、押し付けないのが大切だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "十人十色",
+          "reading": "じゅうにんといろ"
+        },
+        {
+          "id": "b",
+          "text": "異口同音",
+          "reading": "いくどうおん"
+        },
+        {
+          "id": "c",
+          "text": "大同小異",
+          "reading": "だいどうしょうい"
+        },
+        {
+          "id": "d",
+          "text": "五十歩百歩",
+          "reading": "ごじっぽひゃっぽ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "人それぞれ考え方や好みが異なること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0207",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "半信半疑",
+      "reading": "はんしんはんぎ",
+      "prompt": "あまりにうまい話なので、最初は{{blank}}で聞いていた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "半信半疑",
+          "reading": "はんしんはんぎ"
+        },
+        {
+          "id": "b",
+          "text": "意気投合",
+          "reading": "いきとうごう"
+        },
+        {
+          "id": "c",
+          "text": "泰然自若",
+          "reading": "たいぜんじじゃく"
+        },
+        {
+          "id": "d",
+          "text": "一心不乱",
+          "reading": "いっしんふらん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本当かどうか決めきれず、半分信じて半分疑う様子。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0208",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "悪戦苦闘",
+      "reading": "あくせんくとう",
+      "prompt": "慣れない環境で、新人時代は毎日が{{blank}}だった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "悪戦苦闘",
+          "reading": "あくせんくとう"
+        },
+        {
+          "id": "b",
+          "text": "起死回生",
+          "reading": "きしかいせい"
+        },
+        {
+          "id": "c",
+          "text": "電光石火",
+          "reading": "でんこうせっか"
+        },
+        {
+          "id": "d",
+          "text": "油断大敵",
+          "reading": "ゆだんたいてき"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "苦しい状況の中で懸命に立ち向かって苦労すること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0209",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "意気投合",
+      "reading": "いきとうごう",
+      "prompt": "初対面だったが趣味が同じですぐに{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "意気投合",
+          "reading": "いきとうごう"
+        },
+        {
+          "id": "b",
+          "text": "四面楚歌",
+          "reading": "しめんそか"
+        },
+        {
+          "id": "c",
+          "text": "危機一髪",
+          "reading": "ききいっぱつ"
+        },
+        {
+          "id": "d",
+          "text": "自業自得",
+          "reading": "じごうじとく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "互いに気持ちがぴったり合って仲良くなること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0210",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "油断大敵",
+      "reading": "ゆだんたいてき",
+      "prompt": "最後の確認を省くと失敗しやすい、まさに{{blank}}だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "油断大敵",
+          "reading": "ゆだんたいてき"
+        },
+        {
+          "id": "b",
+          "text": "一石二鳥",
+          "reading": "いっせきにちょう"
+        },
+        {
+          "id": "c",
+          "text": "以心伝心",
+          "reading": "いしんでんしん"
+        },
+        {
+          "id": "d",
+          "text": "大器晩成",
+          "reading": "たいきばんせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "気の緩みが一番の失敗のもとになるという戒め。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0211",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "泰然自若",
+      "reading": "たいぜんじじゃく",
+      "prompt": "急なトラブルにも彼は{{blank}}として対応していた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "泰然自若",
+          "reading": "たいぜんじじゃく"
+        },
+        {
+          "id": "b",
+          "text": "一喜一憂",
+          "reading": "いっきいちゆう"
+        },
+        {
+          "id": "c",
+          "text": "危機一髪",
+          "reading": "ききいっぱつ"
+        },
+        {
+          "id": "d",
+          "text": "半信半疑",
+          "reading": "はんしんはんぎ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "どんな事態にも落ち着いて動じない様子。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0212",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "温故知新",
+      "reading": "おんこちしん",
+      "prompt": "過去の事例を学び直すのは{{blank}}につながる。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "温故知新",
+          "reading": "おんこちしん"
+        },
+        {
+          "id": "b",
+          "text": "朝令暮改",
+          "reading": "ちょうれいぼかい"
+        },
+        {
+          "id": "c",
+          "text": "竜頭蛇尾",
+          "reading": "りゅうとうだび"
+        },
+        {
+          "id": "d",
+          "text": "本末転倒",
+          "reading": "ほんまつてんとう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "昔のことをよく調べて新しい知識や見解を得ること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0213",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "異口同音",
+      "reading": "いくどうおん",
+      "prompt": "試食した全員が{{blank}}に「おいしい」と絶賛した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "異口同音",
+          "reading": "いくどうおん"
+        },
+        {
+          "id": "b",
+          "text": "十人十色",
+          "reading": "じゅうにんといろ"
+        },
+        {
+          "id": "c",
+          "text": "半信半疑",
+          "reading": "はんしんはんぎ"
+        },
+        {
+          "id": "d",
+          "text": "馬耳東風",
+          "reading": "ばじとうふう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "多くの人が口をそろえて同じ意見を言うこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0214",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "竜頭蛇尾",
+      "reading": "りゅうとうだび",
+      "prompt": "序盤は勢いがあったのに{{blank}}に終わったのは惜しい。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "竜頭蛇尾",
+          "reading": "りゅうとうだび"
+        },
+        {
+          "id": "b",
+          "text": "初志貫徹",
+          "reading": "しょしかんてつ"
+        },
+        {
+          "id": "c",
+          "text": "有言実行",
+          "reading": "ゆうげんじっこう"
+        },
+        {
+          "id": "d",
+          "text": "電光石火",
+          "reading": "でんこうせっか"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "初めは立派でも終わりが振るわないこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0215",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "自業自得",
+      "reading": "じごうじとく",
+      "prompt": "約束を破って信用を失ったのは{{blank}}と言える。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "自業自得",
+          "reading": "じごうじとく"
+        },
+        {
+          "id": "b",
+          "text": "一期一会",
+          "reading": "いちごいちえ"
+        },
+        {
+          "id": "c",
+          "text": "以心伝心",
+          "reading": "いしんでんしん"
+        },
+        {
+          "id": "d",
+          "text": "大器晩成",
+          "reading": "たいきばんせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "自分の行いの報いを自分自身で受けること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0216",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "針小棒大",
+      "reading": "しんしょうぼうだい",
+      "prompt": "小さなミスを{{blank}}に騒ぎ立てるのはよくない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "針小棒大",
+          "reading": "しんしょうぼうだい"
+        },
+        {
+          "id": "b",
+          "text": "適材適所",
+          "reading": "てきざいてきしょ"
+        },
+        {
+          "id": "c",
+          "text": "大同小異",
+          "reading": "だいどうしょうい"
+        },
+        {
+          "id": "d",
+          "text": "温故知新",
+          "reading": "おんこちしん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "わずかなことを大げさに言い立てること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0217",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "馬耳東風",
+      "reading": "ばじとうふう",
+      "prompt": "何度も注意したのに、彼は{{blank}}で聞き流した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "馬耳東風",
+          "reading": "ばじとうふう"
+        },
+        {
+          "id": "b",
+          "text": "一心不乱",
+          "reading": "いっしんふらん"
+        },
+        {
+          "id": "c",
+          "text": "初志貫徹",
+          "reading": "しょしかんてつ"
+        },
+        {
+          "id": "d",
+          "text": "異口同音",
+          "reading": "いくどうおん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "忠告や意見を全く気に留めず聞き流すこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0218",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一心不乱",
+      "reading": "いっしんふらん",
+      "prompt": "締切が迫り、{{blank}}に画面へ向き合って仕上げた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一心不乱",
+          "reading": "いっしんふらん"
+        },
+        {
+          "id": "b",
+          "text": "半信半疑",
+          "reading": "はんしんはんぎ"
+        },
+        {
+          "id": "c",
+          "text": "一喜一憂",
+          "reading": "いっきいちゆう"
+        },
+        {
+          "id": "d",
+          "text": "三日坊主",
+          "reading": "みっかぼうず"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "脇目も振らず一つのことに集中する様子。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0219",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "適材適所",
+      "reading": "てきざいてきしょ",
+      "prompt": "各自の強みを活かす{{blank}}の人員配置を心がけたい。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "適材適所",
+          "reading": "てきざいてきしょ"
+        },
+        {
+          "id": "b",
+          "text": "公私混同",
+          "reading": "こうしこんどう"
+        },
+        {
+          "id": "c",
+          "text": "弱肉強食",
+          "reading": "じゃくにくきょうしょく"
+        },
+        {
+          "id": "d",
+          "text": "五十歩百歩",
+          "reading": "ごじっぽひゃっぽ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "その人の能力にふさわしい役割に就けること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0220",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "危機一髪",
+      "reading": "ききいっぱつ",
+      "prompt": "電車が閉まる{{blank}}のところで無事に乗り込めた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "危機一髪",
+          "reading": "ききいっぱつ"
+        },
+        {
+          "id": "b",
+          "text": "泰然自若",
+          "reading": "たいぜんじじゃく"
+        },
+        {
+          "id": "c",
+          "text": "大同小異",
+          "reading": "だいどうしょうい"
+        },
+        {
+          "id": "d",
+          "text": "一長一短",
+          "reading": "いっちょういったん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "危険や限界がすぐそこまで迫った瀬戸際の瞬間。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0221",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "大器晩成",
+      "reading": "たいきばんせい",
+      "prompt": "彼は{{blank}}型で、三十代になってから大きく花開いた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大器晩成",
+          "reading": "たいきばんせい"
+        },
+        {
+          "id": "b",
+          "text": "三日坊主",
+          "reading": "みっかぼうず"
+        },
+        {
+          "id": "c",
+          "text": "竜頭蛇尾",
+          "reading": "りゅうとうだび"
+        },
+        {
+          "id": "d",
+          "text": "自業自得",
+          "reading": "じごうじとく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "大きな才能は時間をかけて後から認められること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0222",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一期一会",
+      "reading": "いちごいちえ",
+      "prompt": "旅先での出会いは{{blank}}と思い、大切にしている。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一期一会",
+          "reading": "いちごいちえ"
+        },
+        {
+          "id": "b",
+          "text": "弱肉強食",
+          "reading": "じゃくにくきょうしょく"
+        },
+        {
+          "id": "c",
+          "text": "四面楚歌",
+          "reading": "しめんそか"
+        },
+        {
+          "id": "d",
+          "text": "針小棒大",
+          "reading": "しんしょうぼうだい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "その機会を一生に一度のものと誠実に向き合うこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0223",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一喜一憂",
+      "reading": "いっきいちゆう",
+      "prompt": "日々の数字に{{blank}}せず、長い目で見て進めたい。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一喜一憂",
+          "reading": "いっきいちゆう"
+        },
+        {
+          "id": "b",
+          "text": "泰然自若",
+          "reading": "たいぜんじじゃく"
+        },
+        {
+          "id": "c",
+          "text": "温故知新",
+          "reading": "おんこちしん"
+        },
+        {
+          "id": "d",
+          "text": "不言実行",
+          "reading": "ふげんじっこう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "状況が変わるたびに喜んだり心配したりすること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0224",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "五十歩百歩",
+      "reading": "ごじっぽひゃっぽ",
+      "prompt": "A案もB案も費用は高く、結果的には{{blank}}だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "五十歩百歩",
+          "reading": "ごじっぽひゃっぽ"
+        },
+        {
+          "id": "b",
+          "text": "一石二鳥",
+          "reading": "いっせきにちょう"
+        },
+        {
+          "id": "c",
+          "text": "以心伝心",
+          "reading": "いしんでんしん"
+        },
+        {
+          "id": "d",
+          "text": "初志貫徹",
+          "reading": "しょしかんてつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "少しの違いはあっても本質的には大差ないこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0225",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "四面楚歌",
+      "reading": "しめんそか",
+      "prompt": "味方が一人もいなくなり、会議室で{{blank}}に陥った。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "四面楚歌",
+          "reading": "しめんそか"
+        },
+        {
+          "id": "b",
+          "text": "意気投合",
+          "reading": "いきとうごう"
+        },
+        {
+          "id": "c",
+          "text": "異口同音",
+          "reading": "いくどうおん"
+        },
+        {
+          "id": "d",
+          "text": "適材適所",
+          "reading": "てきざいてきしょ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "周囲をすべて反対者や敵に囲まれて孤立する状況。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0226",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "大同小異",
+      "reading": "だいどうしょうい",
+      "prompt": "言い回しが違うだけで、二つの提案は{{blank}}だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大同小異",
+          "reading": "だいどうしょうい"
+        },
+        {
+          "id": "b",
+          "text": "十人十色",
+          "reading": "じゅうにんといろ"
+        },
+        {
+          "id": "c",
+          "text": "危機一髪",
+          "reading": "ききいっぱつ"
+        },
+        {
+          "id": "d",
+          "text": "公私混同",
+          "reading": "こうしこんどう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "おおむね同じで細かい点にしか違いがないこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0227",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "絶体絶命",
+      "reading": "ぜったいぜつめい",
+      "prompt": "時間残り十秒、点差五点の{{blank}}の場面が来た。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "絶体絶命",
+          "reading": "ぜったいぜつめい"
+        },
+        {
+          "id": "b",
+          "text": "泰然自若",
+          "reading": "たいぜんじじゃく"
+        },
+        {
+          "id": "c",
+          "text": "温故知新",
+          "reading": "おんこちしん"
+        },
+        {
+          "id": "d",
+          "text": "一石二鳥",
+          "reading": "いっせきにちょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "逃れようのない追い詰められた危機的状況。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0228",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "一朝一夕",
+      "reading": "いっちょういっせき",
+      "prompt": "語彙力や信頼は{{blank}}には身につかないものだ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一朝一夕",
+          "reading": "いっちょういっせき"
+        },
+        {
+          "id": "b",
+          "text": "電光石火",
+          "reading": "でんこうせっか"
+        },
+        {
+          "id": "c",
+          "text": "意気投合",
+          "reading": "いきとうごう"
+        },
+        {
+          "id": "d",
+          "text": "危機一髪",
+          "reading": "ききいっぱつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "短い期間では達成できない（否定表現でよく使う）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0229",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "起死回生",
+      "reading": "きしかいせい",
+      "prompt": "逆転の切り札として、{{blank}}の新作を投入した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "起死回生",
+          "reading": "きしかいせい"
+        },
+        {
+          "id": "b",
+          "text": "悪戦苦闘",
+          "reading": "あくせんくとう"
+        },
+        {
+          "id": "c",
+          "text": "竜頭蛇尾",
+          "reading": "りゅうとうだび"
+        },
+        {
+          "id": "d",
+          "text": "自業自得",
+          "reading": "じごうじとく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "絶望的な状況から一気に息を吹き返すこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0230",
+      "difficulty": "normal",
+      "stageId": "normal_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "電光石火",
+      "reading": "でんこうせっか",
+      "prompt": "彼は発表の翌日には{{blank}}の速さで対策を出した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "電光石火",
+          "reading": "でんこうせっか"
+        },
+        {
+          "id": "b",
+          "text": "一朝一夕",
+          "reading": "いっちょういっせき"
+        },
+        {
+          "id": "c",
+          "text": "三日坊主",
+          "reading": "みっかぼうず"
+        },
+        {
+          "id": "d",
+          "text": "大器晩成",
+          "reading": "たいきばんせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "稲妻や火花のように極めて動きが速いこと。",
       "timeLimitMs": 12000,
       "tags": [
         "穴埋め",

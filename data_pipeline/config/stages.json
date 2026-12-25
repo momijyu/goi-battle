@@ -45,6 +45,24 @@
           "questionCount": 11,
           "allowedTypes": ["fill_blank"],
           "bossEnemyId": "slime_king"
+        },
+        {
+          "stageId": "normal_s5",
+          "order": 5,
+          "title": "文脈穴埋め・ニュースと社会",
+          "description": "時事や経済の短文に合う重要語を見抜く",
+          "questionCount": 11,
+          "allowedTypes": ["fill_blank"],
+          "bossEnemyId": "slime_king"
+        },
+        {
+          "stageId": "normal_s6",
+          "order": 6,
+          "title": "文脈穴埋め・慣用句と四字熟語",
+          "description": "文脈にぴったりの定番表現・熟語を選ぶ",
+          "questionCount": 11,
+          "allowedTypes": ["fill_blank"],
+          "bossEnemyId": "slime_king"
         }
       ]
     },
@@ -85,6 +103,24 @@
           "order": 4,
           "title": "文脈穴埋め・評論文と難語",
           "description": "硬質な文脈にぴったりの一語を見抜く",
+          "questionCount": 11,
+          "allowedTypes": ["fill_blank"],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "hard_s5",
+          "order": 5,
+          "title": "文脈穴埋め・思考と論理",
+          "description": "評論・学術の文脈で的確な硬質語を選ぶ",
+          "questionCount": 11,
+          "allowedTypes": ["fill_blank"],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "hard_s6",
+          "order": 6,
+          "title": "文脈穴埋め・誤用と古風表現",
+          "description": "本来の意味を踏まえて正しい表現を見抜く",
           "questionCount": 11,
           "allowedTypes": ["fill_blank"],
           "bossEnemyId": "golem_sage"

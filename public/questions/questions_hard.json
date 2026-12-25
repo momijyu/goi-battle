@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.5",
+  "datasetVersion": "2026.12.6",
   "difficulty": "hard",
   "questions": [
     {
@@ -7016,6 +7016,2658 @@
       "tags": [
         "穴埋め",
         "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0101",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "蓋然性",
+      "reading": "がいぜんせい",
+      "prompt": "仮説が成り立つ{{blank}}を実験データで検証した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "蓋然性",
+          "reading": "がいぜんせい"
+        },
+        {
+          "id": "b",
+          "text": "苛責",
+          "reading": "かしゃく"
+        },
+        {
+          "id": "c",
+          "text": "黎明",
+          "reading": "れいめい"
+        },
+        {
+          "id": "d",
+          "text": "寡黙",
+          "reading": "かもく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "ある事柄がどの程度確からしく起こりそうかの度合い。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "論理"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0102",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "帰結",
+      "reading": "きけつ",
+      "prompt": "長期的な投資不足が招いた必然的な{{blank}}と言える。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "帰結",
+          "reading": "きけつ"
+        },
+        {
+          "id": "b",
+          "text": "示唆",
+          "reading": "しさ"
+        },
+        {
+          "id": "c",
+          "text": "黎明",
+          "reading": "れいめい"
+        },
+        {
+          "id": "d",
+          "text": "傍証",
+          "reading": "ぼうしょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "一連の展開の行き着く先・結論。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "評論文"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0103",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "収斂",
+      "reading": "しゅうれん",
+      "prompt": "対立していた議論も、終盤には一つの結論へ{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "収斂",
+          "reading": "しゅうれん"
+        },
+        {
+          "id": "b",
+          "text": "惹起",
+          "reading": "じゃっき"
+        },
+        {
+          "id": "c",
+          "text": "反駁",
+          "reading": "はんばく"
+        },
+        {
+          "id": "d",
+          "text": "瓦解",
+          "reading": "がかい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "別々だった動きや意見が一点へ集まってまとまること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "評論文"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0104",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "捨象",
+      "reading": "しゃしょう",
+      "prompt": "モデル化では細かい例外を{{blank}}して本質を捉える。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "捨象",
+          "reading": "しゃしょう"
+        },
+        {
+          "id": "b",
+          "text": "稟議",
+          "reading": "りんぎ"
+        },
+        {
+          "id": "c",
+          "text": "惹起",
+          "reading": "じゃっき"
+        },
+        {
+          "id": "d",
+          "text": "斟酌",
+          "reading": "しんしゃく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本質でない要素を切り捨て核心だけ残すこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "論理"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0105",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "峻別",
+      "reading": "しゅんべつ",
+      "prompt": "単なる感想と客観的な事実を{{blank}}して読むべきだ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "峻別",
+          "reading": "しゅんべつ"
+        },
+        {
+          "id": "b",
+          "text": "斟酌",
+          "reading": "しんしゃく"
+        },
+        {
+          "id": "c",
+          "text": "収斂",
+          "reading": "しゅうれん"
+        },
+        {
+          "id": "d",
+          "text": "惹起",
+          "reading": "じゃっき"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "曖昧にせず厳密に見分けて区別すること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "評論文"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0106",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "趨勢",
+      "reading": "すうせい",
+      "prompt": "脱店舗化はここ十年の小売業界の大きな{{blank}}だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "趨勢",
+          "reading": "すうせい"
+        },
+        {
+          "id": "b",
+          "text": "忌憚",
+          "reading": "きたん"
+        },
+        {
+          "id": "c",
+          "text": "苛責",
+          "reading": "かしゃく"
+        },
+        {
+          "id": "d",
+          "text": "冗長",
+          "reading": "じょうちょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "時代や社会全体が向かっている大きな流れ。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "評論文"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0107",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "演繹",
+      "reading": "えんえき",
+      "prompt": "一般法則から個別の結論を導く推論が{{blank}}法だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "演繹",
+          "reading": "えんえき"
+        },
+        {
+          "id": "b",
+          "text": "帰納",
+          "reading": "きのう"
+        },
+        {
+          "id": "c",
+          "text": "捨象",
+          "reading": "しゃしょう"
+        },
+        {
+          "id": "d",
+          "text": "止揚",
+          "reading": "しよう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "前提のルールから論理的に個別の結論を導くこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "論理"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0108",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "帰納",
+      "reading": "きのう",
+      "prompt": "多数の観察事例から共通法則を見つけるのが{{blank}}法だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "帰納",
+          "reading": "きのう"
+        },
+        {
+          "id": "b",
+          "text": "演繹",
+          "reading": "えんえき"
+        },
+        {
+          "id": "c",
+          "text": "反駁",
+          "reading": "はんばく"
+        },
+        {
+          "id": "d",
+          "text": "峻別",
+          "reading": "しゅんべつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "個別の事例を積み上げて一般的な法則を導くこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "論理"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0109",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "主観",
+      "reading": "しゅかん",
+      "prompt": "報告書では{{blank}}を交えず、数値で客観的に示そう。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "主観",
+          "reading": "しゅかん"
+        },
+        {
+          "id": "b",
+          "text": "客観",
+          "reading": "きゃっかん"
+        },
+        {
+          "id": "c",
+          "text": "趨勢",
+          "reading": "すうせい"
+        },
+        {
+          "id": "d",
+          "text": "均質",
+          "reading": "きんしつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "自分個人の感覚や感情に基づく見方。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "論理"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0110",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "均質",
+      "reading": "きんしつ",
+      "prompt": "{{blank}}な集団ほど、想定外の変化に弱くなりやすい。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "均質",
+          "reading": "きんしつ"
+        },
+        {
+          "id": "b",
+          "text": "異質",
+          "reading": "いしつ"
+        },
+        {
+          "id": "c",
+          "text": "冗長",
+          "reading": "じょうちょう"
+        },
+        {
+          "id": "d",
+          "text": "寡黙",
+          "reading": "かもく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "性質や中身が一様にそろっている状態。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "評論文"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0111",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "示唆",
+      "reading": "しさ",
+      "prompt": "彼の研究結果は今後の教育改革に多くの{{blank}}を与える。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "示唆",
+          "reading": "しさ"
+        },
+        {
+          "id": "b",
+          "text": "苛責",
+          "reading": "かしゃく"
+        },
+        {
+          "id": "c",
+          "text": "忌憚",
+          "reading": "きたん"
+        },
+        {
+          "id": "d",
+          "text": "黎明",
+          "reading": "れいめい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "直接述べずとも気づきや手がかりをほのめかすこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "評論文"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0112",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "反駁",
+      "reading": "はんばく",
+      "prompt": "批判的な論文に対し、新データを用いて{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "反駁",
+          "reading": "はんばく"
+        },
+        {
+          "id": "b",
+          "text": "斟酌",
+          "reading": "しんしゃく"
+        },
+        {
+          "id": "c",
+          "text": "稟議",
+          "reading": "りんぎ"
+        },
+        {
+          "id": "d",
+          "text": "惹起",
+          "reading": "じゃっき"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "筋道を立てて相手の主張に反論し打ち消すこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "論理"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0113",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "傍証",
+      "reading": "ぼうしょう",
+      "prompt": "直接の記録はないが、当時の手紙が有力な{{blank}}になる。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "傍証",
+          "reading": "ぼうしょう"
+        },
+        {
+          "id": "b",
+          "text": "趨勢",
+          "reading": "すうせい"
+        },
+        {
+          "id": "c",
+          "text": "苛責",
+          "reading": "かしゃく"
+        },
+        {
+          "id": "d",
+          "text": "帰結",
+          "reading": "きけつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "間接的に事実の正しさを裏付ける証拠。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "論理"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0114",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "瓦解",
+      "reading": "がかい",
+      "prompt": "信頼を失った結果、長年続いた組織が急速に{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "瓦解",
+          "reading": "がかい"
+        },
+        {
+          "id": "b",
+          "text": "収斂",
+          "reading": "しゅうれん"
+        },
+        {
+          "id": "c",
+          "text": "止揚",
+          "reading": "しよう"
+        },
+        {
+          "id": "d",
+          "text": "顕在",
+          "reading": "けんざい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "瓦が崩れ落ちるように組織や体制が崩壊すること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "評論文"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0115",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "黎明",
+      "reading": "れいめい",
+      "prompt": "インターネットの{{blank}}期には、誰もが手探りだった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "黎明",
+          "reading": "れいめい"
+        },
+        {
+          "id": "b",
+          "text": "終焉",
+          "reading": "しゅうえん"
+        },
+        {
+          "id": "c",
+          "text": "苛責",
+          "reading": "かしゃく"
+        },
+        {
+          "id": "d",
+          "text": "傍証",
+          "reading": "ぼうしょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "夜明けや、新しい時代・文化の始まり。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "文章"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0116",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "冗長",
+      "reading": "じょうちょう",
+      "prompt": "{{blank}}な前置きを削れば、主張がずっと伝わりやすい。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "冗長",
+          "reading": "じょうちょう"
+        },
+        {
+          "id": "b",
+          "text": "簡明",
+          "reading": "かんめい"
+        },
+        {
+          "id": "c",
+          "text": "寡黙",
+          "reading": "かもく"
+        },
+        {
+          "id": "d",
+          "text": "均質",
+          "reading": "きんしつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "無駄が多く長ったらしい様子。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "文章"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0117",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "簡明",
+      "reading": "かんめい",
+      "prompt": "複雑な手順を{{blank}}な図解に落とし込んで説明した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "簡明",
+          "reading": "かんめい"
+        },
+        {
+          "id": "b",
+          "text": "冗長",
+          "reading": "じょうちょう"
+        },
+        {
+          "id": "c",
+          "text": "曖昧",
+          "reading": "あいまい"
+        },
+        {
+          "id": "d",
+          "text": "粗略",
+          "reading": "そりゃく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "短くて分かりやすく、要点が明快な様子。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "文章"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0118",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "惹起",
+      "reading": "じゃっき",
+      "prompt": "軽率な発言が市民の強い反発を{{blank}}してしまった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "惹起",
+          "reading": "じゃっき"
+        },
+        {
+          "id": "b",
+          "text": "収斂",
+          "reading": "しゅうれん"
+        },
+        {
+          "id": "c",
+          "text": "止揚",
+          "reading": "しよう"
+        },
+        {
+          "id": "d",
+          "text": "捨象",
+          "reading": "しゃしょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "問題や感情などを引き起こしてしまうこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "評論文"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0119",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "稟議",
+      "reading": "りんぎ",
+      "prompt": "購入金額が大きいため、部長承認の{{blank}}を通した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "稟議",
+          "reading": "りんぎ"
+        },
+        {
+          "id": "b",
+          "text": "傍証",
+          "reading": "ぼうしょう"
+        },
+        {
+          "id": "c",
+          "text": "趨勢",
+          "reading": "すうせい"
+        },
+        {
+          "id": "d",
+          "text": "示唆",
+          "reading": "しさ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "案を関係者に回覧して決裁・承認を得ること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0120",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "斟酌",
+      "reading": "しんしゃく",
+      "prompt": "規則一辺倒にせず、相手の事情を{{blank}}して判断した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "斟酌",
+          "reading": "しんしゃく"
+        },
+        {
+          "id": "b",
+          "text": "反駁",
+          "reading": "はんばく"
+        },
+        {
+          "id": "c",
+          "text": "惹起",
+          "reading": "じゃっき"
+        },
+        {
+          "id": "d",
+          "text": "瓦解",
+          "reading": "がかい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "事情や気持ちをくみ取ってほどよく加減すること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "文章"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0121",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "忌憚",
+      "reading": "きたん",
+      "prompt": "改善のため、{{blank}}のないご意見をぜひお聞かせください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "忌憚",
+          "reading": "きたん"
+        },
+        {
+          "id": "b",
+          "text": "苛責",
+          "reading": "かしゃく"
+        },
+        {
+          "id": "c",
+          "text": "蓋然",
+          "reading": "がいぜん"
+        },
+        {
+          "id": "d",
+          "text": "均質",
+          "reading": "きんしつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "遠慮やためらいのこと（多く「〜のない」で使う）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "文章"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0122",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "寡黙",
+      "reading": "かもく",
+      "prompt": "彼は普段は{{blank}}だが、いざという時の一言が鋭い。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "寡黙",
+          "reading": "かもく"
+        },
+        {
+          "id": "b",
+          "text": "饒舌",
+          "reading": "じょうぜつ"
+        },
+        {
+          "id": "c",
+          "text": "冗長",
+          "reading": "じょうちょう"
+        },
+        {
+          "id": "d",
+          "text": "均質",
+          "reading": "きんしつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "口数が少なく静かな様子。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "文章"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0123",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "苛責",
+      "reading": "かしゃく",
+      "prompt": "友人を傷つけた夜、激しい良心の{{blank}}に苛まれた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "苛責",
+          "reading": "かしゃく"
+        },
+        {
+          "id": "b",
+          "text": "示唆",
+          "reading": "しさ"
+        },
+        {
+          "id": "c",
+          "text": "趨勢",
+          "reading": "すうせい"
+        },
+        {
+          "id": "d",
+          "text": "黎明",
+          "reading": "れいめい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "罪悪感などで心を厳しく責めること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "文章"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0124",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "膾炙",
+      "reading": "かいしゃ",
+      "prompt": "その名作は時代を超えて多くの読者に{{blank}}している。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "膾炙",
+          "reading": "かいしゃ"
+        },
+        {
+          "id": "b",
+          "text": "瓦解",
+          "reading": "がかい"
+        },
+        {
+          "id": "c",
+          "text": "収斂",
+          "reading": "しゅうれん"
+        },
+        {
+          "id": "d",
+          "text": "反駁",
+          "reading": "はんばく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "広く世間に知れ渡って親しまれていること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "文章"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0125",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "止揚",
+      "reading": "しよう",
+      "prompt": "二つの対立軸を単純に選ばず、高次の概念へ{{blank}}する。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "止揚",
+          "reading": "しよう"
+        },
+        {
+          "id": "b",
+          "text": "捨象",
+          "reading": "しゃしょう"
+        },
+        {
+          "id": "c",
+          "text": "瓦解",
+          "reading": "がかい"
+        },
+        {
+          "id": "d",
+          "text": "惹起",
+          "reading": "じゃっき"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "矛盾する要素を統合し、より高い段階へ進めること。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "哲学",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0126",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "形而上",
+      "reading": "けいじじょう",
+      "prompt": "物質ではなく自由や真理を問うのが{{blank}}学の領域だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "形而上",
+          "reading": "けいじじょう"
+        },
+        {
+          "id": "b",
+          "text": "形而下",
+          "reading": "けいじか"
+        },
+        {
+          "id": "c",
+          "text": "均質性",
+          "reading": "きんしつせい"
+        },
+        {
+          "id": "d",
+          "text": "蓋然性",
+          "reading": "がいぜんせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "目に見えない精神・観念・本質を扱うこと。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "哲学",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0127",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "首尾一貫",
+      "reading": "しゅびいっかん",
+      "prompt": "彼女の主張は最初から結論まで{{blank}}していて説得力がある。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "首尾一貫",
+          "reading": "しゅびいっかん"
+        },
+        {
+          "id": "b",
+          "text": "曖昧模糊",
+          "reading": "あいまいもこ"
+        },
+        {
+          "id": "c",
+          "text": "支離滅裂",
+          "reading": "しりめつれつ"
+        },
+        {
+          "id": "d",
+          "text": "朝三暮四",
+          "reading": "ちょうさんぼし"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "最初から最後まで筋が通り矛盾がないこと。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "論理",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0128",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "曖昧模糊",
+      "reading": "あいまいもこ",
+      "prompt": "用語の定義が{{blank}}なまま議論を進めてもかみ合わない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "曖昧模糊",
+          "reading": "あいまいもこ"
+        },
+        {
+          "id": "b",
+          "text": "首尾一貫",
+          "reading": "しゅびいっかん"
+        },
+        {
+          "id": "c",
+          "text": "簡明直截",
+          "reading": "かんめいちょくせつ"
+        },
+        {
+          "id": "d",
+          "text": "満場一致",
+          "reading": "まんじょういっち"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "輪郭や意味がぼんやりしてはっきりしない様子。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "評論文",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0129",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "顕在",
+      "reading": "けんざい",
+      "prompt": "景気が悪化し、それまで隠れていた問題が一気に{{blank}}化した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "顕在",
+          "reading": "けんざい"
+        },
+        {
+          "id": "b",
+          "text": "潜在",
+          "reading": "せんざい"
+        },
+        {
+          "id": "c",
+          "text": "収斂",
+          "reading": "しゅうれん"
+        },
+        {
+          "id": "d",
+          "text": "瓦解",
+          "reading": "がかい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "隠れていたものがはっきり表に現れること。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "評論文",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0130",
+      "difficulty": "hard",
+      "stageId": "hard_s5",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "畢竟",
+      "reading": "ひっきょう",
+      "prompt": "どれほど技術が進んでも、{{blank}}使う人の倫理が問われる。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "畢竟",
+          "reading": "ひっきょう"
+        },
+        {
+          "id": "b",
+          "text": "刹那",
+          "reading": "せつな"
+        },
+        {
+          "id": "c",
+          "text": "黎明",
+          "reading": "れいめい"
+        },
+        {
+          "id": "d",
+          "text": "傍証",
+          "reading": "ぼうしょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "突き詰めれば・つまり・結局のところ。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "評論文",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0201",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "うがった",
+      "reading": "うがった",
+      "prompt": "新人ながら、{{blank}}見方で問題の核心を鋭く突いた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "うがった",
+          "reading": "うがった"
+        },
+        {
+          "id": "b",
+          "text": "おざなり",
+          "reading": "おざなり"
+        },
+        {
+          "id": "c",
+          "text": "粗野な",
+          "reading": "そやな"
+        },
+        {
+          "id": "d",
+          "text": "華美な",
+          "reading": "かびな"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "物事の本質を鋭く捉える意味（疑う・ひねくれたは誤用）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0202",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "おざなり",
+      "reading": "おざなり",
+      "prompt": "急いで仕上げたせいか、{{blank}}な説明にとどまった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "おざなり",
+          "reading": "おざなり"
+        },
+        {
+          "id": "b",
+          "text": "緻密",
+          "reading": "ちみつ"
+        },
+        {
+          "id": "c",
+          "text": "真摯",
+          "reading": "しんし"
+        },
+        {
+          "id": "d",
+          "text": "寛容",
+          "reading": "かんよう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "その場しのぎにいい加減に済ませる様子。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0203",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "なおざり",
+      "reading": "なおざり",
+      "prompt": "売上を追い求めるあまり、安全点検を{{blank}}にした。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "なおざり",
+          "reading": "なおざり"
+        },
+        {
+          "id": "b",
+          "text": "おざなり",
+          "reading": "おざなり"
+        },
+        {
+          "id": "c",
+          "text": "丁寧",
+          "reading": "ていねい"
+        },
+        {
+          "id": "d",
+          "text": "慎重",
+          "reading": "しんちょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "手をつけず放置すること（「おざなり」は一応やるがいい加減）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0204",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "なしくずし",
+      "reading": "なしくずし",
+      "prompt": "議論がないまま、{{blank}}で新ルールが定着してしまった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "なしくずし",
+          "reading": "なしくずし"
+        },
+        {
+          "id": "b",
+          "text": "満場一致",
+          "reading": "まんじょういっち"
+        },
+        {
+          "id": "c",
+          "text": "首尾一貫",
+          "reading": "しゅびいっかん"
+        },
+        {
+          "id": "d",
+          "text": "破天荒",
+          "reading": "はてんこう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "少しずつ済ませていって曖昧に決定・解消すること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0205",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "役不足",
+      "reading": "やくぶそく",
+      "prompt": "名優に端役を任せるのは、さすがに{{blank}}だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "役不足",
+          "reading": "やくぶそく"
+        },
+        {
+          "id": "b",
+          "text": "力不足",
+          "reading": "ちからぶそく"
+        },
+        {
+          "id": "c",
+          "text": "力任せ",
+          "reading": "ちからまかせ"
+        },
+        {
+          "id": "d",
+          "text": "蛇足",
+          "reading": "だそく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "実力に対して役目が軽すぎること（力が足りないは力不足）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0206",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "破天荒",
+      "reading": "はてんこう",
+      "prompt": "誰も成し得なかった{{blank}}な偉業を二十代で達成した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "破天荒",
+          "reading": "はてんこう"
+        },
+        {
+          "id": "b",
+          "text": "凡庸",
+          "reading": "ぼんよう"
+        },
+        {
+          "id": "c",
+          "text": "粗野",
+          "reading": "そや"
+        },
+        {
+          "id": "d",
+          "text": "寡黙",
+          "reading": "かもく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "前人未到のすごいことを成し遂げる意味（暴れん坊は誤用）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0207",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "確信犯",
+      "reading": "かくしんはん",
+      "prompt": "本来{{blank}}とは、信念に基づいて正しいと信じ行う犯罪だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "確信犯",
+          "reading": "かくしんはん"
+        },
+        {
+          "id": "b",
+          "text": "失笑",
+          "reading": "しっしょう"
+        },
+        {
+          "id": "c",
+          "text": "蛇足",
+          "reading": "だそく"
+        },
+        {
+          "id": "d",
+          "text": "傍証",
+          "reading": "ぼうしょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "悪いと知りながら行うことではなく、信念に基づく行為の意。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0208",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "煮詰まる",
+      "reading": "につまる",
+      "prompt": "議論がようやく{{blank}}し、最終案に決まる直前だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "煮詰まる",
+          "reading": "につまる"
+        },
+        {
+          "id": "b",
+          "text": "頓挫",
+          "reading": "とんざ"
+        },
+        {
+          "id": "c",
+          "text": "逸脱",
+          "reading": "いつだつ"
+        },
+        {
+          "id": "d",
+          "text": "瓦解",
+          "reading": "がかい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は結論が出る段階に近づく意味（行き詰まるは転用）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0209",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "敷居が高い",
+      "reading": "しきいがたかい",
+      "prompt": "約束を破った後なので、彼の家は{{blank}}と感じる。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "敷居が高い",
+          "reading": "しきいがたかい"
+        },
+        {
+          "id": "b",
+          "text": "気が置けない",
+          "reading": "きがおけない"
+        },
+        {
+          "id": "c",
+          "text": "役不足",
+          "reading": "やくぶそく"
+        },
+        {
+          "id": "d",
+          "text": "破天荒",
+          "reading": "はてんこう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は不義理などで相手に行きにくいこと（高級では入りにくいも浸透中）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0210",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "気が置けない",
+      "reading": "きがおけない",
+      "prompt": "学生時代からの{{blank}}仲間と久しぶりに語り合った。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "気が置けない",
+          "reading": "きがおけない"
+        },
+        {
+          "id": "b",
+          "text": "敷居が高い",
+          "reading": "しきいがたかい"
+        },
+        {
+          "id": "c",
+          "text": "粗野な",
+          "reading": "そやな"
+        },
+        {
+          "id": "d",
+          "text": "不遜な",
+          "reading": "ふそんな"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "遠慮がいらず心から打ち解けられる親しい仲のこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0211",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "情けは人の為ならず",
+      "reading": "なさけはひとのためならず",
+      "prompt": "{{blank}}というとおり、親切は巡って自分に返ってくる。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "情けは人の為ならず",
+          "reading": "なさけはひとのためならず"
+        },
+        {
+          "id": "b",
+          "text": "他力本願",
+          "reading": "たりきほんがん"
+        },
+        {
+          "id": "c",
+          "text": "破竹の勢い",
+          "reading": "はちくのいきおい"
+        },
+        {
+          "id": "d",
+          "text": "蛇足",
+          "reading": "だそく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "人の為にならないではなく、巡り巡って自分の為になるの意。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0212",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "破竹の勢い",
+      "reading": "はちくのいきおい",
+      "prompt": "新興チームは連勝を重ね、{{blank}}で頂点へ迫った。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "破竹の勢い",
+          "reading": "はちくのいきおい"
+        },
+        {
+          "id": "b",
+          "text": "烏合の衆",
+          "reading": "うごうのしゅう"
+        },
+        {
+          "id": "c",
+          "text": "他力本願",
+          "reading": "たりきほんがん"
+        },
+        {
+          "id": "d",
+          "text": "有名無実",
+          "reading": "ゆうめいむじつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "止められないほど勢いよく勝ち進むこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0213",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "失笑",
+      "reading": "しっしょう",
+      "prompt": "あまりに現実離れした言い訳に、思わず{{blank}}してしまった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "失笑",
+          "reading": "しっしょう"
+        },
+        {
+          "id": "b",
+          "text": "嘆息",
+          "reading": "たんそく"
+        },
+        {
+          "id": "c",
+          "text": "懇願",
+          "reading": "こんがん"
+        },
+        {
+          "id": "d",
+          "text": "破顔",
+          "reading": "はがん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "こらえきれず吹き出して笑うこと（あきれ果てるだけの意ではない）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0214",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "憮然",
+      "reading": "ぶぜん",
+      "prompt": "予想外の落選を聞き、彼はしばらく{{blank}}としていた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "憮然",
+          "reading": "ぶぜん"
+        },
+        {
+          "id": "b",
+          "text": "闊達",
+          "reading": "かったつ"
+        },
+        {
+          "id": "c",
+          "text": "泰然",
+          "reading": "たいぜん"
+        },
+        {
+          "id": "d",
+          "text": "華美",
+          "reading": "かび"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "失望してぼんやりする様子（怒り心頭は誤用）。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "誤用"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0215",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "喧騒",
+      "reading": "けんそう",
+      "prompt": "都会の{{blank}}を離れ、静かな海辺で休日を過ごした。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "喧騒",
+          "reading": "けんそう"
+        },
+        {
+          "id": "b",
+          "text": "閑散",
+          "reading": "かんさん"
+        },
+        {
+          "id": "c",
+          "text": "黎明",
+          "reading": "れいめい"
+        },
+        {
+          "id": "d",
+          "text": "倦怠",
+          "reading": "けんたい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "人が多くて騒がしくやかましいこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0216",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "嘆息",
+      "reading": "たんそく",
+      "prompt": "また同じミスが見つかり、担当者は深く{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "嘆息",
+          "reading": "たんそく"
+        },
+        {
+          "id": "b",
+          "text": "破顔",
+          "reading": "はがん"
+        },
+        {
+          "id": "c",
+          "text": "嘲笑",
+          "reading": "ちょうしょう"
+        },
+        {
+          "id": "d",
+          "text": "賞賛",
+          "reading": "しょうさん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "がっかりして大きなため息をつくこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0217",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "懇願",
+      "reading": "こんがん",
+      "prompt": "あと一日だけ提出を待ってほしいと強く{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "懇願",
+          "reading": "こんがん"
+        },
+        {
+          "id": "b",
+          "text": "糾弾",
+          "reading": "きゅうだん"
+        },
+        {
+          "id": "c",
+          "text": "嘲笑",
+          "reading": "ちょうしょう"
+        },
+        {
+          "id": "d",
+          "text": "誹謗",
+          "reading": "ひぼう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "心を込めて真剣にお願いすること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0218",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "倦怠",
+      "reading": "けんたい",
+      "prompt": "単調な毎日が続き、心の中に{{blank}}感が広がった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "倦怠",
+          "reading": "けんたい"
+        },
+        {
+          "id": "b",
+          "text": "闊達",
+          "reading": "かったつ"
+        },
+        {
+          "id": "c",
+          "text": "爽快",
+          "reading": "そうかい"
+        },
+        {
+          "id": "d",
+          "text": "喧騒",
+          "reading": "けんそう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "飽きてだるく、やる気が湧かない気持ち。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0219",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "粗野",
+      "reading": "そや",
+      "prompt": "言葉遣いは{{blank}}だが、根は誰よりも誠実な男だった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "粗野",
+          "reading": "そや"
+        },
+        {
+          "id": "b",
+          "text": "華美",
+          "reading": "かび"
+        },
+        {
+          "id": "c",
+          "text": "緻密",
+          "reading": "ちみつ"
+        },
+        {
+          "id": "d",
+          "text": "婉曲",
+          "reading": "えんきょく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "荒っぽく洗練されていない様子。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0220",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "華美",
+      "reading": "かび",
+      "prompt": "質素を重んじる式典では、{{blank}}な装飾は控えられた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "華美",
+          "reading": "かび"
+        },
+        {
+          "id": "b",
+          "text": "粗野",
+          "reading": "そや"
+        },
+        {
+          "id": "c",
+          "text": "簡明",
+          "reading": "かんめい"
+        },
+        {
+          "id": "d",
+          "text": "寡黙",
+          "reading": "かもく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "派手で贅沢すぎるほど美しい様子。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0221",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "蛇足",
+      "reading": "だそく",
+      "prompt": "すでに十分な説明の後に一言足したのは{{blank}}だった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "蛇足",
+          "reading": "だそく"
+        },
+        {
+          "id": "b",
+          "text": "核心",
+          "reading": "かくしん"
+        },
+        {
+          "id": "c",
+          "text": "傍証",
+          "reading": "ぼうしょう"
+        },
+        {
+          "id": "d",
+          "text": "示唆",
+          "reading": "しさ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "余計な付け足しをしてかえって損なうこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "故事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0222",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "破顔",
+      "reading": "はがん",
+      "prompt": "孫からの手紙を読み、祖父は思わず{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "破顔",
+          "reading": "はがん"
+        },
+        {
+          "id": "b",
+          "text": "嘆息",
+          "reading": "たんそく"
+        },
+        {
+          "id": "c",
+          "text": "逡巡",
+          "reading": "しゅんじゅん"
+        },
+        {
+          "id": "d",
+          "text": "懊悩",
+          "reading": "おうのう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "顔をほころばせてにっこり笑うこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0223",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "闊達",
+      "reading": "かったつ",
+      "prompt": "細かい失敗を笑い飛ばす、{{blank}}な人柄に救われた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "闊達",
+          "reading": "かったつ"
+        },
+        {
+          "id": "b",
+          "text": "偏狭",
+          "reading": "へんきょう"
+        },
+        {
+          "id": "c",
+          "text": "粗野",
+          "reading": "そや"
+        },
+        {
+          "id": "d",
+          "text": "寡黙",
+          "reading": "かもく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "心が広く、小さなことにこだわらないおおらかな様子。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0224",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "訥弁",
+      "reading": "とつべん",
+      "prompt": "彼は{{blank}}で不器用だが、言葉の重みは誰よりあった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "訥弁",
+          "reading": "とつべん"
+        },
+        {
+          "id": "b",
+          "text": "饒舌",
+          "reading": "じょうぜつ"
+        },
+        {
+          "id": "c",
+          "text": "雄弁",
+          "reading": "ゆうべん"
+        },
+        {
+          "id": "d",
+          "text": "喧騒",
+          "reading": "けんそう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "つっかえて話し方が上手でないこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "古風"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0225",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "boss",
+      "pos": "v",
+      "targetWord": "韜晦",
+      "reading": "とうかい",
+      "prompt": "世間の注目を避けるように、彼は才覚を{{blank}}して暮らした。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "韜晦",
+          "reading": "とうかい"
+        },
+        {
+          "id": "b",
+          "text": "誇示",
+          "reading": "こじ"
+        },
+        {
+          "id": "c",
+          "text": "喧伝",
+          "reading": "けんでん"
+        },
+        {
+          "id": "d",
+          "text": "顕彰",
+          "reading": "けんしょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "自分の才能や本心、立場などを巧みに隠すこと。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "古風",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0226",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "毀誉褒貶",
+      "reading": "きよほうへん",
+      "prompt": "大胆な新政策には、世間の激しい{{blank}}がつきものだ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "毀誉褒貶",
+          "reading": "きよほうへん"
+        },
+        {
+          "id": "b",
+          "text": "満場一致",
+          "reading": "まんじょういっち"
+        },
+        {
+          "id": "c",
+          "text": "首尾一貫",
+          "reading": "しゅびいっかん"
+        },
+        {
+          "id": "d",
+          "text": "破天荒",
+          "reading": "はてんこう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "褒める声とけなす声が入り混じった世間の評判。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0227",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "揣摩臆測",
+      "reading": "しまおくそく",
+      "prompt": "公式発表を待たず、{{blank}}で噂を広めるのは禁物だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "揣摩臆測",
+          "reading": "しまおくそく"
+        },
+        {
+          "id": "b",
+          "text": "他山の石",
+          "reading": "たざんのいし"
+        },
+        {
+          "id": "c",
+          "text": "満場一致",
+          "reading": "まんじょういっち"
+        },
+        {
+          "id": "d",
+          "text": "首尾一貫",
+          "reading": "しゅびいっかん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "根拠もなく相手の事情を勝手に推し量ること。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0228",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "慇懃無礼",
+      "reading": "いんぎんぶれい",
+      "prompt": "言葉だけは丁寧なのに見下してくる{{blank}}な態度だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "慇懃無礼",
+          "reading": "いんぎんぶれい"
+        },
+        {
+          "id": "b",
+          "text": "気が置けない",
+          "reading": "きがおけない"
+        },
+        {
+          "id": "c",
+          "text": "首尾一貫",
+          "reading": "しゅびいっかん"
+        },
+        {
+          "id": "d",
+          "text": "他力本願",
+          "reading": "たりきほんがん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "表面は礼儀正しいが内心では相手をばかにしていること。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0229",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "烏合の衆",
+      "reading": "うごうのしゅう",
+      "prompt": "指揮官がいなくなれば、どれほど大勢でも{{blank}}にすぎない。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "烏合の衆",
+          "reading": "うごうのしゅう"
+        },
+        {
+          "id": "b",
+          "text": "他山の石",
+          "reading": "たざんのいし"
+        },
+        {
+          "id": "c",
+          "text": "破竹の勢い",
+          "reading": "はちくのいきおい"
+        },
+        {
+          "id": "d",
+          "text": "毀誉褒貶",
+          "reading": "きよほうへん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "規律や統率がなく集まっただけの一団。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "故事",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "h_fill_0230",
+      "difficulty": "hard",
+      "stageId": "hard_s6",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "他山の石",
+      "reading": "たざんのいし",
+      "prompt": "他社の失敗例を{{blank}}として、自社の体制を見直す。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "他山の石",
+          "reading": "たざんのいし"
+        },
+        {
+          "id": "b",
+          "text": "烏合の衆",
+          "reading": "うごうのしゅう"
+        },
+        {
+          "id": "c",
+          "text": "蛇足",
+          "reading": "だそく"
+        },
+        {
+          "id": "d",
+          "text": "役不足",
+          "reading": "やくぶそく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "他人のつまらない言動や失敗も自分の学びの糧にすること。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "穴埋め",
+        "故事",
         "ボス"
       ],
       "source": {
