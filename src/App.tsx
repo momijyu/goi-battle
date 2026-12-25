@@ -21,8 +21,10 @@ import {
   unlockAudio,
 } from "./lib/sound";
 import {
+  loadRecentQuestionIds,
   loadStageProgress,
   loadWrongWords,
+  recordRecentQuestionIds,
   saveStageResult,
   type StageProgress,
 } from "./lib/storage";
@@ -108,10 +110,15 @@ export function App() {
     try {
       const qFile = await loadQuestionsForDifficulty(manifest, difficulty);
       const stagePool = qFile.questions.filter((q) => q.stageId === stage.stageId);
-      const session = buildStageSession(qFile.questions, stage);
+      const recentIds = loadRecentQuestionIds(stage.stageId);
+      const session = buildStageSession(qFile.questions, stage, recentIds);
       if (session.length === 0) {
         throw new Error(`ステージ ${stage.stageId} の問題が見つかりません`);
       }
+      recordRecentQuestionIds(
+        stage.stageId,
+        session.map((q) => q.id),
+      );
       setScreen({ kind: "battle", difficulty, stage, questions: session, stagePool });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : "問題データの読み込みに失敗しました");

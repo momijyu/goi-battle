@@ -72,31 +72,65 @@ const NORMAL_WAVE_QUOTAS: { key: Exclude<QuestionWaveKey, "boss">; count: number
 ];
 
 /**
+ * 未出題の問題をシャッフルして先頭に置き、出題済みの問題は「一番昔に出た順」に後ろへ並べる。
+ * プールを一周するまで被らず、一周後も直前の問題がすぐ再登場しにくくなる。
+ */
+export function prioritizeUnseen<T extends { id: string }>(
+  items: readonly T[],
+  recentIds: readonly string[] = [],
+): T[] {
+  if (recentIds.length === 0) return shuffleArray(items);
+  const orderIndex = new Map<string, number>();
+  recentIds.forEach((id, idx) => orderIndex.set(id, idx));
+
+  const unseen: T[] = [];
+  const seen: T[] = [];
+  for (const item of items) {
+    if (orderIndex.has(item.id)) seen.push(item);
+    else unseen.push(item);
+  }
+  seen.sort((a, b) => (orderIndex.get(a.id) ?? 0) - (orderIndex.get(b.id) ?? 0));
+  return [...shuffleArray(unseen), ...seen];
+}
+
+/**
  * ステージ用に「意味5 → 類義語2 → 対義語2 → ボス2」の配分で問題を並べ、
- * 各グループ内と選択肢順序をシャッフルする（判定は choice.id のためズレない）。
- * 1ステージに20〜30問以上の予備があっても配分が崩れず、残りは誤答時の差し替えプールになる。
+ * 未出題優先（出題済みは古い順）＆選択肢シャッフルを行う（判定は choice.id のためズレない）。
+ * allowedTypes が fill_blank のみのステージでは不足分フォールバックにより全問 fill_blank で構成される。
  */
 export function buildStageSession(
   questions: Question[],
   stage: StageMeta,
+  recentIds: readonly string[] = [],
 ): Question[] {
   const pool = questions.filter((q) => q.stageId === stage.stageId);
   const normals = pool.filter((q) => q.role !== "boss");
-  const bosses = shuffleArray(pool.filter((q) => q.role === "boss"));
+  const bosses = prioritizeUnseen(
+    pool.filter((q) => q.role === "boss"),
+    recentIds,
+  );
 
   // ボスは最大2問（2撃で撃破する山場）。1問しかないステージでもそのまま動く。
   const selectedBosses = bosses.slice(0, Math.min(2, bosses.length, stage.questionCount));
   const neededNormals = Math.max(0, stage.questionCount - selectedBosses.length);
 
   const byWave: Record<Exclude<QuestionWaveKey, "boss">, Question[]> = {
-    meaning: shuffleArray(normals.filter((q) => q.type === "meaning")),
-    synonym: shuffleArray(
+    meaning: prioritizeUnseen(
+      normals.filter((q) => q.type === "meaning"),
+      recentIds,
+    ),
+    synonym: prioritizeUnseen(
       normals.filter((q) => q.type === "relation" && q.relationType === "synonym"),
+      recentIds,
     ),
-    antonym: shuffleArray(
+    antonym: prioritizeUnseen(
       normals.filter((q) => q.type === "relation" && q.relationType === "antonym"),
+      recentIds,
     ),
-    fill_blank: shuffleArray(normals.filter((q) => q.type === "fill_blank")),
+    fill_blank: prioritizeUnseen(
+      normals.filter((q) => q.type === "fill_blank"),
+      recentIds,
+    ),
   };
 
   const pickedByWave: Record<Exclude<QuestionWaveKey, "boss">, Question[]> = {
@@ -143,13 +177,15 @@ export function pickReplacementQuestion(
   pool: readonly Question[],
   currentQuestion: Question,
   usedIds: ReadonlySet<string>,
+  recentIds: readonly string[] = [],
 ): Question | null {
   const wave = getQuestionWaveKey(currentQuestion);
   const candidates = pool.filter(
     (q) => q.id !== currentQuestion.id && !usedIds.has(q.id) && getQuestionWaveKey(q) === wave,
   );
   if (candidates.length === 0) return null;
-  const picked = candidates[Math.floor(Math.random() * candidates.length)];
+  const prioritized = prioritizeUnseen(candidates, recentIds);
+  const picked = prioritized[0];
   return {
     ...picked,
     choices: shuffleArray(picked.choices) as Question["choices"],

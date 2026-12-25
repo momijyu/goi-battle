@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.4",
+  "datasetVersion": "2026.12.5",
   "difficulty": "normal",
   "questions": [
     {
@@ -3898,6 +3898,3133 @@
       },
       "type": "relation",
       "relationType": "synonym"
+    },
+    {
+      "id": "n_mean_0301",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "促す",
+      "reading": "うながす",
+      "prompt": "「促す」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "相手に行動を働きかけること"
+        },
+        {
+          "id": "b",
+          "text": "静かに様子を見守ること"
+        },
+        {
+          "id": "c",
+          "text": "話を途中で打ち切ること"
+        },
+        {
+          "id": "d",
+          "text": "約束を先延ばしにすること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "早くするよう声をかけたり、行動を後押ししたりすること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "日常",
+        "動詞"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0302",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "省く",
+      "reading": "はぶく",
+      "prompt": "「省く」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "不要な部分を取り除くこと"
+        },
+        {
+          "id": "b",
+          "text": "細かく分けて数えること"
+        },
+        {
+          "id": "c",
+          "text": "順番を後ろに入れ替えること"
+        },
+        {
+          "id": "d",
+          "text": "念入りに付け加えること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "無駄なものや一部を削って簡潔にすること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "日常",
+        "動詞"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0303",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "妥協案",
+      "reading": "だきょうあん",
+      "prompt": "「妥協案」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "双方が歩み寄った折り合い案"
+        },
+        {
+          "id": "b",
+          "text": "片方だけが有利な強硬案"
+        },
+        {
+          "id": "c",
+          "text": "まだ検討していない白紙案"
+        },
+        {
+          "id": "d",
+          "text": "費用を無視した理想案"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "対立する意見の間で双方が譲り合ってまとめた案。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "仕事",
+        "名詞"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0304",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "先入観",
+      "reading": "せんにゅうかん",
+      "prompt": "「先入観」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "前もって抱く思い込み"
+        },
+        {
+          "id": "b",
+          "text": "経験から得た確かな根拠"
+        },
+        {
+          "id": "c",
+          "text": "後から浮かんだ新しい発想"
+        },
+        {
+          "id": "d",
+          "text": "専門家が示す客観データ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "実際に確かめる前に抱いてしまう固定的な見方。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "日常",
+        "思考"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0301",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "工夫",
+      "reading": "くふう",
+      "prompt": "「工夫」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "知恵を絞る",
+          "reading": "ちえをしぼる"
+        },
+        {
+          "id": "b",
+          "text": "放置",
+          "reading": "ほうち"
+        },
+        {
+          "id": "c",
+          "text": "模倣",
+          "reading": "もほう"
+        },
+        {
+          "id": "d",
+          "text": "怠慢",
+          "reading": "たいまん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「工夫」はより良くするために知恵を絞って考えること。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "日常",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0302",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "準備",
+      "reading": "じゅんび",
+      "prompt": "「準備」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "支度",
+          "reading": "したく"
+        },
+        {
+          "id": "b",
+          "text": "片付け",
+          "reading": "かたづけ"
+        },
+        {
+          "id": "c",
+          "text": "中断",
+          "reading": "ちゅうだん"
+        },
+        {
+          "id": "d",
+          "text": "反省",
+          "reading": "はんせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「準備」と「支度」は事前に整えておく意味で近い。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "日常",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0303",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "確認",
+      "reading": "かくにん",
+      "prompt": "「確認」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "照合",
+          "reading": "しょうごう"
+        },
+        {
+          "id": "b",
+          "text": "見送り",
+          "reading": "みおくり"
+        },
+        {
+          "id": "c",
+          "text": "撤回",
+          "reading": "てっかい"
+        },
+        {
+          "id": "d",
+          "text": "遅延",
+          "reading": "ちえん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "間違いがないか確かめる点では「照合」が近い。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "仕事",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0304",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "具体的",
+      "reading": "ぐたいてき",
+      "prompt": "「具体的」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "抽象的",
+          "reading": "ちゅうしょうてき"
+        },
+        {
+          "id": "b",
+          "text": "明確",
+          "reading": "めいかく"
+        },
+        {
+          "id": "c",
+          "text": "現実的",
+          "reading": "げんじつてき"
+        },
+        {
+          "id": "d",
+          "text": "詳細",
+          "reading": "しょうさい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "はっきり形がある「具体的」の反対は「抽象的」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "日常",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0305",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "過密",
+      "reading": "かみつ",
+      "prompt": "「過密」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "過疎",
+          "reading": "かそ"
+        },
+        {
+          "id": "b",
+          "text": "混雑",
+          "reading": "こんざつ"
+        },
+        {
+          "id": "c",
+          "text": "密集",
+          "reading": "みっしゅう"
+        },
+        {
+          "id": "d",
+          "text": "繁華",
+          "reading": "はんか"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "人や物が集まりすぎる「過密」の反対は「過疎」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "社会",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0306",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "消極",
+      "reading": "しょうきょく",
+      "prompt": "「消極」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "積極",
+          "reading": "せっきょく"
+        },
+        {
+          "id": "b",
+          "text": "慎重",
+          "reading": "しんちょう"
+        },
+        {
+          "id": "c",
+          "text": "穏健",
+          "reading": "おんけん"
+        },
+        {
+          "id": "d",
+          "text": "控えめ",
+          "reading": "ひかえめ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "進み出たがらない「消極」の反対は「積極」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "日常",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_mean_0305",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "折衝",
+      "reading": "せっしょう",
+      "prompt": "「折衝」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "相手と利害を調整し交渉すること"
+        },
+        {
+          "id": "b",
+          "text": "意見が割れ話し合いをやめること"
+        },
+        {
+          "id": "c",
+          "text": "一方的に決定を言い渡すこと"
+        },
+        {
+          "id": "d",
+          "text": "責任を他の部署へ移すこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "問題解決や合意のために相手とかけ合うこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "ビジネス",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0306",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "相違",
+      "reading": "そうい",
+      "prompt": "「相違」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "互いの内容や意見が違うこと"
+        },
+        {
+          "id": "b",
+          "text": "二つの案が完全に一致すること"
+        },
+        {
+          "id": "c",
+          "text": "手順を前もって決めること"
+        },
+        {
+          "id": "d",
+          "text": "全員に平等に配ること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "比べる二つのものの間に違いがあること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "仕事",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0307",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "精査",
+      "reading": "せいさ",
+      "prompt": "「精査」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "綿密調査",
+          "reading": "めんみつちょうさ"
+        },
+        {
+          "id": "b",
+          "text": "概算",
+          "reading": "がいさん"
+        },
+        {
+          "id": "c",
+          "text": "黙認",
+          "reading": "もくにん"
+        },
+        {
+          "id": "d",
+          "text": "保留",
+          "reading": "ほりゅう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「精査」は細部まで丁寧に調べて確かめること。",
+      "timeLimitMs": 9000,
+      "tags": [
+        "仕事",
+        "類義語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0308",
+      "difficulty": "normal",
+      "stageId": "normal_s1",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "繁栄",
+      "reading": "はんえい",
+      "prompt": "「繁栄」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "衰退",
+          "reading": "すいたい"
+        },
+        {
+          "id": "b",
+          "text": "発展",
+          "reading": "はってん"
+        },
+        {
+          "id": "c",
+          "text": "隆盛",
+          "reading": "りゅうせい"
+        },
+        {
+          "id": "d",
+          "text": "拡大",
+          "reading": "かくだい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "盛んに栄える「繁栄」の反対は「衰退」。",
+      "timeLimitMs": 9000,
+      "tags": [
+        "社会",
+        "対義語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_mean_0311",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "財源",
+      "reading": "ざいげん",
+      "prompt": "「財源」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "政策や事業をまかなうお金の元手"
+        },
+        {
+          "id": "b",
+          "text": "法律を審議する会議の場所"
+        },
+        {
+          "id": "c",
+          "text": "災害に備える物資の保管庫"
+        },
+        {
+          "id": "d",
+          "text": "企業の株価を決める指標"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "支出に必要な資金の出どころ・税金や収入のこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ニュース",
+        "経済"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0312",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "物価高",
+      "reading": "ぶっかだか",
+      "prompt": "「物価高」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "日用品やサービスの値段が上がること"
+        },
+        {
+          "id": "b",
+          "text": "企業の売上が毎年下がること"
+        },
+        {
+          "id": "c",
+          "text": "金利が一気にゼロになること"
+        },
+        {
+          "id": "d",
+          "text": "輸出の量だけが増えること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "商品やサービス全般の価格水準が上昇している状態。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ニュース",
+        "経済"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0313",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "合意形成",
+      "reading": "ごういけいせい",
+      "prompt": "「合意形成」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "関係者間で意見の折り合いをつけること"
+        },
+        {
+          "id": "b",
+          "text": "反対意見を聞かずに強行すること"
+        },
+        {
+          "id": "c",
+          "text": "過去の決定を白紙に戻すこと"
+        },
+        {
+          "id": "d",
+          "text": "責任の所在を曖昧にすること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "多様な立場の人々が話し合って納得できる結論に導くこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "社会",
+        "ビジネス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0314",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "既得権益",
+      "reading": "きとくけんえき",
+      "prompt": "「既得権益」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "すでに得て手放したくない利益"
+        },
+        {
+          "id": "b",
+          "text": "これから新たに開拓する市場"
+        },
+        {
+          "id": "c",
+          "text": "誰にでも平等に配られる権利"
+        },
+        {
+          "id": "d",
+          "text": "期限付きで借りる公的な資金"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "既存の制度や立場のもとで特定の集団が持つ権利・利益。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ニュース",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0311",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "見解",
+      "reading": "けんかい",
+      "prompt": "「見解」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "意見",
+          "reading": "いけん"
+        },
+        {
+          "id": "b",
+          "text": "事実",
+          "reading": "じじつ"
+        },
+        {
+          "id": "c",
+          "text": "噂",
+          "reading": "うわさ"
+        },
+        {
+          "id": "d",
+          "text": "記録",
+          "reading": "きろく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「見解」は物事に対する考え方や判断のこと。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ニュース",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0312",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "懸案",
+      "reading": "けんあん",
+      "prompt": "「懸案」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "課題",
+          "reading": "かだい"
+        },
+        {
+          "id": "b",
+          "text": "成果",
+          "reading": "せいか"
+        },
+        {
+          "id": "c",
+          "text": "解決",
+          "reading": "かいけつ"
+        },
+        {
+          "id": "d",
+          "text": "祝事",
+          "reading": "しゅくじ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「懸案」はまだ片付いていない気がかりな課題。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ニュース",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0313",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "公表",
+      "reading": "こうひょう",
+      "prompt": "「公表」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "開示",
+          "reading": "かいじ"
+        },
+        {
+          "id": "b",
+          "text": "隠蔽",
+          "reading": "いんぺい"
+        },
+        {
+          "id": "c",
+          "text": "保留",
+          "reading": "ほりゅう"
+        },
+        {
+          "id": "d",
+          "text": "破棄",
+          "reading": "はき"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "広く世間に知らせる意味では「開示」が近い。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ニュース",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0314",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "好調",
+      "reading": "こうちょう",
+      "prompt": "「好調」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "低迷",
+          "reading": "ていめい"
+        },
+        {
+          "id": "b",
+          "text": "順調",
+          "reading": "じゅんちょう"
+        },
+        {
+          "id": "c",
+          "text": "堅調",
+          "reading": "けんちょう"
+        },
+        {
+          "id": "d",
+          "text": "盛況",
+          "reading": "せいきょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "調子が良い「好調」の反対は伸び悩む「低迷」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "経済",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0315",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "規制",
+      "reading": "きせい",
+      "prompt": "「規制」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "緩和",
+          "reading": "かんわ"
+        },
+        {
+          "id": "b",
+          "text": "禁止",
+          "reading": "きんし"
+        },
+        {
+          "id": "c",
+          "text": "統制",
+          "reading": "とうせい"
+        },
+        {
+          "id": "d",
+          "text": "制限",
+          "reading": "せいげん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "決まりで縛る「規制」に対する動きは「緩和」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "社会",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0316",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "黒字",
+      "reading": "くろじ",
+      "prompt": "「黒字」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "赤字",
+          "reading": "あかじ"
+        },
+        {
+          "id": "b",
+          "text": "収益",
+          "reading": "しゅうえき"
+        },
+        {
+          "id": "c",
+          "text": "増益",
+          "reading": "ぞうえき"
+        },
+        {
+          "id": "d",
+          "text": "貯蓄",
+          "reading": "ちょちく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "収支がプラスの「黒字」の反対はマイナスの「赤字」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "経済",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_mean_0315",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "抜本改革",
+      "reading": "ばっぽんかいかく",
+      "prompt": "「抜本改革」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "根底から大きく作り変えること"
+        },
+        {
+          "id": "b",
+          "text": "表面だけ少し手直しすること"
+        },
+        {
+          "id": "c",
+          "text": "前年のやり方をそのまま継ぐこと"
+        },
+        {
+          "id": "d",
+          "text": "一時的に費用だけ削ること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「抜本」は根本から抜き取るように徹底して変える意味。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "ニュース",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0316",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "世論調査",
+      "reading": "よろんちょうさ",
+      "prompt": "「世論調査」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "市民の意識や支持を集計する調査"
+        },
+        {
+          "id": "b",
+          "text": "企業の資産額を調べる監査"
+        },
+        {
+          "id": "c",
+          "text": "商品の売れ行きを測る試験"
+        },
+        {
+          "id": "d",
+          "text": "地形や地盤を確かめる測量"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "社会全体の意見の傾向を統計的に把握する調査。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "社会",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0317",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "是正措置",
+      "reading": "ぜせいそち",
+      "prompt": "「是正措置」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "改善策",
+          "reading": "かいぜんさく"
+        },
+        {
+          "id": "b",
+          "text": "放置",
+          "reading": "ほうち"
+        },
+        {
+          "id": "c",
+          "text": "悪化",
+          "reading": "あっか"
+        },
+        {
+          "id": "d",
+          "text": "黙殺",
+          "reading": "もくさつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "悪い点を正す手立てが「是正措置」＝「改善策」。",
+      "timeLimitMs": 9000,
+      "tags": [
+        "社会",
+        "類義語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0318",
+      "difficulty": "normal",
+      "stageId": "normal_s2",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "民主化",
+      "reading": "みんしゅか",
+      "prompt": "「民主化」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "独裁化",
+          "reading": "どくさいか"
+        },
+        {
+          "id": "b",
+          "text": "自由化",
+          "reading": "じゆうか"
+        },
+        {
+          "id": "c",
+          "text": "開放",
+          "reading": "かいほう"
+        },
+        {
+          "id": "d",
+          "text": "分権化",
+          "reading": "ぶんけんか"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "権力を市民に開く「民主化」の反対は「独裁化」。",
+      "timeLimitMs": 9000,
+      "tags": [
+        "政治",
+        "対義語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_mean_0321",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一心不乱",
+      "reading": "いっしんふらん",
+      "prompt": "「一心不乱」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "脇目も振らず一つに集中すること"
+        },
+        {
+          "id": "b",
+          "text": "迷いばかりで何も決まらないこと"
+        },
+        {
+          "id": "c",
+          "text": "周囲に流されてすぐ意見を変えること"
+        },
+        {
+          "id": "d",
+          "text": "飽きっぽく途中で投げ出すこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "心を一つに絞って他に気を取られない様子。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0322",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "適材適所",
+      "reading": "てきざいてきしょ",
+      "prompt": "「適材適所」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "能力に合う役割へ人を配置すること"
+        },
+        {
+          "id": "b",
+          "text": "全員を同じ仕事へ一斉に回すこと"
+        },
+        {
+          "id": "c",
+          "text": "年功序列だけで役職を決めること"
+        },
+        {
+          "id": "d",
+          "text": "苦手な分野ばかり担当させること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "その人の適性にふさわしい場所や仕事に就けること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0323",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "危機一髪",
+      "reading": "ききいっぱつ",
+      "prompt": "「危機一髪」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "危険がすぐそこまで迫った瞬間"
+        },
+        {
+          "id": "b",
+          "text": "安全が完全に確保された状態"
+        },
+        {
+          "id": "c",
+          "text": "何の計画もなく余裕な様子"
+        },
+        {
+          "id": "d",
+          "text": "ゆっくり時間をかけて進むこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "髪の毛一本ほどの差で危険が迫っている瀬戸際。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0324",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "大器晩成",
+      "reading": "たいきばんせい",
+      "prompt": "「大器晩成」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大きな才能は遅れて花開くこと"
+        },
+        {
+          "id": "b",
+          "text": "若いうちだけ活躍して衰えること"
+        },
+        {
+          "id": "c",
+          "text": "小さな努力がすぐ無駄になること"
+        },
+        {
+          "id": "d",
+          "text": "器用だが専門が定まらないこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "偉大な人物は時間をかけて後から頭角を現すこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0321",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "単刀",
+      "reading": "たんとう",
+      "prompt": "「単刀」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "率直",
+          "reading": "そっちょく"
+        },
+        {
+          "id": "b",
+          "text": "遠回し",
+          "reading": "とおまわり"
+        },
+        {
+          "id": "c",
+          "text": "曖昧",
+          "reading": "あいまい"
+        },
+        {
+          "id": "d",
+          "text": "慎重",
+          "reading": "しんちょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「単刀直入」にも使われるとおり、率直に本題へ入る意味。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0322",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一期一会",
+      "reading": "いちごいちえ",
+      "prompt": "「一期一会」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一生に一度",
+          "reading": "いっしょうにいちど"
+        },
+        {
+          "id": "b",
+          "text": "毎回同じ",
+          "reading": "まいかいおなじ"
+        },
+        {
+          "id": "c",
+          "text": "偶然なし",
+          "reading": "ぐうぜんなし"
+        },
+        {
+          "id": "d",
+          "text": "永遠継続",
+          "reading": "えいえんけいぞく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "その出会いを一生に一度のものと大切にする心得。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0323",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "不言実行",
+      "reading": "ふげんじっこう",
+      "prompt": "「不言実行」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "黙って行う",
+          "reading": "だまっておこなう"
+        },
+        {
+          "id": "b",
+          "text": "口だけ達者",
+          "reading": "くちだけたっしゃ"
+        },
+        {
+          "id": "c",
+          "text": "計画倒れ",
+          "reading": "けいかくだおれ"
+        },
+        {
+          "id": "d",
+          "text": "責任転嫁",
+          "reading": "せきにんてんか"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "言い立てずに黙って物事を成し遂げること。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0324",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一喜一憂",
+      "reading": "いっきいちゆう",
+      "prompt": "「一喜一憂」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "泰然",
+          "reading": "たいぜん"
+        },
+        {
+          "id": "b",
+          "text": "動揺",
+          "reading": "どうよう"
+        },
+        {
+          "id": "c",
+          "text": "緊張",
+          "reading": "きんちょう"
+        },
+        {
+          "id": "d",
+          "text": "焦燥",
+          "reading": "しょうそう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "小さな結果に振り回される反対は動じない「泰然」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0325",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "弱肉強食",
+      "reading": "じゃくにくきょうしょく",
+      "prompt": "「弱肉強食」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "共生",
+          "reading": "きょうせい"
+        },
+        {
+          "id": "b",
+          "text": "競争",
+          "reading": "きょうそう"
+        },
+        {
+          "id": "c",
+          "text": "淘汰",
+          "reading": "とうた"
+        },
+        {
+          "id": "d",
+          "text": "覇権",
+          "reading": "はけん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "強い者が弱い者を食う反対は助け合う「共生」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0326",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "多弁",
+      "reading": "たべん",
+      "prompt": "「多弁」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "無口",
+          "reading": "むくち"
+        },
+        {
+          "id": "b",
+          "text": "雄弁",
+          "reading": "ゆうべん"
+        },
+        {
+          "id": "c",
+          "text": "饒舌",
+          "reading": "じょうぜつ"
+        },
+        {
+          "id": "d",
+          "text": "活発",
+          "reading": "かっぱつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "よくしゃべる「多弁」の反対は口数が少ない「無口」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "語彙",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_mean_0325",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "四面楚歌",
+      "reading": "しめんそか",
+      "prompt": "「四面楚歌」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "周囲をすべて敵や反対者に囲まれること"
+        },
+        {
+          "id": "b",
+          "text": "味方が四方から助けに駆けつけること"
+        },
+        {
+          "id": "c",
+          "text": "静かな場所で一人くつろぐこと"
+        },
+        {
+          "id": "d",
+          "text": "全員に平等に賞賛されること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "誰の助けも期待できず孤立無援に陥った状況。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0326",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "大同小異",
+      "reading": "だいどうしょうい",
+      "prompt": "「大同小異」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大筋は同じで細かい点だけ違うこと"
+        },
+        {
+          "id": "b",
+          "text": "何もかも正反対で共通点がないこと"
+        },
+        {
+          "id": "c",
+          "text": "小さな差が致命的な失敗を生むこと"
+        },
+        {
+          "id": "d",
+          "text": "意見が最初から最後まで割れること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "おおむね似ていてわずかな違いしかないこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0327",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "絶体絶命",
+      "reading": "ぜったいぜつめい",
+      "prompt": "「絶体絶命」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "窮地",
+          "reading": "きゅうち"
+        },
+        {
+          "id": "b",
+          "text": "安泰",
+          "reading": "あんたい"
+        },
+        {
+          "id": "c",
+          "text": "順風",
+          "reading": "じゅんぷう"
+        },
+        {
+          "id": "d",
+          "text": "盤石",
+          "reading": "ばんじゃく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "逃れようのない追い詰められた状態＝「窮地」。",
+      "timeLimitMs": 9000,
+      "tags": [
+        "四字熟語",
+        "類義語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0328",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "一朝一夕",
+      "reading": "いっちょういっせき",
+      "prompt": "「一朝一夕」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "長期",
+          "reading": "ちょうき"
+        },
+        {
+          "id": "b",
+          "text": "即座",
+          "reading": "そくざ"
+        },
+        {
+          "id": "c",
+          "text": "一瞬",
+          "reading": "いっしゅん"
+        },
+        {
+          "id": "d",
+          "text": "短期",
+          "reading": "たんき"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "短い期間ではできない意で使う「一朝一夕」の反対は「長期」。",
+      "timeLimitMs": 9000,
+      "tags": [
+        "四字熟語",
+        "対義語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_fill_0001",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "払拭",
+      "reading": "ふっしょく",
+      "prompt": "新しいデータで、これまでの不安を{{blank}}する。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "払拭",
+          "reading": "ふっしょく"
+        },
+        {
+          "id": "b",
+          "text": "懸念",
+          "reading": "けねん"
+        },
+        {
+          "id": "c",
+          "text": "網羅",
+          "reading": "もうら"
+        },
+        {
+          "id": "d",
+          "text": "割愛",
+          "reading": "かつあい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「払拭」は疑い・不安などをきれいに取り除くこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "日常"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0002",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "割愛",
+      "reading": "かつあい",
+      "prompt": "時間が限られているため、細かい説明は{{blank}}します。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "割愛",
+          "reading": "かつあい"
+        },
+        {
+          "id": "b",
+          "text": "推進",
+          "reading": "すいしん"
+        },
+        {
+          "id": "c",
+          "text": "網羅",
+          "reading": "もうら"
+        },
+        {
+          "id": "d",
+          "text": "把握",
+          "reading": "はあく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「割愛」は惜しみつつも思い切って省くこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0003",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "把握",
+      "reading": "はあく",
+      "prompt": "まずは現場の状況を正確に{{blank}}する必要がある。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "把握",
+          "reading": "はあく"
+        },
+        {
+          "id": "b",
+          "text": "撤回",
+          "reading": "てっかい"
+        },
+        {
+          "id": "c",
+          "text": "遅延",
+          "reading": "ちえん"
+        },
+        {
+          "id": "d",
+          "text": "省略",
+          "reading": "しょうりゃく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「把握」は事情や内容をしっかり理解すること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0004",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "網羅",
+      "reading": "もうら",
+      "prompt": "この入門書は試験範囲をほぼ{{blank}}している。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "網羅",
+          "reading": "もうら"
+        },
+        {
+          "id": "b",
+          "text": "削減",
+          "reading": "さくげん"
+        },
+        {
+          "id": "c",
+          "text": "妥協",
+          "reading": "だきょう"
+        },
+        {
+          "id": "d",
+          "text": "萎縮",
+          "reading": "いしゅく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「網羅」は漏れなくすべて取り入れていること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "学習"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0005",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "是正",
+      "reading": "ぜせい",
+      "prompt": "監査で見つかった不備を速やかに{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "是正",
+          "reading": "ぜせい"
+        },
+        {
+          "id": "b",
+          "text": "踏襲",
+          "reading": "とうしゅう"
+        },
+        {
+          "id": "c",
+          "text": "阻害",
+          "reading": "そがい"
+        },
+        {
+          "id": "d",
+          "text": "放置",
+          "reading": "ほうち"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「是正」は誤りや悪い点を正しく直すこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0006",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "遵守",
+      "reading": "じゅんしゅ",
+      "prompt": "全社員が情報管理のルールを{{blank}}する。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "遵守",
+          "reading": "じゅんしゅ"
+        },
+        {
+          "id": "b",
+          "text": "刷新",
+          "reading": "さっしん"
+        },
+        {
+          "id": "c",
+          "text": "模索",
+          "reading": "もさく"
+        },
+        {
+          "id": "d",
+          "text": "割愛",
+          "reading": "かつあい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「遵守」は規則や決まりをきちんと守ること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0007",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "模索",
+      "reading": "もさく",
+      "prompt": "より続けやすい働き方を全員で{{blank}}している。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "模索",
+          "reading": "もさく"
+        },
+        {
+          "id": "b",
+          "text": "断念",
+          "reading": "だんねん"
+        },
+        {
+          "id": "c",
+          "text": "承認",
+          "reading": "しょうにん"
+        },
+        {
+          "id": "d",
+          "text": "緩和",
+          "reading": "かんわ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「模索」は手探りでよい方法や道を探すこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0008",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "刷新",
+      "reading": "さっしん",
+      "prompt": "十周年を機に、サービスのロゴを{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "刷新",
+          "reading": "さっしん"
+        },
+        {
+          "id": "b",
+          "text": "停滞",
+          "reading": "ていたい"
+        },
+        {
+          "id": "c",
+          "text": "維持",
+          "reading": "いじ"
+        },
+        {
+          "id": "d",
+          "text": "萎縮",
+          "reading": "いしゅく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「刷新」は古いものを一新して新しく改めること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0009",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "醸成",
+      "reading": "じょうせい",
+      "prompt": "率直に意見を言える信頼関係を{{blank}}したい。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "醸成",
+          "reading": "じょうせい"
+        },
+        {
+          "id": "b",
+          "text": "削減",
+          "reading": "さくげん"
+        },
+        {
+          "id": "c",
+          "text": "払拭",
+          "reading": "ふっしょく"
+        },
+        {
+          "id": "d",
+          "text": "阻害",
+          "reading": "そがい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「醸成」は雰囲気や気運をじっくり育て上げること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0010",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "抜擢",
+      "reading": "ばってき",
+      "prompt": "入社三年目の若手を新事業のリーダーに{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "抜擢",
+          "reading": "ばってき"
+        },
+        {
+          "id": "b",
+          "text": "免除",
+          "reading": "めんじょ"
+        },
+        {
+          "id": "c",
+          "text": "収束",
+          "reading": "しゅうそく"
+        },
+        {
+          "id": "d",
+          "text": "抑制",
+          "reading": "よくせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「抜擢」は多くの人の中から優秀な人を選び出すこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0011",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "吟味",
+      "reading": "ぎんみ",
+      "prompt": "契約の条件を細部までしっかり{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "吟味",
+          "reading": "ぎんみ"
+        },
+        {
+          "id": "b",
+          "text": "概算",
+          "reading": "がいさん"
+        },
+        {
+          "id": "c",
+          "text": "開放",
+          "reading": "かいほう"
+        },
+        {
+          "id": "d",
+          "text": "妥結",
+          "reading": "だけつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「吟味」は念入りに調べて良し悪しを見極めること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "日常"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0012",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "緩和",
+      "reading": "かんわ",
+      "prompt": "道路を拡幅して、朝の渋滞を{{blank}}する。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "緩和",
+          "reading": "かんわ"
+        },
+        {
+          "id": "b",
+          "text": "拡大",
+          "reading": "かくだい"
+        },
+        {
+          "id": "c",
+          "text": "発足",
+          "reading": "ほっそく"
+        },
+        {
+          "id": "d",
+          "text": "醸成",
+          "reading": "じょうせい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「緩和」は厳しさや負担を和らげて軽くすること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0013",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "遂行",
+      "reading": "すいこう",
+      "prompt": "与えられた任務を最後まで責任持って{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "遂行",
+          "reading": "すいこう"
+        },
+        {
+          "id": "b",
+          "text": "懸念",
+          "reading": "けねん"
+        },
+        {
+          "id": "c",
+          "text": "妥協",
+          "reading": "だきょう"
+        },
+        {
+          "id": "d",
+          "text": "萎縮",
+          "reading": "いしゅく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「遂行」は仕事や任務を最後までやり遂げること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0014",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "阻害",
+      "reading": "そがい",
+      "prompt": "過度な手続きが現場の判断を{{blank}}している。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "阻害",
+          "reading": "そがい"
+        },
+        {
+          "id": "b",
+          "text": "牽引",
+          "reading": "けんいん"
+        },
+        {
+          "id": "c",
+          "text": "推進",
+          "reading": "すいしん"
+        },
+        {
+          "id": "d",
+          "text": "促進",
+          "reading": "そくしん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「阻害」は物事の進行や発達を邪魔すること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0015",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "踏襲",
+      "reading": "とうしゅう",
+      "prompt": "来年も基本的には前年の運営方針を{{blank}}する。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "踏襲",
+          "reading": "とうしゅう"
+        },
+        {
+          "id": "b",
+          "text": "刷新",
+          "reading": "さっしん"
+        },
+        {
+          "id": "c",
+          "text": "是正",
+          "reading": "ぜせい"
+        },
+        {
+          "id": "d",
+          "text": "払拭",
+          "reading": "ふっしょく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「踏襲」は前例ややり方をそのまま受け継ぐこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0016",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "円滑",
+      "reading": "えんかつ",
+      "prompt": "事前の共有のおかげで会議が{{blank}}に進んだ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "円滑",
+          "reading": "えんかつ"
+        },
+        {
+          "id": "b",
+          "text": "緩慢",
+          "reading": "かんまん"
+        },
+        {
+          "id": "c",
+          "text": "顕著",
+          "reading": "けんちょ"
+        },
+        {
+          "id": "d",
+          "text": "抽象",
+          "reading": "ちゅうしょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「円滑」は滞りなくすらすらと進む様子。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0017",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "顕著",
+      "reading": "けんちょ",
+      "prompt": "対策後、問い合わせ件数の減少が{{blank}}になった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "顕著",
+          "reading": "けんちょ"
+        },
+        {
+          "id": "b",
+          "text": "概算",
+          "reading": "がいさん"
+        },
+        {
+          "id": "c",
+          "text": "簡潔",
+          "reading": "かんけつ"
+        },
+        {
+          "id": "d",
+          "text": "曖昧",
+          "reading": "あいまい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「顕著」は誰の目にも明らかなほどはっきりしていること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0018",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "簡潔",
+      "reading": "かんけつ",
+      "prompt": "要点を絞って、{{blank}}にまとめて報告してください。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "簡潔",
+          "reading": "かんけつ"
+        },
+        {
+          "id": "b",
+          "text": "冗長",
+          "reading": "じょうちょう"
+        },
+        {
+          "id": "c",
+          "text": "顕著",
+          "reading": "けんちょ"
+        },
+        {
+          "id": "d",
+          "text": "積極",
+          "reading": "せっきょく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「簡潔」は無駄がなくすっきり短く整っていること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "仕事"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0019",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "懸念",
+      "reading": "けねん",
+      "prompt": "人手不足による納期の遅れを{{blank}}している。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "懸念",
+          "reading": "けねん"
+        },
+        {
+          "id": "b",
+          "text": "承認",
+          "reading": "しょうにん"
+        },
+        {
+          "id": "c",
+          "text": "肯定",
+          "reading": "こうてい"
+        },
+        {
+          "id": "d",
+          "text": "定着",
+          "reading": "ていちゃく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「懸念」は気がかりで心配すること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "ビジネス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0020",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "兆候",
+      "reading": "ちょうこう",
+      "prompt": "景気の回復を示す{{blank}}が各地で見え始めた。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "兆候",
+          "reading": "ちょうこう"
+        },
+        {
+          "id": "b",
+          "text": "妥協",
+          "reading": "だきょう"
+        },
+        {
+          "id": "c",
+          "text": "配慮",
+          "reading": "はいりょ"
+        },
+        {
+          "id": "d",
+          "text": "停滞",
+          "reading": "ていたい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「兆候」はこれから起こる変化の前触れ・きざし。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0021",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "収束",
+      "reading": "しゅうそく",
+      "prompt": "夕方には強風も{{blank}}し、電車が再開した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "収束",
+          "reading": "しゅうそく"
+        },
+        {
+          "id": "b",
+          "text": "発足",
+          "reading": "ほっそく"
+        },
+        {
+          "id": "c",
+          "text": "拡大",
+          "reading": "かくだい"
+        },
+        {
+          "id": "d",
+          "text": "浸透",
+          "reading": "しんとう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「収束」は混乱や勢いが落ち着いて収まること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "日常"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0022",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "牽引",
+      "reading": "けんいん",
+      "prompt": "新製品が今年度の売上全体を{{blank}}している。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "牽引",
+          "reading": "けんいん"
+        },
+        {
+          "id": "b",
+          "text": "停滞",
+          "reading": "ていたい"
+        },
+        {
+          "id": "c",
+          "text": "阻害",
+          "reading": "そがい"
+        },
+        {
+          "id": "d",
+          "text": "萎縮",
+          "reading": "いしゅく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「牽引」は中心となって全体を引っ張ること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "経済"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0023",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "妥結",
+      "reading": "だけつ",
+      "prompt": "長い交渉の末、労使間の合意がようやく{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "妥結",
+          "reading": "だけつ"
+        },
+        {
+          "id": "b",
+          "text": "着手",
+          "reading": "ちゃくしゅ"
+        },
+        {
+          "id": "c",
+          "text": "停滞",
+          "reading": "ていたい"
+        },
+        {
+          "id": "d",
+          "text": "発足",
+          "reading": "ほっそく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「妥結」は交渉や協議が折り合ってまとまること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0024",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "浸透",
+      "reading": "しんとう",
+      "prompt": "キャッシュレス決済が地方にも広く{{blank}}した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "浸透",
+          "reading": "しんとう"
+        },
+        {
+          "id": "b",
+          "text": "削減",
+          "reading": "さくげん"
+        },
+        {
+          "id": "c",
+          "text": "抑制",
+          "reading": "よくせい"
+        },
+        {
+          "id": "d",
+          "text": "萎縮",
+          "reading": "いしゅく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「浸透」は考えや習慣が広く行き渡ること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "穴埋め",
+        "社会"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0025",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "boss",
+      "pos": "v",
+      "targetWord": "俯瞰",
+      "reading": "ふかん",
+      "prompt": "目の前の課題だけでなく、全体を{{blank}}して考えたい。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "俯瞰",
+          "reading": "ふかん"
+        },
+        {
+          "id": "b",
+          "text": "割愛",
+          "reading": "かつあい"
+        },
+        {
+          "id": "c",
+          "text": "踏襲",
+          "reading": "とうしゅう"
+        },
+        {
+          "id": "d",
+          "text": "妥協",
+          "reading": "だきょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「俯瞰」は高い視点から全体を見渡すこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0026",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "画竜点睛",
+      "reading": "がりょうてんせい",
+      "prompt": "最後に音楽を加えたのがまさに{{blank}}となった。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "画竜点睛",
+          "reading": "がりょうてんせい"
+        },
+        {
+          "id": "b",
+          "text": "本末転倒",
+          "reading": "ほんまつてんとう"
+        },
+        {
+          "id": "c",
+          "text": "朝令暮改",
+          "reading": "ちょうれいぼかい"
+        },
+        {
+          "id": "d",
+          "text": "馬耳東風",
+          "reading": "ばじとうふう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "大事な仕上げをして全体を完成させること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0027",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "本末転倒",
+      "reading": "ほんまつてんとう",
+      "prompt": "資料作りに追われて肝心の準備を怠るのは{{blank}}だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "本末転倒",
+          "reading": "ほんまつてんとう"
+        },
+        {
+          "id": "b",
+          "text": "初志貫徹",
+          "reading": "しょしかんてつ"
+        },
+        {
+          "id": "c",
+          "text": "温故知新",
+          "reading": "おんこちしん"
+        },
+        {
+          "id": "d",
+          "text": "臨機応変",
+          "reading": "りんきおうへん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "大事なことと些細なことを取り違えること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0028",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "朝令暮改",
+      "reading": "ちょうれいぼかい",
+      "prompt": "毎週ルールが逆転する{{blank}}ぶりに現場が困惑した。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "朝令暮改",
+          "reading": "ちょうれいぼかい"
+        },
+        {
+          "id": "b",
+          "text": "初志貫徹",
+          "reading": "しょしかんてつ"
+        },
+        {
+          "id": "c",
+          "text": "有言実行",
+          "reading": "ゆうげんじっこう"
+        },
+        {
+          "id": "d",
+          "text": "泰然自若",
+          "reading": "たいぜんじじゃく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "方針がころころ変わって定まらないこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0029",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "臨機応変",
+      "reading": "りんきおうへん",
+      "prompt": "予定が崩れたときは{{blank}}に対応してほしい。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "臨機応変",
+          "reading": "りんきおうへん"
+        },
+        {
+          "id": "b",
+          "text": "針小棒大",
+          "reading": "しんしょうぼうだい"
+        },
+        {
+          "id": "c",
+          "text": "公私混同",
+          "reading": "こうしこんどう"
+        },
+        {
+          "id": "d",
+          "text": "五十歩百歩",
+          "reading": "ごじっぽひゃっぽ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "状況の変化に合わせて適切に対処すること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
+    },
+    {
+      "id": "n_fill_0030",
+      "difficulty": "normal",
+      "stageId": "normal_s4",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "千載一遇",
+      "reading": "せんざいいちぐう",
+      "prompt": "世界に挑めるこの好機はまさに{{blank}}の機会だ。",
+      "choices": [
+        {
+          "id": "a",
+          "text": "千載一遇",
+          "reading": "せんざいいちぐう"
+        },
+        {
+          "id": "b",
+          "text": "竜頭蛇尾",
+          "reading": "りゅうとうだび"
+        },
+        {
+          "id": "c",
+          "text": "半信半疑",
+          "reading": "はんしんはんぎ"
+        },
+        {
+          "id": "d",
+          "text": "自業自得",
+          "reading": "じごうじとく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "千年に一度あるかないかのめったにない好機。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "穴埋め",
+        "四字熟語",
+        "ボス"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "llm"
+      },
+      "type": "fill_blank"
     }
   ]
 }

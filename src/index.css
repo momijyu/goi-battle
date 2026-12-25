@@ -46,6 +46,12 @@
     linear-gradient(180deg, #140b06 0%, #2e170a 52%, #120906 100%);
 }
 
+.battle-stage-bg[data-wave="fill_blank"] {
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(52, 211, 153, 0.22), transparent 60%),
+    linear-gradient(180deg, #04130f 0%, #092c24 52%, #04110e 100%);
+}
+
 .battle-stage-bg[data-mode="boss"] {
   background:
     radial-gradient(ellipse at 50% 28%, rgba(244, 63, 94, 0.28), transparent 62%),
@@ -86,6 +92,12 @@
   background-image:
     linear-gradient(to right, rgba(251, 146, 60, 0.24) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(251, 146, 60, 0.24) 1px, transparent 1px);
+}
+
+.battle-stage-bg[data-wave="fill_blank"] .perspective-floor {
+  background-image:
+    linear-gradient(to right, rgba(52, 211, 153, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(52, 211, 153, 0.24) 1px, transparent 1px);
 }
 
 .battle-stage-bg[data-mode="boss"] .perspective-floor {
@@ -368,6 +380,18 @@
   --deck-accent: #fdba74;
   --cap-bg: #1a0d06;
   --cap-text: #fdba74;
+}
+
+.battle-stage-bg[data-wave="fill_blank"] {
+  --deck-bg: #0c2620;
+  --deck-hover: #133b32;
+  --deck-border: #34d399;
+  --deck-border-dim: #1d6f56;
+  --deck-top-edge: rgba(167, 243, 208, 0.34);
+  --deck-lip: #064e3b;
+  --deck-accent: #6ee7b7;
+  --cap-bg: #061814;
+  --cap-text: #6ee7b7;
 }
 
 .battle-stage-bg[data-mode="boss"] {

@@ -17,6 +17,7 @@ export interface StageProgress {
 
 const WRONG_WORDS_KEY = "goi-battle:wrong-words:v1";
 const STAGE_PROGRESS_KEY = "goi-battle:stage-progress:v1";
+const RECENT_QUESTIONS_KEY = "goi-battle:recent-questions:v1";
 
 function safeReadJson<T>(key: string, fallback: T): T {
   try {
@@ -88,4 +89,26 @@ export function saveStageResult(
   all[stageId] = next;
   safeWriteJson(STAGE_PROGRESS_KEY, all);
   return next;
+}
+
+/** ステージごとの直近出題ID（古い順 → 末尾が最新） */
+export function loadRecentQuestionIds(stageId: string): string[] {
+  const all = safeReadJson<Record<string, string[]>>(RECENT_QUESTIONS_KEY, {});
+  const list = all[stageId];
+  return Array.isArray(list) ? list : [];
+}
+
+/** 出題済みIDを末尾（最新）へ移動して記録し、次回の重複を防ぐ */
+export function recordRecentQuestionIds(
+  stageId: string,
+  questionIds: readonly string[],
+  maxKeep = 200,
+): void {
+  if (questionIds.length === 0) return;
+  const all = safeReadJson<Record<string, string[]>>(RECENT_QUESTIONS_KEY, {});
+  const seenNew = new Set(questionIds);
+  const kept = (Array.isArray(all[stageId]) ? all[stageId] : []).filter((id) => !seenNew.has(id));
+  const merged = [...kept, ...questionIds];
+  all[stageId] = merged.length > maxKeep ? merged.slice(merged.length - maxKeep) : merged;
+  safeWriteJson(RECENT_QUESTIONS_KEY, all);
 }

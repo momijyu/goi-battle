@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.4",
-  "generatedAt": "2026-12-25T13:41:45.726292Z",
+  "datasetVersion": "2026.12.5",
+  "generatedAt": "2026-12-25T14:22:12.753608Z",
   "licenseNotices": [
     "Japanese WordNet (wn-ja v1.1) - Copyright (c) 2009-2011 NICT / Bond et al."
   ],
@@ -46,6 +46,17 @@
             "relation"
           ],
           "bossEnemyId": "slime_king"
+        },
+        {
+          "stageId": "normal_s4",
+          "order": 4,
+          "title": "文脈穴埋め・日常と仕事",
+          "description": "短い例文の空欄に合う語を素早く選ぶ",
+          "questionCount": 11,
+          "allowedTypes": [
+            "fill_blank"
+          ],
+          "bossEnemyId": "slime_king"
         }
       ]
     },
@@ -87,6 +98,17 @@
           "allowedTypes": [
             "meaning",
             "relation"
+          ],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "hard_s4",
+          "order": 4,
+          "title": "文脈穴埋め・評論文と難語",
+          "description": "硬質な文脈にぴったりの一語を見抜く",
+          "questionCount": 11,
+          "allowedTypes": [
+            "fill_blank"
           ],
           "bossEnemyId": "golem_sage"
         }

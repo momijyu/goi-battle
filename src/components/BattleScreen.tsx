@@ -17,7 +17,11 @@ import {
   setSoundEnabled,
   unlockAudio,
 } from "../lib/sound";
-import { recordMistake } from "../lib/storage";
+import {
+  loadRecentQuestionIds,
+  recordMistake,
+  recordRecentQuestionIds,
+} from "../lib/storage";
 import type { Question, StageMeta } from "../types/question";
 import { AttackBurstCanvas } from "./AttackBurstCanvas";
 import { EnemySprite } from "./EnemySprite";
@@ -303,9 +307,16 @@ export function BattleScreen({
         }
       } else {
         // 誤答・時間切れ時は同じ敵（進行位置）に留まり、別問題へ差し替える
-        const replacement = pickReplacementQuestion(stagePool, current, usedIdsRef.current);
+        const recentIds = loadRecentQuestionIds(stage.stageId);
+        const replacement = pickReplacementQuestion(
+          stagePool,
+          current,
+          usedIdsRef.current,
+          recentIds,
+        );
         if (replacement) {
           usedIdsRef.current.add(replacement.id);
+          recordRecentQuestionIds(stage.stageId, [replacement.id]);
           nextQueue = [replacement, ...prevQueue.slice(1)];
         } else {
           // 予備問題がない小規模プールでは、同じ陣の最後尾へ回して別問題から再挑戦
@@ -904,19 +915,45 @@ export function BattleScreen({
               <div className={isDanger && phase === "question" ? "animate-word-tremble" : ""}>
               {currentQuestion.type === "fill_blank" ? (
                 <p
-                  className="text-xl sm:text-2xl font-black text-center text-white leading-snug tracking-wide px-3"
+                  key={`word-${attemptSeq}`}
+                  className={`max-w-[90vw] sm:max-w-[32rem] text-lg sm:text-2xl font-black text-center leading-relaxed tracking-wide px-4 py-2 rounded-[4px] will-change-transform ${
+                    phase === "attack_anim"
+                      ? "animate-word-slashed"
+                      : phase === "enemy_attack_anim"
+                        ? "animate-word-impact"
+                        : isDanger
+                          ? "text-rose-200"
+                          : "text-white"
+                  }`}
                   style={{
-                    transform: `scale(${0.88 + Math.pow(elapsed, 1.3) * 0.2})`,
-                    textShadow: "0 2px 10px rgba(0,0,0,0.95), 0 0 20px rgba(0,0,0,0.85)",
+                    transform:
+                      phase === "question"
+                        ? `scale(${0.94 + Math.pow(elapsed, 1.3) * 0.08})`
+                        : phase === "feedback"
+                          ? "scale(1.0)"
+                          : undefined,
+                    opacity:
+                      phase === "question"
+                        ? wordOpacity
+                        : phase === "feedback"
+                          ? 0.35
+                          : undefined,
+                    background: "rgba(2, 6, 23, 0.62)",
+                    textShadow: "0 2px 10px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.85)",
                   }}
                 >
                   {currentQuestion.prompt.split("{{blank}}").map((part, i, arr) => (
                     <span key={i}>
                       {part}
                       {i < arr.length - 1 && (
-                        <span className="inline-block min-w-[3.6rem] mx-1 border-b-2 border-sky-300 text-transparent">
-                          空欄
-                        </span>
+                        <span
+                          aria-label="空欄"
+                          className={`inline-block w-[3.4rem] h-[1.15em] mx-1 border-b-[3px] rounded-t-[2px] align-middle -translate-y-[0.08em] ${
+                            isBoss
+                              ? "border-rose-300 bg-rose-950/55"
+                              : "border-emerald-300 bg-emerald-950/55"
+                          }`}
+                        />
                       )}
                     </span>
                   ))}
