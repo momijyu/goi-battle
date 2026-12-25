@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.3",
+  "datasetVersion": "2026.12.4",
   "difficulty": "hard",
   "questions": [
     {
@@ -2600,6 +2600,1293 @@
       "source": {
         "kind": "wordnet",
         "synsetId": "04679074-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "h_mean_0201",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "役不足",
+      "reading": "やくぶそく",
+      "prompt": "「役不足」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "力量に対して役目が軽すぎること"
+        },
+        {
+          "id": "b",
+          "text": "力量に対して役目が重すぎること"
+        },
+        {
+          "id": "c",
+          "text": "人数が足りず回らないこと"
+        },
+        {
+          "id": "d",
+          "text": "役目が最初から決まっていないこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は「実力があるのに役が軽すぎる」という意味（逆の誤用に注意）。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0202",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "姑息",
+      "reading": "こそく",
+      "prompt": "「姑息」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一時しのぎでその場を取り繕うさま"
+        },
+        {
+          "id": "b",
+          "text": "こっそり卑怯な悪巧みをするさま"
+        },
+        {
+          "id": "c",
+          "text": "長期的に計画を練り上げるさま"
+        },
+        {
+          "id": "d",
+          "text": "堂々と正々堂々に挑むさま"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は「卑怯」ではなく「一時しのぎ」を意味する語。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0203",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "破天荒",
+      "reading": "はてんこう",
+      "prompt": "「破天荒」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "前人未到の新しいことを成し遂げるさま"
+        },
+        {
+          "id": "b",
+          "text": "めちゃくちゃで豪快に暴れるさま"
+        },
+        {
+          "id": "c",
+          "text": "昔からの決まりを忠実に守るさま"
+        },
+        {
+          "id": "d",
+          "text": "地味で誰にも気づかれないさま"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は「豪快・無茶」ではなく「誰も成し得なかったことを始める」こと。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0204",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "煮詰まる",
+      "reading": "につまる",
+      "prompt": "「煮詰まる」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "議論が出尽くして結論に近づくこと"
+        },
+        {
+          "id": "b",
+          "text": "議論が行き詰まり何も出ないこと"
+        },
+        {
+          "id": "c",
+          "text": "途中で飽きて解散になること"
+        },
+        {
+          "id": "d",
+          "text": "怒りが爆発して喧嘩になること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は「行き詰まる」ではなく「結論が出そうになる」状態。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0205",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "確信犯",
+      "reading": "かくしんはん",
+      "prompt": "「確信犯」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "自分の信念や正義感で犯す罪"
+        },
+        {
+          "id": "b",
+          "text": "悪いと知りながら故意に犯す罪"
+        },
+        {
+          "id": "c",
+          "text": "うっかり過失で起こす事故"
+        },
+        {
+          "id": "d",
+          "text": "誰にも気づかれない小さな罪"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は政治的・道徳的信念に基づく犯罪を指す（誤用に注意）。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0206",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "憮然",
+      "reading": "ぶぜん",
+      "prompt": "「憮然」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "失望してぼんやり呆然とするさま"
+        },
+        {
+          "id": "b",
+          "text": "怒りに震えて腹を立てるさま"
+        },
+        {
+          "id": "c",
+          "text": "嬉しくて胸がいっぱいなさま"
+        },
+        {
+          "id": "d",
+          "text": "慌ただしく動き回るさま"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は「怒り」ではなく「がっかりして気落ちする」さま。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0207",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "敷居が高い",
+      "reading": "しきいがたかい",
+      "prompt": "「敷居が高い」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "不義理などで訪ねにくいこと"
+        },
+        {
+          "id": "b",
+          "text": "高級すぎて入りにくいこと"
+        },
+        {
+          "id": "c",
+          "text": "建物が古くて危ないこと"
+        },
+        {
+          "id": "d",
+          "text": "入口の段差が高くつまずくこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は「高級・格式が高い」ではなく「相手に気まずくて行きにくい」こと。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0208",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "なしくずし",
+      "reading": "なしくずし",
+      "prompt": "「なしくずし」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "少しずつ片付け曖昧に済ませること"
+        },
+        {
+          "id": "b",
+          "text": "一気に完璧にやり切ること"
+        },
+        {
+          "id": "c",
+          "text": "借金を一度で全額返すこと"
+        },
+        {
+          "id": "d",
+          "text": "原因を徹底的に追及すること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "少しずつ曖昧に処理したり、物事をうやむやに進めること。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "古風",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0209",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "おざなり",
+      "reading": "おざなり",
+      "prompt": "「おざなり」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "その場しのぎでいい加減に済ますさま"
+        },
+        {
+          "id": "b",
+          "text": "何もせず放ったらかしにするさま"
+        },
+        {
+          "id": "c",
+          "text": "細部まで丁寧に仕上げるさま"
+        },
+        {
+          "id": "d",
+          "text": "予定通りにきちんと終えるさま"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「なおざり（放置）」と違い、一応はやるがいい加減にこなすこと。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00312234-a",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0210",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "なおざり",
+      "reading": "なおざり",
+      "prompt": "「なおざり」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "真剣に向き合わず放置するさま"
+        },
+        {
+          "id": "b",
+          "text": "一応はやっつけ仕事で済ますさま"
+        },
+        {
+          "id": "c",
+          "text": "厳格に規則を守り抜くさま"
+        },
+        {
+          "id": "d",
+          "text": "礼儀正しく丁寧に扱うさま"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "「おざなり（いい加減にやる）」と違い、手をつけず放っておくこと。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "05706629-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0211",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "うがった",
+      "reading": "うがった",
+      "prompt": "「うがった」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "本質を鋭く的確に捉えたさま"
+        },
+        {
+          "id": "b",
+          "text": "ひねくれて疑い深いさま"
+        },
+        {
+          "id": "c",
+          "text": "表面だけを浅く見たさま"
+        },
+        {
+          "id": "d",
+          "text": "昔ながらの古臭いさま"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は「穿つ（穴を掘る）」から、本質を鋭く突き当てていること。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "誤用",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_mean_0212",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "他山の石",
+      "reading": "たざんのいし",
+      "prompt": "「他山の石」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "他人の失敗なども自分の学びにすること"
+        },
+        {
+          "id": "b",
+          "text": "立派な人の真似だけすること"
+        },
+        {
+          "id": "c",
+          "text": "自分には関係ないと無視すること"
+        },
+        {
+          "id": "d",
+          "text": "珍しい宝石を大切に残すこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "他人のつまらない言動や失敗さえ、自分を磨く参考になるという教え。",
+      "timeLimitMs": 13000,
+      "tags": [
+        "古風",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_rel_0201",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "失笑",
+      "reading": "しっしょう",
+      "prompt": "「失笑」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "吹き出す",
+          "reading": "ふきだす"
+        },
+        {
+          "id": "b",
+          "text": "呆れる",
+          "reading": "あきれる"
+        },
+        {
+          "id": "c",
+          "text": "失望",
+          "reading": "しつぼう"
+        },
+        {
+          "id": "d",
+          "text": "激怒",
+          "reading": "げきど"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "本来は「呆れる」ではなく「こらえきれず吹き出して笑う」こと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "誤用",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "07128060-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "h_rel_0202",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "奇貨",
+      "reading": "きか",
+      "prompt": "「奇貨」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "好機",
+          "reading": "こうき"
+        },
+        {
+          "id": "b",
+          "text": "災難",
+          "reading": "さいなん"
+        },
+        {
+          "id": "c",
+          "text": "損失",
+          "reading": "そんしつ"
+        },
+        {
+          "id": "d",
+          "text": "欠点",
+          "reading": "けってん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "利用すれば得をする珍しい機会のこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "古風",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "h_rel_0203",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "曖昧模糊",
+      "reading": "あいまいもこ",
+      "prompt": "「曖昧模糊」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ぼんやり",
+          "reading": "ぼんやり"
+        },
+        {
+          "id": "b",
+          "text": "明確",
+          "reading": "めいかく"
+        },
+        {
+          "id": "c",
+          "text": "鮮明",
+          "reading": "せんめい"
+        },
+        {
+          "id": "d",
+          "text": "厳密",
+          "reading": "げんみつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "輪郭や内容がはっきりせず、ぼんやりしているさま。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00782216-a",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "h_rel_0204",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "危急存亡",
+      "reading": "ききゅうそんぼう",
+      "prompt": "「危急存亡」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "瀬戸際",
+          "reading": "せとぎわ"
+        },
+        {
+          "id": "b",
+          "text": "安泰",
+          "reading": "あんたい"
+        },
+        {
+          "id": "c",
+          "text": "平穏",
+          "reading": "へいおん"
+        },
+        {
+          "id": "d",
+          "text": "繁栄",
+          "reading": "はんえい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "生き残れるか滅びるかの切迫した危機。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "h_rel_0205",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "付和雷同",
+      "reading": "ふわらいどう",
+      "prompt": "「付和雷同」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "追従",
+          "reading": "ついじゅう"
+        },
+        {
+          "id": "b",
+          "text": "独自",
+          "reading": "どくじ"
+        },
+        {
+          "id": "c",
+          "text": "反発",
+          "reading": "はんぱつ"
+        },
+        {
+          "id": "d",
+          "text": "独立",
+          "reading": "どくりつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "定見なく、他人の意見にすぐ同調すること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "h_rel_0206",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "面従腹背",
+      "reading": "めんじゅうふくはい",
+      "prompt": "「面従腹背」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "表裏あり",
+          "reading": "ひょうりあり"
+        },
+        {
+          "id": "b",
+          "text": "誠実",
+          "reading": "せいじつ"
+        },
+        {
+          "id": "c",
+          "text": "忠義",
+          "reading": "ちゅうぎ"
+        },
+        {
+          "id": "d",
+          "text": "率直",
+          "reading": "そっちょく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "うわべは従うふりをして、内心では反抗すること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "h_rel_0207",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "烏合の衆",
+      "reading": "うごうのしゅう",
+      "prompt": "「烏合の衆」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "寄せ集め",
+          "reading": "よせあつめ"
+        },
+        {
+          "id": "b",
+          "text": "精鋭",
+          "reading": "せいえい"
+        },
+        {
+          "id": "c",
+          "text": "名門",
+          "reading": "めいもん"
+        },
+        {
+          "id": "d",
+          "text": "団結",
+          "reading": "だんけつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "規律もまとまりもない人々の集まり。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "古風",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "08182379-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "h_rel_0208",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "首尾一貫",
+      "reading": "しゅびいっかん",
+      "prompt": "「首尾一貫」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "矛盾",
+          "reading": "むじゅん"
+        },
+        {
+          "id": "b",
+          "text": "統一",
+          "reading": "とういつ"
+        },
+        {
+          "id": "c",
+          "text": "明快",
+          "reading": "めいかい"
+        },
+        {
+          "id": "d",
+          "text": "整然",
+          "reading": "せいぜん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "最初から最後まで筋が通る「首尾一貫」の反対は「矛盾」。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "h_rel_0209",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "有名無実",
+      "reading": "ゆうめいむじつ",
+      "prompt": "「有名無実」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "実体あり",
+          "reading": "じったいあり"
+        },
+        {
+          "id": "b",
+          "text": "形骸化",
+          "reading": "けいがいか"
+        },
+        {
+          "id": "c",
+          "text": "空虚",
+          "reading": "くうきょ"
+        },
+        {
+          "id": "d",
+          "text": "名目だけ",
+          "reading": "めいもくだけ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "名前だけで中身がない「有名無実」の反対は「実体あり」。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "h_rel_0210",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "傍若無人",
+      "reading": "ぼうじゃくぶじん",
+      "prompt": "「傍若無人」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "謙虚",
+          "reading": "けんきょ"
+        },
+        {
+          "id": "b",
+          "text": "傲慢",
+          "reading": "ごうまん"
+        },
+        {
+          "id": "c",
+          "text": "横柄",
+          "reading": "おうへい"
+        },
+        {
+          "id": "d",
+          "text": "無礼",
+          "reading": "ぶれい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "周囲を気にせず勝手な「傍若無人」の反対は「謙虚」。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "04887912-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "h_rel_0211",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "玉石混交",
+      "reading": "ぎょくせきこんこう",
+      "prompt": "「玉石混交」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "厳選",
+          "reading": "げんせん"
+        },
+        {
+          "id": "b",
+          "text": "雑多",
+          "reading": "ざった"
+        },
+        {
+          "id": "c",
+          "text": "混在",
+          "reading": "こんざい"
+        },
+        {
+          "id": "d",
+          "text": "無差別",
+          "reading": "むさべつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "良いものと悪いものが混ざる「玉石混交」の反対は「厳選」。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "h_rel_0212",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "優柔不断",
+      "reading": "ゆうじゅうふだん",
+      "prompt": "「優柔不断」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "果断",
+          "reading": "かだん"
+        },
+        {
+          "id": "b",
+          "text": "躊躇",
+          "reading": "ちゅうちょ"
+        },
+        {
+          "id": "c",
+          "text": "曖昧",
+          "reading": "あいまい"
+        },
+        {
+          "id": "d",
+          "text": "臆病",
+          "reading": "おくびょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "決断力が乏しい「優柔不断」の反対は「果断」。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "h_rel_0213",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "満場一致",
+      "reading": "まんじょういっち",
+      "prompt": "「満場一致」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "賛否両論",
+          "reading": "さんぴりょうろん"
+        },
+        {
+          "id": "b",
+          "text": "合意",
+          "reading": "ごうい"
+        },
+        {
+          "id": "c",
+          "text": "全員賛成",
+          "reading": "ぜんいんさんせい"
+        },
+        {
+          "id": "d",
+          "text": "同意",
+          "reading": "どうい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "全員が同じ意見の「満場一致」の反対は「賛否両論」。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "h_rel_0214",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一進一退",
+      "reading": "いっしんいったい",
+      "prompt": "「一進一退」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一直線",
+          "reading": "いっちょくせん"
+        },
+        {
+          "id": "b",
+          "text": "停滞",
+          "reading": "ていたい"
+        },
+        {
+          "id": "c",
+          "text": "膠着",
+          "reading": "こうちゃく"
+        },
+        {
+          "id": "d",
+          "text": "拮抗",
+          "reading": "きっこう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "進んだり退いたりの「一進一退」の反対は「一直線」。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "h_mean_0213",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "boss",
+      "pos": "v",
+      "targetWord": "捲土重来",
+      "reading": "けんどちょうらい",
+      "prompt": "「捲土重来」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "敗れた後に勢いよく再挑戦すること"
+        },
+        {
+          "id": "b",
+          "text": "一度負けたら二度と挑まないこと"
+        },
+        {
+          "id": "c",
+          "text": "勢いが衰えて引き下がること"
+        },
+        {
+          "id": "d",
+          "text": "偶然の幸運で逃げ切ること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "土煙を巻き上げて再び来るように、勢いを取り戻して盛り返すこと。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "ボス",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "00045646-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_rel_0215",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "二律背反",
+      "reading": "にりつはいはん",
+      "prompt": "「二律背反」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "矛盾",
+          "reading": "むじゅん"
+        },
+        {
+          "id": "b",
+          "text": "調和",
+          "reading": "ちょうわ"
+        },
+        {
+          "id": "c",
+          "text": "合意",
+          "reading": "ごうい"
+        },
+        {
+          "id": "d",
+          "text": "両立",
+          "reading": "りょうりつ"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "二つの正しい原則が互いにぶつかり合い両立しないこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ボス",
+        "難語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "h_mean_0214",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "boss",
+      "pos": "a",
+      "targetWord": "慇懃無礼",
+      "reading": "いんぎんぶれい",
+      "prompt": "「慇懃無礼」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "言葉や態度が丁寧すぎて嫌味なさま"
+        },
+        {
+          "id": "b",
+          "text": "誰にでも素直で礼儀正しいさま"
+        },
+        {
+          "id": "c",
+          "text": "粗野で言葉遣いが荒っぽいさま"
+        },
+        {
+          "id": "d",
+          "text": "感情を表に出さず冷静なさま"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "うわべはやたら丁寧だが、実際には相手を見下して無礼な様子。",
+      "timeLimitMs": 12000,
+      "tags": [
+        "ボス",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "h_rel_0216",
+      "difficulty": "hard",
+      "stageId": "hard_s3",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "朝三暮四",
+      "reading": "ちょうさんぼし",
+      "prompt": "「朝三暮四」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "ごまかし",
+          "reading": "ごまかし"
+        },
+        {
+          "id": "b",
+          "text": "誠実",
+          "reading": "せいじつ"
+        },
+        {
+          "id": "c",
+          "text": "公正",
+          "reading": "こうせい"
+        },
+        {
+          "id": "d",
+          "text": "抜本",
+          "reading": "ばっぽん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "目先の違いで相手をだまし丸め込むこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ボス",
+        "故事"
+      ],
+      "source": {
+        "kind": "manual",
         "rewrittenBy": "human"
       },
       "type": "relation",

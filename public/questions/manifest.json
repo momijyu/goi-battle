@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.3",
-  "generatedAt": "2026-12-25T07:01:21.596698Z",
+  "datasetVersion": "2026.12.4",
+  "generatedAt": "2026-12-25T13:41:45.726292Z",
   "licenseNotices": [
     "Japanese WordNet (wn-ja v1.1) - Copyright (c) 2009-2011 NICT / Bond et al."
   ],
@@ -34,6 +34,18 @@
             "relation"
           ],
           "bossEnemyId": "slime_king"
+        },
+        {
+          "stageId": "normal_s3",
+          "order": 3,
+          "title": "慣用表現・四字熟語",
+          "description": "覚えておくと差がつく定番の慣用表現・熟語",
+          "questionCount": 11,
+          "allowedTypes": [
+            "meaning",
+            "relation"
+          ],
+          "bossEnemyId": "slime_king"
         }
       ]
     },
@@ -59,6 +71,18 @@
           "order": 2,
           "title": "文章・難語の関門",
           "description": "誤用しやすい硬質語・慣用表現を制覇",
+          "questionCount": 11,
+          "allowedTypes": [
+            "meaning",
+            "relation"
+          ],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "hard_s3",
+          "order": 3,
+          "title": "誤用・古風表現",
+          "description": "意味を間違えやすい語と古風な表現に挑戦",
           "questionCount": 11,
           "allowedTypes": [
             "meaning",

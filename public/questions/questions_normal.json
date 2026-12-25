@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.3",
+  "datasetVersion": "2026.12.4",
   "difficulty": "normal",
   "questions": [
     {
@@ -2612,6 +2612,1292 @@
       },
       "type": "relation",
       "relationType": "antonym"
+    },
+    {
+      "id": "n_mean_0201",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一石二鳥",
+      "reading": "いっせきにちょう",
+      "prompt": "「一石二鳥」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "一つの行為で二つの利益を得ること"
+        },
+        {
+          "id": "b",
+          "text": "一度の失敗で二回損をすること"
+        },
+        {
+          "id": "c",
+          "text": "同じことを何度も繰り返すこと"
+        },
+        {
+          "id": "d",
+          "text": "遠くの獲物を一発で逃がすこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "一つの石を投げて二羽の鳥を得るように、一挙両得のこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0202",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "臨機応変",
+      "reading": "りんきおうへん",
+      "prompt": "「臨機応変」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "状況に合わせて柔軟に対応すること"
+        },
+        {
+          "id": "b",
+          "text": "決めた手順を絶対に守ること"
+        },
+        {
+          "id": "c",
+          "text": "変化を恐れて立ち止まること"
+        },
+        {
+          "id": "d",
+          "text": "他人の指示だけを待つこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "その場その時の変化に応じて、うまく対処すること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "05155476-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0203",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "以心伝心",
+      "reading": "いしんでんしん",
+      "prompt": "「以心伝心」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "言葉なしでも気持ちが通じ合うこと"
+        },
+        {
+          "id": "b",
+          "text": "手紙を何通も送り合うこと"
+        },
+        {
+          "id": "c",
+          "text": "誤解が広がり対立すること"
+        },
+        {
+          "id": "d",
+          "text": "互いに本音を隠し続けること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "心から心へ、言葉にしなくても意が通じること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "13811900-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0204",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "温故知新",
+      "reading": "おんこちしん",
+      "prompt": "「温故知新」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "昔を学び新しい知見を得ること"
+        },
+        {
+          "id": "b",
+          "text": "古いものはすべて捨てること"
+        },
+        {
+          "id": "c",
+          "text": "新しい流行だけを追うこと"
+        },
+        {
+          "id": "d",
+          "text": "過去の失敗を忘れること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "古い事柄をたずね調べて、新しい道理を知ること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0205",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "画竜点睛",
+      "reading": "がりょうてんせい",
+      "prompt": "「画竜点睛」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "最後の仕上げで完成させること"
+        },
+        {
+          "id": "b",
+          "text": "大事な部分をわざと抜くこと"
+        },
+        {
+          "id": "c",
+          "text": "最初からやり直すこと"
+        },
+        {
+          "id": "d",
+          "text": "余計な飾りを付け足すこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "竜の絵に瞳を描き入れるように、肝心の仕上げを加えること。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0206",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "五十歩百歩",
+      "reading": "ごじっぽひゃっぽ",
+      "prompt": "「五十歩百歩」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "違いが小さく大差ないこと"
+        },
+        {
+          "id": "b",
+          "text": "努力で大きな差がつくこと"
+        },
+        {
+          "id": "c",
+          "text": "順序を守って進むこと"
+        },
+        {
+          "id": "d",
+          "text": "正反対の立場であること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "逃げた距離が少し違っても、結局どちらも大して変わらないこと。",
+      "timeLimitMs": 11000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0207",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "自業自得",
+      "reading": "じごうじとく",
+      "prompt": "「自業自得」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "自分の行いの報いを自分が受けること"
+        },
+        {
+          "id": "b",
+          "text": "他人の失敗を肩代わりすること"
+        },
+        {
+          "id": "c",
+          "text": "運だけで成功を手に入れること"
+        },
+        {
+          "id": "d",
+          "text": "努力が誰にも認められないこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "自分のした悪い行いの結果が、自分に返ってくること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0208",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "十人十色",
+      "reading": "じゅうにんといろ",
+      "prompt": "「十人十色」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "考えや好みは人それぞれ違うこと"
+        },
+        {
+          "id": "b",
+          "text": "全員が同じ意見にまとまること"
+        },
+        {
+          "id": "c",
+          "text": "流行がすぐ移り変わること"
+        },
+        {
+          "id": "d",
+          "text": "見かけだけで判断すること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "十人いれば十通りの好みや性質があるように、各自違うこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0209",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "半信半疑",
+      "reading": "はんしんはんぎ",
+      "prompt": "「半信半疑」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "信じてよいか迷っていること"
+        },
+        {
+          "id": "b",
+          "text": "すっかり信じ込んでいること"
+        },
+        {
+          "id": "c",
+          "text": "最初から全部疑っていること"
+        },
+        {
+          "id": "d",
+          "text": "まったく関心がないこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "半分は信じ、半分は疑う気持ちのこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "05698247-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0210",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "本末転倒",
+      "reading": "ほんまつてんとう",
+      "prompt": "「本末転倒」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大事なことと些細なことが逆なこと"
+        },
+        {
+          "id": "b",
+          "text": "順序通りに正しく進めること"
+        },
+        {
+          "id": "c",
+          "text": "最初と最後を一致させること"
+        },
+        {
+          "id": "d",
+          "text": "結果から原因を突き止めること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "根本と末節がひっくり返り、取り違えてしまうこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0211",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "油断大敵",
+      "reading": "ゆだんたいてき",
+      "prompt": "「油断大敵」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "気の緩みが大きな失敗を招くこと"
+        },
+        {
+          "id": "b",
+          "text": "慌てて動くと成功すること"
+        },
+        {
+          "id": "c",
+          "text": "力を抜くほど勝てること"
+        },
+        {
+          "id": "d",
+          "text": "油を使うと火が消えること"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "少しの油断が最も恐ろしい敵になるという戒め。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0212",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "単刀直入",
+      "reading": "たんとうちょくにゅう",
+      "prompt": "「単刀直入」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "前置き抜きで核心に入ること"
+        },
+        {
+          "id": "b",
+          "text": "遠回しに長く説明すること"
+        },
+        {
+          "id": "c",
+          "text": "話を何度も脱線させること"
+        },
+        {
+          "id": "d",
+          "text": "結論を最後まで言わないこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "回りくどく言わず、いきなり要点に切り込むさま。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "四字熟語",
+        "意味当て"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "04871720-n",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0201",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一網打尽",
+      "reading": "いちもうだじん",
+      "prompt": "「一網打尽」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "総なめ",
+          "reading": "そうなめ"
+        },
+        {
+          "id": "b",
+          "text": "見逃し",
+          "reading": "みのがし"
+        },
+        {
+          "id": "c",
+          "text": "一部",
+          "reading": "いちぶ"
+        },
+        {
+          "id": "d",
+          "text": "分散",
+          "reading": "ぶんさん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "悪事の関係者などを一度にまとめて捕らえること。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0202",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "異口同音",
+      "reading": "いくどうおん",
+      "prompt": "「異口同音」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "全員一致",
+          "reading": "ぜんいんいっち"
+        },
+        {
+          "id": "b",
+          "text": "賛否両論",
+          "reading": "さんぴりょうろん"
+        },
+        {
+          "id": "c",
+          "text": "各自勝手",
+          "reading": "かくじかって"
+        },
+        {
+          "id": "d",
+          "text": "無言",
+          "reading": "むごん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "多くの人が口をそろえて同じことを言うさま。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0203",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "v",
+      "targetWord": "意気投合",
+      "reading": "いきとうごう",
+      "prompt": "「意気投合」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "共鳴",
+          "reading": "きょうめい"
+        },
+        {
+          "id": "b",
+          "text": "反発",
+          "reading": "はんぱつ"
+        },
+        {
+          "id": "c",
+          "text": "対立",
+          "reading": "たいりつ"
+        },
+        {
+          "id": "d",
+          "text": "疎遠",
+          "reading": "そえん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "互いの気持ちがぴったり合うこと。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "13811900-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0204",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "起死回生",
+      "reading": "きしかいせい",
+      "prompt": "「起死回生」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大逆転",
+          "reading": "だいぎゃくてん"
+        },
+        {
+          "id": "b",
+          "text": "大敗北",
+          "reading": "だいはいぼく"
+        },
+        {
+          "id": "c",
+          "text": "現状維持",
+          "reading": "げんじょういじ"
+        },
+        {
+          "id": "d",
+          "text": "停滞",
+          "reading": "ていたい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "絶望的な状況から一気に立て直すこと。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "wordnet",
+        "synsetId": "01048210-n",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0205",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "初志貫徹",
+      "reading": "しょしかんてつ",
+      "prompt": "「初志貫徹」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "やり通す",
+          "reading": "やりとおす"
+        },
+        {
+          "id": "b",
+          "text": "挫折",
+          "reading": "ざせつ"
+        },
+        {
+          "id": "c",
+          "text": "妥協",
+          "reading": "だきょう"
+        },
+        {
+          "id": "d",
+          "text": "変更",
+          "reading": "へんこう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "最初に抱いた決意を最後まで貫くこと。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0206",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "a",
+      "targetWord": "泰然自若",
+      "reading": "たいぜんじじゃく",
+      "prompt": "「泰然自若」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "動じない",
+          "reading": "どうじない"
+        },
+        {
+          "id": "b",
+          "text": "慌てる",
+          "reading": "あわてる"
+        },
+        {
+          "id": "c",
+          "text": "臆病",
+          "reading": "おくびょう"
+        },
+        {
+          "id": "d",
+          "text": "動揺",
+          "reading": "どうよう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "何事にも落ち着いて動じない様子。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0207",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "千載一遇",
+      "reading": "せんざいいちぐう",
+      "prompt": "「千載一遇」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "絶好機",
+          "reading": "ぜっこうき"
+        },
+        {
+          "id": "b",
+          "text": "日常茶飯",
+          "reading": "にちじょうさはん"
+        },
+        {
+          "id": "c",
+          "text": "悪条件",
+          "reading": "あくじょうけん"
+        },
+        {
+          "id": "d",
+          "text": "失敗",
+          "reading": "しっぱい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "千年に一度しか来ないような貴重な機会。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0208",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "一長一短",
+      "reading": "いっちょういったん",
+      "prompt": "「一長一短」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "完全無欠",
+          "reading": "かんぜんむけつ"
+        },
+        {
+          "id": "b",
+          "text": "玉石混交",
+          "reading": "ぎょくせきこんこう"
+        },
+        {
+          "id": "c",
+          "text": "賛否両論",
+          "reading": "さんぴりょうろん"
+        },
+        {
+          "id": "d",
+          "text": "普通",
+          "reading": "ふつう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "良い点も悪い点もある「一長一短」の反対は「完全無欠」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0209",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "公私混同",
+      "reading": "こうしこんどう",
+      "prompt": "「公私混同」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "公私峻別",
+          "reading": "こうししゅんべつ"
+        },
+        {
+          "id": "b",
+          "text": "曖昧",
+          "reading": "あいまい"
+        },
+        {
+          "id": "c",
+          "text": "勝手",
+          "reading": "かって"
+        },
+        {
+          "id": "d",
+          "text": "放任",
+          "reading": "ほうにん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "公と私をごちゃ混ぜにする「公私混同」の反対は「公私峻別」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0210",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "針小棒大",
+      "reading": "しんしょうぼうだい",
+      "prompt": "「針小棒大」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "事実通り",
+          "reading": "じじつどおり"
+        },
+        {
+          "id": "b",
+          "text": "大げさ",
+          "reading": "おおげさ"
+        },
+        {
+          "id": "c",
+          "text": "誇張",
+          "reading": "こちょう"
+        },
+        {
+          "id": "d",
+          "text": "過大",
+          "reading": "かだい"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "小さくても大げさに言う「針小棒大」の反対は「事実通り」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0211",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "電光石火",
+      "reading": "でんこうせっか",
+      "prompt": "「電光石火」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "牛歩",
+          "reading": "ぎゅうほ"
+        },
+        {
+          "id": "b",
+          "text": "迅速",
+          "reading": "じんそく"
+        },
+        {
+          "id": "c",
+          "text": "瞬速",
+          "reading": "しゅんそく"
+        },
+        {
+          "id": "d",
+          "text": "機敏",
+          "reading": "きびん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "非常に素早い「電光石火」の反対は「牛歩」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0212",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "馬耳東風",
+      "reading": "ばじとうふう",
+      "prompt": "「馬耳東風」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "傾聴",
+          "reading": "けいちょう"
+        },
+        {
+          "id": "b",
+          "text": "無視",
+          "reading": "むし"
+        },
+        {
+          "id": "c",
+          "text": "放置",
+          "reading": "ほうち"
+        },
+        {
+          "id": "d",
+          "text": "軽視",
+          "reading": "けいし"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "聞き流す「馬耳東風」の反対は「傾聴」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0213",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "竜頭蛇尾",
+      "reading": "りゅうとうだび",
+      "prompt": "「竜頭蛇尾」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "有終の美",
+          "reading": "ゆうしゅうのび"
+        },
+        {
+          "id": "b",
+          "text": "尻すぼみ",
+          "reading": "しりすぼみ"
+        },
+        {
+          "id": "c",
+          "text": "失速",
+          "reading": "しっそく"
+        },
+        {
+          "id": "d",
+          "text": "中断",
+          "reading": "ちゅうだん"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "終わりが振るわない「竜頭蛇尾」の反対は「有終の美」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_rel_0214",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "normal",
+      "pos": "n",
+      "targetWord": "有言実行",
+      "reading": "ゆうげんじっこう",
+      "prompt": "「有言実行」の対義語に近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "口先だけ",
+          "reading": "くちさきだけ"
+        },
+        {
+          "id": "b",
+          "text": "誠実",
+          "reading": "せいじつ"
+        },
+        {
+          "id": "c",
+          "text": "徹底",
+          "reading": "てってい"
+        },
+        {
+          "id": "d",
+          "text": "約束",
+          "reading": "やくそく"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "言った通りに行う「有言実行」の反対は「口先だけ」。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "四字熟語",
+        "対義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "antonym"
+    },
+    {
+      "id": "n_mean_0213",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "boss",
+      "pos": "v",
+      "targetWord": "臥薪嘗胆",
+      "reading": "がしんしょうたん",
+      "prompt": "「臥薪嘗胆」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "目的のため苦労に耐えること"
+        },
+        {
+          "id": "b",
+          "text": "楽をして結果だけ求めること"
+        },
+        {
+          "id": "c",
+          "text": "すぐ諦めて逃げ出すこと"
+        },
+        {
+          "id": "d",
+          "text": "過去を忘れ遊び暮らすこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "薪に寝て苦い肝をなめるように、雪辱のため苦しみに耐えること。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ボス",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_mean_0214",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "朝令暮改",
+      "reading": "ちょうれいぼかい",
+      "prompt": "「朝令暮改」の意味はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "決めた方針がすぐ変わること"
+        },
+        {
+          "id": "b",
+          "text": "一度決めたら絶対守ること"
+        },
+        {
+          "id": "c",
+          "text": "計画が順調に実ること"
+        },
+        {
+          "id": "d",
+          "text": "昔からの伝統を継ぐこと"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "朝に出した命令を夕方には改めるほど方針が定まらないこと。",
+      "timeLimitMs": 10000,
+      "tags": [
+        "ボス",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "meaning"
+    },
+    {
+      "id": "n_rel_0215",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "三日坊主",
+      "reading": "みっかぼうず",
+      "prompt": "「三日坊主」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "飽き性",
+          "reading": "あきしょう"
+        },
+        {
+          "id": "b",
+          "text": "継続",
+          "reading": "けいぞく"
+        },
+        {
+          "id": "c",
+          "text": "忍耐",
+          "reading": "にんたい"
+        },
+        {
+          "id": "d",
+          "text": "一途",
+          "reading": "いちず"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "長続きせず、すぐ飽きてやめてしまうこと。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ボス",
+        "類義語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
+    },
+    {
+      "id": "n_rel_0216",
+      "difficulty": "normal",
+      "stageId": "normal_s3",
+      "role": "boss",
+      "pos": "n",
+      "targetWord": "悪戦苦闘",
+      "reading": "あくせんくとう",
+      "prompt": "「悪戦苦闘」と意味が最も近い語はどれ？",
+      "choices": [
+        {
+          "id": "a",
+          "text": "大苦戦",
+          "reading": "だいくせん"
+        },
+        {
+          "id": "b",
+          "text": "楽勝",
+          "reading": "らくしょう"
+        },
+        {
+          "id": "c",
+          "text": "順調",
+          "reading": "じゅんちょう"
+        },
+        {
+          "id": "d",
+          "text": "圧勝",
+          "reading": "あっしょう"
+        }
+      ],
+      "answerId": "a",
+      "explanation": "厳しい状況で必死に努力して戦うこと。",
+      "timeLimitMs": 8000,
+      "tags": [
+        "ボス",
+        "四字熟語"
+      ],
+      "source": {
+        "kind": "manual",
+        "rewrittenBy": "human"
+      },
+      "type": "relation",
+      "relationType": "synonym"
     }
   ]
 }
