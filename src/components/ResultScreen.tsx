@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { setBgmMood } from "../lib/bgm";
 import { playResultFanfare, playStampLand } from "../lib/sound";
 import type { StageProgress } from "../lib/storage";
 import type { StageMeta } from "../types/question";
@@ -90,7 +91,17 @@ export function ResultScreen({
         setBurstKey(1);
       }
     }, 230);
-    return () => window.clearTimeout(t);
+    // ファンファーレが鳴り終わるタイミングで結果専用 BGM（勝利 / 敗北）を開始
+    const bgmTimer = window.setTimeout(
+      () => {
+        setBgmMood(outcome.cleared ? "victory" : "defeat");
+      },
+      outcome.cleared ? 1050 : 1020,
+    );
+    return () => {
+      window.clearTimeout(t);
+      window.clearTimeout(bgmTimer);
+    };
   }, [outcome.cleared, rank]);
 
   return (

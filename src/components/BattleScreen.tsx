@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { setBgmMood, setBgmPaused } from "../lib/bgm";
 import {
   getQuestionTimeLimitMs,
   getQuestionWaveKey,
@@ -228,6 +229,19 @@ export function BattleScreen({
       }
     }, CUTIN_AUTO_MS);
   }, [questions, schedule, setPhaseSafe]);
+
+  // バトル状態に応じて BGM を切り替え（通常 / ZONE / ボス）＆一時停止連動
+  useEffect(() => {
+    const q = queue[0];
+    if (!q) return;
+    const mood = q.role === "boss" ? "boss" : combo >= 5 ? "zone" : "battle";
+    setBgmMood(mood);
+  }, [combo, queue]);
+
+  useEffect(() => {
+    setBgmPaused(paused || confirmExit);
+    return () => setBgmPaused(false);
+  }, [confirmExit, paused]);
 
   // タブ離脱時にタイマーを一時停止して復帰時の即死を防ぐ
   useEffect(() => {

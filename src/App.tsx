@@ -9,6 +9,12 @@ import {
   loadQuestionsForDifficulty,
 } from "./lib/questions";
 import {
+  isBgmEnabled,
+  resumeBgmAfterGesture,
+  setBgmEnabled,
+  setBgmMood,
+} from "./lib/bgm";
+import {
   isSoundEnabled,
   playTap,
   setSoundEnabled,
@@ -53,7 +59,32 @@ export function App() {
   const [showReview, setShowReview] = useState(false);
   const [showLicense, setShowLicense] = useState(false);
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
+  const [bgmOn, setBgmOn] = useState(() => isBgmEnabled());
   const [screen, setScreen] = useState<Screen>({ kind: "home" });
+
+  // 画面に応じた BGM 切り替え（バトル中は BattleScreen、結果画面は ResultScreen 側で制御）
+  useEffect(() => {
+    if (screen.kind === "home" || screen.kind === "stages") {
+      setBgmMood("title");
+    } else if (screen.kind === "result") {
+      // 結果画面のファンファーレを邪魔しないよう一度止めてから victory/defeat へ繋ぐ
+      setBgmMood("off");
+    }
+  }, [screen]);
+
+  // 初回のユーザー操作で AudioContext と BGM を自動解除・開始
+  useEffect(() => {
+    const onFirstGesture = () => {
+      unlockAudio();
+      resumeBgmAfterGesture();
+    };
+    window.addEventListener("pointerdown", onFirstGesture, { once: true });
+    window.addEventListener("keydown", onFirstGesture, { once: true });
+    return () => {
+      window.removeEventListener("pointerdown", onFirstGesture);
+      window.removeEventListener("keydown", onFirstGesture);
+    };
+  }, []);
 
   useEffect(() => {
     loadManifest()
@@ -283,9 +314,26 @@ export function App() {
         )}
       </div>
 
-      <footer className="relative z-10 w-full max-w-xl mx-auto pt-4 flex items-center justify-between gap-2 text-[11px] text-slate-500">
-        <span>Dataset v{manifest?.datasetVersion ?? "-"}</span>
-        <div className="flex items-center gap-3">
+      <footer className="relative z-10 w-full max-w-xl mx-auto pt-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 text-[11px] text-slate-500">
+        <span className="whitespace-nowrap">
+          <span className="hidden sm:inline">Dataset </span>v{manifest?.datasetVersion ?? "-"}
+        </span>
+        <div className="flex items-center gap-3 whitespace-nowrap">
+          <button
+            type="button"
+            onClick={() => {
+              const next = !bgmOn;
+              setBgmEnabled(next);
+              setBgmOn(next);
+              if (next) {
+                unlockAudio();
+                resumeBgmAfterGesture();
+              }
+            }}
+            className="hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
+          >
+            BGM: {bgmOn ? "ON" : "OFF"}
+          </button>
           <button
             type="button"
             onClick={() => {
@@ -294,19 +342,20 @@ export function App() {
               setSoundOn(next);
               if (next) {
                 unlockAudio();
+                resumeBgmAfterGesture();
                 playTap();
               }
             }}
-            className="hover:text-slate-300 underline cursor-pointer"
+            className="hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
           >
-            効果音: {soundOn ? "ON" : "OFF"}
+            音: {soundOn ? "ON" : "OFF"}
           </button>
           <button
             type="button"
             onClick={() => setShowLicense(true)}
-            className="hover:text-slate-300 underline cursor-pointer"
+            className="hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
           >
-            クレジット / ライセンス
+            <span className="hidden sm:inline">クレジット / </span>ライセンス
           </button>
         </div>
       </footer>

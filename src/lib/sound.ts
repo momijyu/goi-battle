@@ -2,6 +2,7 @@ const SOUND_ENABLED_KEY = "goi-battle:sound-enabled:v1";
 
 let audioCtx: AudioContext | null = null;
 let soundEnabled = readInitialSoundEnabled();
+const soundListeners = new Set<(enabled: boolean) => void>();
 
 function readInitialSoundEnabled(): boolean {
   try {
@@ -24,6 +25,16 @@ export function setSoundEnabled(enabled: boolean): void {
   } catch {
     // ストレージ不可時はメモリ上だけ反映
   }
+  soundListeners.forEach((fn) => fn(enabled));
+}
+
+export function onSoundEnabledChange(listener: (enabled: boolean) => void): () => void {
+  soundListeners.add(listener);
+  return () => soundListeners.delete(listener);
+}
+
+export function getAudioContext(): AudioContext | null {
+  return getContext();
 }
 
 function getContext(): AudioContext | null {
@@ -181,17 +192,19 @@ export function playResultFanfare(rank: "S" | "A" | "B" | "C"): void {
   const ctx = getContext();
   if (!ctx) return;
   if (rank === "C") {
-    playTone(ctx, 311, 277, 0.22, "triangle", 0.09, 0.2);
-    playTone(ctx, 261, 220, 0.36, "triangle", 0.09, 0.42);
+    // Dマイナーの静かな下降ファンファーレ（敗北BGMへ自然に接続）
+    playTone(ctx, 349.23, 329.63, 0.24, "triangle", 0.14, 0.14);
+    playTone(ctx, 293.66, 220, 0.42, "triangle", 0.14, 0.36);
     return;
   }
+  // Dメジャーの凱旋ファンファーレ（勝利BGMへ自然に接続）
   const notes =
     rank === "S"
-      ? [523.25, 659.25, 783.99, 1046.5]
+      ? [587.33, 739.99, 880, 1174.66]
       : rank === "A"
-        ? [440, 554.37, 659.25]
-        : [392, 493.88, 587.33];
+        ? [587.33, 739.99, 880]
+        : [440, 554.37, 587.33];
   notes.forEach((n, idx) => {
-    playTone(ctx, n, n, 0.28 + idx * 0.04, "triangle", 0.11, 0.24 + idx * 0.09);
+    playTone(ctx, n, n, 0.26 + idx * 0.04, "triangle", 0.11, 0.18 + idx * 0.085);
   });
 }
