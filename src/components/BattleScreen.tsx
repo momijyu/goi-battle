@@ -146,6 +146,7 @@ export function BattleScreen({
   // 二重発火・クロージャ古さ・誤爆防止用の ref
   const phaseRef = useRef<BattlePhase>("cutin");
   const pausedRef = useRef(false);
+  const pausedFromPhaseRef = useRef<BattlePhase | null>(null);
   const phaseEnteredAtRef = useRef<number>(performance.now());
   const remainingRef = useRef<number>(timeLimitMs);
   const lastTickRef = useRef<number>(performance.now());
@@ -427,6 +428,52 @@ export function BattleScreen({
     advanceNext(false);
   }, [advanceNext]);
 
+  const openExitConfirm = useCallback(() => {
+    const cur = phaseRef.current;
+    pausedFromPhaseRef.current = cur;
+    pausedRef.current = true;
+    setPaused(true);
+    setConfirmExit(true);
+    if (cur === "cutin" || cur === "feedback" || cur === "attack_anim" || cur === "enemy_attack_anim") {
+      clearScheduledTimers();
+    }
+  }, [clearScheduledTimers]);
+
+  const closeExitConfirm = useCallback(() => {
+    const prev = pausedFromPhaseRef.current;
+    pausedFromPhaseRef.current = null;
+    pausedRef.current = false;
+    setConfirmExit(false);
+    setPaused(false);
+    lastTickRef.current = performance.now();
+
+    if (prev === "cutin") {
+      schedule(() => {
+        if (phaseRef.current === "cutin" && !pausedRef.current) {
+          lastTickRef.current = performance.now();
+          setPhaseSafe("question");
+        }
+      }, CUTIN_AUTO_MS);
+    } else if (prev === "feedback") {
+      schedule(() => {
+        if (phaseRef.current === "feedback" && !pausedRef.current) {
+          advanceNext(false);
+        }
+      }, FEEDBACK_AUTO_MS);
+    } else if (prev === "attack_anim") {
+      setHitstop(false);
+      setFlashKind(null);
+      advanceNext(true);
+    } else if (prev === "enemy_attack_anim") {
+      setFlashKind(null);
+      setPhaseSafe("feedback");
+      schedule(() => {
+        if (phaseRef.current === "feedback" && !pausedRef.current) {
+          advanceNext(false);
+        }
+      }, FEEDBACK_AUTO_MS);
+    }
+  }, [advanceNext, schedule, setPhaseSafe]);
   const handleSkipCutin = useCallback(() => {
     if (phaseRef.current !== "cutin") return;
     if (performance.now() - phaseEnteredAtRef.current < INPUT_GUARD_MS) return;
@@ -468,10 +515,7 @@ export function BattleScreen({
       if (confirmExit) {
         if (e.key === "Escape") {
           e.preventDefault();
-          setConfirmExit(false);
-          pausedRef.current = false;
-          lastTickRef.current = performance.now();
-          setPaused(false);
+          closeExitConfirm();
         }
         return;
       }
@@ -518,7 +562,7 @@ export function BattleScreen({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [confirmExit, currentQuestion, handleAnswer, handleSkipCutin, handleSkipFeedback]);
+  }, [closeExitConfirm, confirmExit, currentQuestion, handleAnswer, handleSkipCutin, handleSkipFeedback]);
 
   if (!currentQuestion) return null;
 
@@ -632,18 +676,12 @@ export function BattleScreen({
       )}
 
       {/* 上部HUD */}
-      <header className="relative z-10 w-full max-w-2xl mx-auto px-3 pt-3 pb-1">
+      <header className="relative z-10 w-full max-w-2xl mx-auto px-3 pt-[max(0.75rem,env(safe-area-inset-top))] pb-1">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <button
               type="button"
-              onClick={() => {
-                if (phaseRef.current === "question") {
-                  pausedRef.current = true;
-                  setPaused(true);
-                }
-                setConfirmExit(true);
-              }}
+              onClick={openExitConfirm}
               className="game-btn-ghost px-2.5 py-1 text-xs font-black cursor-pointer"
             >
               やめる
@@ -746,7 +784,7 @@ export function BattleScreen({
       </header>
 
       {/* 敵＋お題（重ね表示）と4択を画面中央寄りにまとめる */}
-      <main className="relative z-10 flex-1 w-full max-w-2xl mx-auto px-3 pb-6 flex flex-col items-center justify-center select-none">
+      <main className="relative z-10 flex-1 w-full max-w-2xl mx-auto px-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-col items-center justify-center select-none">
         {/* ボスHPバー（通常フローに置いて頭上バッジと重ならないようにする） */}
         {isBoss && bossHpMax >= 2 && (
           <div className="mb-1.5 flex items-center gap-2 pointer-events-none">
@@ -1022,7 +1060,9 @@ export function BattleScreen({
                 <span className="text-xs font-black tracking-wider text-rose-300">
                   {lastOutcome?.kind === "timeout" ? "時間切れ" : "不正解"}
                 </span>
-                <span className="text-[11px] font-bold text-slate-400">タップ / Enter で次へ</span>
+                <span className="text-[11px] font-bold text-slate-400">
+                  タップ<span className="hidden sm:inline"> / Enter </span>で次へ
+                </span>
               </div>
               <div className="text-base font-black text-white leading-snug">
                 {currentQuestion.targetWord}
@@ -1103,7 +1143,7 @@ export function BattleScreen({
                 {waveMeta.label}
               </div>
               <div className="text-[11px] font-bold text-slate-300/80 mt-2">
-                タップ / Enter でスキップ
+                タップ<span className="hidden sm:inline"> / Enter </span>でスキップ
               </div>
             </div>
           </div>
@@ -1121,12 +1161,7 @@ export function BattleScreen({
             <div className="flex gap-2.5">
               <button
                 type="button"
-                onClick={() => {
-                  setConfirmExit(false);
-                  pausedRef.current = false;
-                  lastTickRef.current = performance.now();
-                  setPaused(false);
-                }}
+                onClick={closeExitConfirm}
                 className="game-btn-primary flex-1 py-2.5 text-sm font-black cursor-pointer"
               >
                 続ける

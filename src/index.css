@@ -19,6 +19,10 @@
     touch-action: manipulation;
     overflow-x: hidden;
   }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+  }
 }
 
 /* 擬似3D背景グリッド（背景のみCSS 3Dを使用し、UIと敵は2D平面でシャープに描画） */
@@ -391,13 +395,16 @@
     box-shadow 60ms ease;
 }
 
-.game-key:hover:not(:disabled) {
-  border-color: var(--deck-border);
-  background-color: var(--deck-hover);
-  color: #ffffff;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 4px 0 var(--deck-lip);
+/* PCマウス環境のみホバー発光を有効にし、スマホのタップ後ホバー残り（sticky hover）を防ぐ */
+@media (hover: hover) and (pointer: fine) {
+  .game-key:hover:not(:disabled) {
+    border-color: var(--deck-border);
+    background-color: var(--deck-hover);
+    color: #ffffff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.35),
+      0 4px 0 var(--deck-lip);
+  }
 }
 
 .game-key:active:not(:disabled) {
@@ -444,9 +451,11 @@
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.55);
 }
 
-.game-key:hover:not(:disabled) .game-key-cap {
-  border-color: var(--deck-border);
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .game-key:hover:not(:disabled) .game-key-cap {
+    border-color: var(--deck-border);
+    color: #ffffff;
+  }
 }
 
 .game-key-correct .game-key-cap {
@@ -484,10 +493,12 @@
     box-shadow 60ms ease;
 }
 
-.game-btn-primary:hover:not(:disabled) {
-  background-color: #153c69;
-  border-color: #7dd3fc;
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .game-btn-primary:hover:not(:disabled) {
+    background-color: #153c69;
+    border-color: #7dd3fc;
+    color: #ffffff;
+  }
 }
 
 .game-btn-primary:active:not(:disabled) {
@@ -510,10 +521,12 @@
     box-shadow 60ms ease;
 }
 
-.game-btn-danger:hover:not(:disabled) {
-  background-color: #49162b;
-  border-color: #fda4af;
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .game-btn-danger:hover:not(:disabled) {
+    background-color: #49162b;
+    border-color: #fda4af;
+    color: #ffffff;
+  }
 }
 
 .game-btn-danger:active:not(:disabled) {
@@ -536,10 +549,12 @@
     box-shadow 60ms ease;
 }
 
-.game-btn-ghost:hover:not(:disabled) {
-  background-color: #1e293b;
-  border-color: #94a3b8;
-  color: #ffffff;
+@media (hover: hover) and (pointer: fine) {
+  .game-btn-ghost:hover:not(:disabled) {
+    background-color: #1e293b;
+    border-color: #94a3b8;
+    color: #ffffff;
+  }
 }
 
 .game-btn-ghost:active:not(:disabled) {

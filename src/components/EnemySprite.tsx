@@ -158,7 +158,7 @@ export function EnemySprite({ index, isBoss, bossEnemyId, animState }: EnemySpri
       <div className={`relative flex items-center justify-center ${sizeClass}`}>
         <div
           className={`absolute bottom-1 h-3 rounded-full blur-sm ${
-            isBoss ? "w-36 bg-rose-500/40" : "w-24 bg-sky-400/35"
+            isBoss ? "w-36 bg-rose-950/70" : "w-24 bg-slate-950/65"
           }`}
         />
         <svg
