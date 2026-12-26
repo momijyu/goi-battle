@@ -22,8 +22,8 @@ export function buildShareText(params: ShareResultParams): string {
     const scoreText = params.score.toLocaleString();
     return `${header}\nランク${params.rank}（${scoreText}点・最大${params.maxCombo}コンボ）で制覇！\n${SITE_URL}\n#goibattle`;
   }
-  const cause = params.lastMistakeWord ? `「${params.lastMistakeWord}」にやられた` : "惜しくも敗退…";
-  return `${header}\n${params.defeatedCount}/${params.enemyTotal}体で敗退…${cause}\n${SITE_URL}\n#goibattle`;
+  const cause = params.lastMistakeWord ? `（最後のミス：${params.lastMistakeWord}）` : "";
+  return `${header}\n${params.defeatedCount}/${params.enemyTotal}体で敗退${cause}\n${SITE_URL}\n#goibattle`;
 }
 
 export function buildXIntentUrl(text: string): string {
