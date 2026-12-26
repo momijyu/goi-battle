@@ -57,8 +57,8 @@ const PATTERNS: Record<Exclude<BgmMood, "off">, Pattern> = {
     bpm: 142,
     leadWave: "square",
     bassWave: "sawtooth",
-    filterCutoff: 1950,
-    volume: 0.11,
+    filterCutoff: 1500,
+    volume: 0.068,
     // 疾走感のある4択バトルビート（Dm -> Bb -> C -> A）
     bass: [
       38, 38, 50, 38, 38, 38, 50, 41,
@@ -85,8 +85,8 @@ const PATTERNS: Record<Exclude<BgmMood, "off">, Pattern> = {
     bpm: 156,
     leadWave: "square",
     bassWave: "sawtooth",
-    filterCutoff: 2450,
-    volume: 0.12,
+    filterCutoff: 1750,
+    volume: 0.065,
     // 5コンボ以上：テンポUP＋1オクターブ上の高揚メロディ
     bass: [
       40, 40, 52, 40, 40, 40, 52, 43,
@@ -113,8 +113,8 @@ const PATTERNS: Record<Exclude<BgmMood, "off">, Pattern> = {
     bpm: 162,
     leadWave: "sawtooth",
     bassWave: "sawtooth",
-    filterCutoff: 1750,
-    volume: 0.13,
+    filterCutoff: 1450,
+    volume: 0.072,
     // ボス戦：半音（E -> F）の切迫感あるクライマックス
     bass: [
       40, 40, 40, 52, 41, 41, 40, 40,
