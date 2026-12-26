@@ -368,18 +368,35 @@ export function App() {
 
             {renderModeTabs()}
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
-              {(["normal", "hard"] as Difficulty[]).map((diff) => {
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+              {(["normal", "hard", "extreme"] as Difficulty[]).map((diff) => {
                 const meta = manifest?.difficulties[diff];
-                const isHard = diff === "hard";
+                const btnClass =
+                  diff === "extreme"
+                    ? "game-btn-extreme"
+                    : diff === "hard"
+                      ? "game-btn-danger"
+                      : "game-btn-primary";
+                const subClass =
+                  diff === "extreme"
+                    ? "text-purple-200/80"
+                    : diff === "hard"
+                      ? "text-rose-200/80"
+                      : "text-sky-200/80";
+                const fallbackLabel =
+                  diff === "extreme" ? "超難" : diff === "hard" ? "難しい" : "普通";
                 const subtitle =
                   playMode === "fill_blank"
-                    ? isHard
-                      ? "硬質な文脈穴埋め（12〜13秒）"
-                      : "日常・仕事の穴埋め（11〜12秒）"
-                    : isHard
-                      ? "評論文・硬質語彙（10〜13秒）"
-                      : "日常・仕事の基本語（8〜11秒）";
+                    ? diff === "extreme"
+                      ? "激ムズ穴埋め（13〜14秒）"
+                      : diff === "hard"
+                        ? "硬質な穴埋め（12〜13秒）"
+                        : "日常・仕事の穴埋め（11〜12秒）"
+                    : diff === "extreme"
+                      ? "漢検1級・文豪（11〜15秒）"
+                      : diff === "hard"
+                        ? "評論文・硬質（10〜13秒）"
+                        : "日常・仕事（8〜11秒）";
                 return (
                   <button
                     key={diff}
@@ -390,25 +407,19 @@ export function App() {
                       playTap();
                       setScreen({ kind: "stages", difficulty: diff });
                     }}
-                    className={`p-5 text-left cursor-pointer disabled:opacity-50 ${
-                      isHard ? "game-btn-danger" : "game-btn-primary"
-                    }`}
+                    className={`p-4 sm:p-5 text-left cursor-pointer disabled:opacity-50 ${btnClass}`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="text-2xl font-black">
-                        {meta?.label ?? (isHard ? "難しい" : "普通")}
+                        {meta?.label ?? fallbackLabel}
                       </span>
                       {playMode === "fill_blank" && (
-                        <span className="px-2 py-0.5 text-[10px] font-black border border-emerald-400/80 bg-emerald-950/80 text-emerald-200 rounded-[2px]">
+                        <span className="px-1.5 py-0.5 text-[10px] font-black border border-emerald-400/80 bg-emerald-950/80 text-emerald-200 rounded-[2px]">
                           穴埋め
                         </span>
                       )}
                     </div>
-                    <div
-                      className={`text-xs font-bold ${
-                        isHard ? "text-rose-200/80" : "text-sky-200/80"
-                      }`}
-                    >
+                    <div className={`text-[11px] sm:text-xs font-bold leading-snug ${subClass}`}>
                       {subtitle}
                     </div>
                   </button>
@@ -448,7 +459,11 @@ export function App() {
               </button>
               <span
                 className={`text-base font-black tracking-wider ${
-                  screen.difficulty === "normal" ? "text-sky-300" : "text-rose-300"
+                  screen.difficulty === "extreme"
+                    ? "text-purple-300"
+                    : screen.difficulty === "hard"
+                      ? "text-rose-300"
+                      : "text-sky-300"
                 }`}
               >
                 {manifest.difficulties[screen.difficulty].label}
@@ -476,7 +491,11 @@ export function App() {
                       disabled={isLoading}
                       onClick={() => void startStage(screen.difficulty, stage)}
                       className={`w-full p-4 text-left cursor-pointer disabled:opacity-60 ${
-                        screen.difficulty === "hard" ? "game-btn-danger" : "game-btn-primary"
+                        screen.difficulty === "extreme"
+                          ? "game-btn-extreme"
+                          : screen.difficulty === "hard"
+                            ? "game-btn-danger"
+                            : "game-btn-primary"
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 mb-1">
@@ -509,7 +528,11 @@ export function App() {
                         ) : (
                           <span
                             className={
-                              screen.difficulty === "hard" ? "text-rose-200" : "text-sky-200"
+                              screen.difficulty === "extreme"
+                                ? "text-purple-200"
+                                : screen.difficulty === "hard"
+                                  ? "text-rose-200"
+                                  : "text-sky-200"
                             }
                           >
                             {isLoading ? "読込中..." : "挑戦する"}

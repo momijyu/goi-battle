@@ -4,7 +4,7 @@ from typing import Annotated, Literal, Union
 
 from pydantic import BaseModel, Field, model_validator
 
-Difficulty = Literal["normal", "hard"]
+Difficulty = Literal["normal", "hard", "extreme"]
 PartOfSpeech = Literal["n", "v", "a", "r"]
 QuestionType = Literal["meaning", "fill_blank", "relation"]
 RelationType = Literal["synonym", "antonym"]

@@ -1,4 +1,4 @@
-export type Difficulty = "normal" | "hard";
+export type Difficulty = "normal" | "hard" | "extreme";
 export type PartOfSpeech = "n" | "v" | "a" | "r";
 export type QuestionType = "meaning" | "fill_blank" | "relation";
 export type RelationType = "synonym" | "antonym";

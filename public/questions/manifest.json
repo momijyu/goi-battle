@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.6",
-  "generatedAt": "2026-12-25T17:21:22.996241Z",
+  "datasetVersion": "2026.12.7",
+  "generatedAt": "2026-12-26T11:14:44.432102Z",
   "licenseNotices": [
     "Japanese WordNet (wn-ja v1.1) - Copyright (c) 2009-2011 NICT / Bond et al."
   ],
@@ -150,6 +150,82 @@
           "order": 6,
           "title": "文脈穴埋め・誤用と古風表現",
           "description": "本来の意味を踏まえて正しい表現を見抜く",
+          "questionCount": 11,
+          "allowedTypes": [
+            "fill_blank"
+          ],
+          "bossEnemyId": "golem_sage"
+        }
+      ]
+    },
+    "extreme": {
+      "label": "超難",
+      "defaultTimeLimitMs": 14000,
+      "file": "/questions/questions_extreme.json",
+      "stages": [
+        {
+          "stageId": "extreme_s1",
+          "order": 1,
+          "title": "文豪・硬質難語",
+          "description": "普段まず見ない漢語・文語系表現に挑戦",
+          "questionCount": 11,
+          "allowedTypes": [
+            "meaning",
+            "relation"
+          ],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "extreme_s2",
+          "order": 2,
+          "title": "古典・故事の怪語彙",
+          "description": "故事成語・古語由来の手ごわい難問集",
+          "questionCount": 11,
+          "allowedTypes": [
+            "meaning",
+            "relation"
+          ],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "extreme_s3",
+          "order": 3,
+          "title": "漢検一級・超難四字熟語",
+          "description": "読むのも意味を当てるのも一筋縄ではいかない熟語",
+          "questionCount": 11,
+          "allowedTypes": [
+            "meaning",
+            "relation"
+          ],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "extreme_s4",
+          "order": 4,
+          "title": "文脈穴埋め・超難漢語",
+          "description": "硬質すぎる短文にピタリとはまる一語を選ぶ",
+          "questionCount": 11,
+          "allowedTypes": [
+            "fill_blank"
+          ],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "extreme_s5",
+          "order": 5,
+          "title": "文脈穴埋め・文豪と古語",
+          "description": "古風・文語寄りの文脈から最適語を見抜く",
+          "questionCount": 11,
+          "allowedTypes": [
+            "fill_blank"
+          ],
+          "bossEnemyId": "golem_sage"
+        },
+        {
+          "stageId": "extreme_s6",
+          "order": 6,
+          "title": "文脈穴埋め・超難四字熟語",
+          "description": "激ムズ四字熟語を文脈で使いこなせるか挑戦",
           "questionCount": 11,
           "allowedTypes": [
             "fill_blank"

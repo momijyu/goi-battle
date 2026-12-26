@@ -84,7 +84,7 @@ def build(
                 raise SystemExit(f"stages.json 内で stageId が重複しています: {st.stageId}")
             stage_lookup[st.stageId] = (diff, set(st.allowedTypes), st.questionCount)
 
-    by_diff: dict[str, list[Question]] = {"normal": [], "hard": []}
+    by_diff: dict[str, list[Question]] = {"normal": [], "hard": [], "extreme": []}
     errors: list[str] = []
     warnings: list[str] = []
     seen_ids: set[str] = set()
@@ -142,7 +142,7 @@ def build(
         raise SystemExit(1)
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    for diff in ("normal", "hard"):
+    for diff in ("normal", "hard", "extreme"):
         qf = QuestionFile(
             datasetVersion=manifest.datasetVersion,
             difficulty=diff,
