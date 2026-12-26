@@ -16,6 +16,10 @@ interface ResultScreenProps {
   isNewBestCombo: boolean;
   onRetry: () => void;
   onBackToStages: () => void;
+  retryLabel?: string;
+  backLabel?: string;
+  hideRetry?: boolean;
+  hideBestMeta?: boolean;
 }
 
 type ClearRank = "S" | "A" | "B" | "C";
@@ -79,6 +83,10 @@ export function ResultScreen({
   isNewBestCombo,
   onRetry,
   onBackToStages,
+  retryLabel = "もう一度挑戦",
+  backLabel = "ステージ選択",
+  hideRetry = false,
+  hideBestMeta = false,
 }: ResultScreenProps) {
   const rank = computeRank(outcome);
   const rankStyle = RANK_STYLES[rank];
@@ -213,16 +221,20 @@ export function ResultScreen({
             <div className="text-lg font-black text-amber-300 tabular-nums">
               {outcome.score.toLocaleString()}
             </div>
-            <div className="text-[10px] text-slate-400 tabular-nums">
-              最高 {progress.bestScore.toLocaleString()}
-            </div>
+            {!hideBestMeta && (
+              <div className="text-[10px] text-slate-400 tabular-nums">
+                最高 {progress.bestScore.toLocaleString()}
+              </div>
+            )}
           </div>
           <div className="border border-slate-700 bg-slate-900/90 p-3 rounded-[3px]">
             <div className="text-[10px] font-bold text-slate-400">最大コンボ</div>
             <div className="text-lg font-black text-cyan-300 tabular-nums">{outcome.maxCombo}</div>
-            <div className="text-[10px] text-slate-400 tabular-nums">
-              最高 {progress.bestCombo}
-            </div>
+            {!hideBestMeta && (
+              <div className="text-[10px] text-slate-400 tabular-nums">
+                最高 {progress.bestCombo}
+              </div>
+            )}
           </div>
           <div className="border border-slate-700 bg-slate-900/90 p-3 rounded-[3px]">
             <div className="text-[10px] font-bold text-slate-400">討伐数</div>
@@ -273,19 +285,21 @@ export function ResultScreen({
         )}
 
         <div className="relative z-10 flex flex-col sm:flex-row gap-3">
-          <button
-            type="button"
-            onClick={onRetry}
-            className="game-btn-primary flex-1 py-3 font-black cursor-pointer"
-          >
-            もう一度挑戦
-          </button>
+          {!hideRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="game-btn-primary flex-1 py-3 font-black cursor-pointer"
+            >
+              {retryLabel}
+            </button>
+          )}
           <button
             type="button"
             onClick={onBackToStages}
-            className="game-btn-ghost flex-1 py-3 font-black cursor-pointer"
+            className={`${hideRetry ? "game-btn-primary" : "game-btn-ghost"} flex-1 py-3 font-black cursor-pointer`}
           >
-            ステージ選択
+            {backLabel}
           </button>
         </div>
 

@@ -115,6 +115,8 @@ interface BattleScreenProps {
   stagePool: Question[];
   onFinish: (outcome: BattleOutcome) => void;
   onExit: () => void;
+  onQuestionCorrect?: (questionId: string) => void;
+  skipRecentHistory?: boolean;
 }
 
 export function BattleScreen({
@@ -125,6 +127,8 @@ export function BattleScreen({
   stagePool,
   onFinish,
   onExit,
+  onQuestionCorrect,
+  skipRecentHistory = false,
 }: BattleScreenProps) {
   const [queue, setQueue] = useState<Question[]>(() => questions);
   const [attemptSeq, setAttemptSeq] = useState(0);
@@ -316,7 +320,9 @@ export function BattleScreen({
         );
         if (replacement) {
           usedIdsRef.current.add(replacement.id);
-          recordRecentQuestionIds(stage.stageId, [replacement.id]);
+          if (!skipRecentHistory) {
+            recordRecentQuestionIds(stage.stageId, [replacement.id]);
+          }
           nextQueue = [replacement, ...prevQueue.slice(1)];
         } else {
           // 予備問題がない小規模プールでは、同じ陣の最後尾へ回して別問題から再挑戦
@@ -420,6 +426,7 @@ export function BattleScreen({
       comboRef.current = nextCombo;
       maxComboRef.current = nextMaxCombo;
       correctRef.current += 1;
+      onQuestionCorrect?.(currentQuestion.id);
       if (currentQuestion.role !== "boss") {
         defeatedNormalRef.current += 1;
       }
@@ -458,6 +465,7 @@ export function BattleScreen({
       clearScheduledTimers,
       currentQuestion,
       handleWrongOrTimeout,
+      onQuestionCorrect,
       schedule,
       setPhaseSafe,
       timeLimitMs,

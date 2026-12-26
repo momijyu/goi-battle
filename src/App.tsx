@@ -5,8 +5,10 @@ import { ResultScreen } from "./components/ResultScreen";
 import { ReviewModal } from "./components/ReviewModal";
 import {
   buildStageSession,
+  getQuestionWaveKey,
   loadManifest,
   loadQuestionsForDifficulty,
+  shuffleArray,
 } from "./lib/questions";
 import {
   isBgmEnabled,
@@ -26,6 +28,7 @@ import {
   loadStageProgress,
   loadWrongWords,
   recordRecentQuestionIds,
+  removeMistake,
   savePlayMode,
   saveStageResult,
   type PlayMode,
@@ -42,6 +45,7 @@ type Screen =
       stage: StageMeta;
       questions: Question[];
       stagePool: Question[];
+      isReview?: boolean;
     }
   | {
       kind: "result";
@@ -51,6 +55,7 @@ type Screen =
       progress: StageProgress;
       isNewBestScore: boolean;
       isNewBestCombo: boolean;
+      isReview?: boolean;
     };
 
 export function App() {
@@ -181,20 +186,115 @@ export function App() {
     }
   };
 
+  const startReviewBattle = (selectedQuestions: Question[]) => {
+    if (selectedQuestions.length === 0) return;
+    unlockAudio();
+    playTap();
+    setShowReview(false);
+    setError(null);
+
+    const waveOrder: Record<string, number> = {
+      meaning: 0,
+      synonym: 1,
+      antonym: 2,
+      fill_blank: 3,
+      boss: 4,
+    };
+    const session: Question[] = [...selectedQuestions]
+      .map((q) => ({
+        ...q,
+        role: "normal" as const,
+        choices: shuffleArray(q.choices) as Question["choices"],
+      }))
+      .sort((a, b) => (waveOrder[getQuestionWaveKey(a)] ?? 9) - (waveOrder[getQuestionWaveKey(b)] ?? 9));
+
+    const reviewStage: StageMeta = {
+      stageId: "__review__",
+      order: 1,
+      title: "間違えた語彙",
+      description: "正解して克服しよう",
+      questionCount: session.length,
+      allowedTypes: ["meaning", "relation", "fill_blank"],
+      bossEnemyId: "slime_king",
+    };
+
+    setScreen({
+      kind: "battle",
+      difficulty: "normal",
+      stage: reviewStage,
+      questions: session,
+      stagePool: [],
+      isReview: true,
+    });
+  };
+
+  const launchNextReview = async () => {
+    if (!manifest) return;
+    const records = Object.values(loadWrongWords()).sort((a, b) => {
+      const countDiff = b.wrongCount + b.timeoutCount - (a.wrongCount + a.timeoutCount);
+      if (countDiff !== 0) return countDiff;
+      return b.lastWrongAt.localeCompare(a.lastWrongAt);
+    });
+    if (records.length === 0) {
+      refreshLocalMeta();
+      setScreen({ kind: "home" });
+      return;
+    }
+    const neededDiffs = new Set(records.map((r) => r.difficulty));
+    const files = await Promise.all(
+      Array.from(neededDiffs).map((d) => loadQuestionsForDifficulty(manifest, d)),
+    );
+    const map = new Map<string, Question>();
+    for (const f of files) {
+      for (const q of f.questions) map.set(q.id, q);
+    }
+    const nextQs = records
+      .map((r) => map.get(r.questionId))
+      .filter((q): q is Question => Boolean(q))
+      .slice(0, 10);
+    if (nextQs.length === 0) {
+      refreshLocalMeta();
+      setScreen({ kind: "home" });
+      return;
+    }
+    startReviewBattle(nextQs);
+  };
+
   if (screen.kind === "battle" && manifest) {
     const diffMeta = manifest.difficulties[screen.difficulty];
+    const isReview = Boolean(screen.isReview);
     return (
       <BattleScreen
         stage={screen.stage}
-        difficultyLabel={diffMeta.label}
-        defaultTimeLimitMs={diffMeta.defaultTimeLimitMs}
+        difficultyLabel={isReview ? "復習モード" : diffMeta.label}
+        defaultTimeLimitMs={isReview ? 12000 : diffMeta.defaultTimeLimitMs}
         questions={screen.questions}
         stagePool={screen.stagePool}
+        skipRecentHistory={isReview}
+        onQuestionCorrect={isReview ? (id) => removeMistake(id) : undefined}
         onExit={() => {
           refreshLocalMeta();
-          setScreen({ kind: "stages", difficulty: screen.difficulty });
+          setScreen(isReview ? { kind: "home" } : { kind: "stages", difficulty: screen.difficulty });
         }}
         onFinish={(outcome) => {
+          if (isReview) {
+            refreshLocalMeta();
+            setScreen({
+              kind: "result",
+              difficulty: screen.difficulty,
+              stage: screen.stage,
+              outcome,
+              progress: {
+                cleared: outcome.cleared,
+                bestScore: outcome.score,
+                bestCombo: outcome.maxCombo,
+              },
+              isNewBestScore: false,
+              isNewBestCombo: false,
+              isReview: true,
+            });
+            return;
+          }
           const prev = loadStageProgress()[screen.stage.stageId];
           const isNewBestScore = outcome.score > (prev?.bestScore ?? 0);
           const isNewBestCombo = outcome.maxCombo > (prev?.bestCombo ?? 0);
@@ -221,16 +321,30 @@ export function App() {
 
   if (screen.kind === "result" && manifest) {
     const diffMeta = manifest.difficulties[screen.difficulty];
+    const isReview = Boolean(screen.isReview);
+    const remainingReview = isReview ? Object.keys(loadWrongWords()).length : 0;
     return (
       <ResultScreen
         stage={screen.stage}
-        difficultyLabel={diffMeta.label}
+        difficultyLabel={isReview ? "復習モード" : diffMeta.label}
         outcome={screen.outcome}
         progress={screen.progress}
         isNewBestScore={screen.isNewBestScore}
         isNewBestCombo={screen.isNewBestCombo}
-        onRetry={() => void startStage(screen.difficulty, screen.stage)}
-        onBackToStages={() => setScreen({ kind: "stages", difficulty: screen.difficulty })}
+        hideRetry={isReview && remainingReview === 0}
+        hideBestMeta={isReview}
+        retryLabel={
+          isReview ? `残りの語彙で再戦（${Math.min(remainingReview, 10)}語）` : undefined
+        }
+        backLabel={isReview ? "ホームに戻る" : undefined}
+        onRetry={() => {
+          if (isReview) void launchNextReview();
+          else void startStage(screen.difficulty, screen.stage);
+        }}
+        onBackToStages={() => {
+          refreshLocalMeta();
+          setScreen(isReview ? { kind: "home" } : { kind: "stages", difficulty: screen.difficulty });
+        }}
       />
     );
   }
@@ -462,6 +576,7 @@ export function App() {
           manifest={manifest}
           onClose={() => setShowReview(false)}
           onChangeCount={setWrongCount}
+          onStartReview={startReviewBattle}
         />
       )}
 

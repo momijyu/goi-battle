@@ -12,6 +12,7 @@ interface ReviewModalProps {
   manifest: Manifest;
   onClose: () => void;
   onChangeCount: (nextCount: number) => void;
+  onStartReview: (questions: Question[]) => void;
 }
 
 interface ReviewEntry {
@@ -19,7 +20,9 @@ interface ReviewEntry {
   question: Question | null;
 }
 
-export function ReviewModal({ manifest, onClose, onChangeCount }: ReviewModalProps) {
+const MAX_REVIEW_SESSION = 10;
+
+export function ReviewModal({ manifest, onClose, onChangeCount, onStartReview }: ReviewModalProps) {
   const [entries, setEntries] = useState<ReviewEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -76,6 +79,18 @@ export function ReviewModal({ manifest, onClose, onChangeCount }: ReviewModalPro
     setConfirmClearAll(false);
     onChangeCount(0);
   };
+
+  const validQuestions = entries
+    .map((e) => ({ record: e.record, q: e.question }))
+    .filter((item): item is { record: WrongWordRecord; q: Question } => item.q !== null)
+    .sort((a, b) => {
+      const countDiff =
+        b.record.wrongCount + b.record.timeoutCount - (a.record.wrongCount + a.record.timeoutCount);
+      if (countDiff !== 0) return countDiff;
+      return b.record.lastWrongAt.localeCompare(a.record.lastWrongAt);
+    })
+    .map((item) => item.q);
+  const battleCount = Math.min(validQuestions.length, MAX_REVIEW_SESSION);
 
   return (
     <div
@@ -187,6 +202,21 @@ export function ReviewModal({ manifest, onClose, onChangeCount }: ReviewModalPro
               );
             })}
         </div>
+
+        {!loading && !error && battleCount > 0 && (
+          <div className="mb-2.5">
+            <button
+              type="button"
+              onClick={() => onStartReview(validQuestions.slice(0, MAX_REVIEW_SESSION))}
+              className="game-btn-primary w-full py-2.5 text-sm font-black cursor-pointer"
+            >
+              間違えた語彙で再戦（{battleCount}語）
+            </button>
+            <p className="mt-1 text-center text-[10px] font-bold text-slate-400">
+              正解して倒した語彙は一覧から自動で外れます
+            </p>
+          </div>
+        )}
 
         <button
           type="button"
