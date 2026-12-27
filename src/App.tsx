@@ -140,42 +140,94 @@ export function App() {
       ? stages.filter((s) => s.allowedTypes.includes("fill_blank"))
       : stages.filter((s) => !s.allowedTypes.every((t) => t === "fill_blank"));
 
-  const renderModeTabs = (compact = false) => (
-    <div
-      role="tablist"
-      aria-label="出題モード"
-      className={`grid grid-cols-2 gap-1.5 p-1 rounded-[4px] border-2 border-slate-700 bg-slate-950/85 ${
-        compact ? "mb-4" : "mb-5"
-      }`}
-    >
-      <button
-        type="button"
-        role="tab"
-        aria-selected={playMode === "vocab"}
-        onClick={() => selectPlayMode("vocab")}
-        className={`py-2 px-2 text-xs sm:text-sm font-black rounded-[3px] border transition-colors cursor-pointer whitespace-nowrap ${
-          playMode === "vocab"
-            ? "border-sky-400 bg-sky-950/90 text-sky-100 shadow-[inset_0_-2px_0_rgba(56,189,248,0.65)]"
-            : "border-transparent text-slate-400 hover:text-slate-200"
+  const renderModeTabs = (compact = false) => {
+    const onTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      const next: PlayMode = playMode === "vocab" ? "fill_blank" : "vocab";
+      selectPlayMode(next);
+      const list = e.currentTarget.parentElement;
+      const targetBtn = list?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[
+        next === "vocab" ? 0 : 1
+      ];
+      targetBtn?.focus();
+    };
+    return (
+      <div
+        role="tablist"
+        aria-label="出題モード"
+        className={`grid grid-cols-2 gap-1.5 p-1 rounded-[4px] border-2 border-slate-700 bg-slate-950/85 ${
+          compact ? "mb-4" : "mb-5"
         }`}
       >
-        意味・類義・対義
-      </button>
-      <button
-        type="button"
-        role="tab"
-        aria-selected={playMode === "fill_blank"}
-        onClick={() => selectPlayMode("fill_blank")}
-        className={`py-2 px-2 text-xs sm:text-sm font-black rounded-[3px] border transition-colors cursor-pointer whitespace-nowrap ${
-          playMode === "fill_blank"
-            ? "border-emerald-400 bg-emerald-950/90 text-emerald-100 shadow-[inset_0_-2px_0_rgba(52,211,153,0.65)]"
-            : "border-transparent text-slate-400 hover:text-slate-200"
-        }`}
-      >
-        文脈穴埋め
-      </button>
-    </div>
-  );
+        <button
+          type="button"
+          role="tab"
+          aria-selected={playMode === "vocab"}
+          tabIndex={playMode === "vocab" ? 0 : -1}
+          onKeyDown={onTabKeyDown}
+          onClick={() => selectPlayMode("vocab")}
+          className={`py-2 px-2 text-xs sm:text-sm font-black rounded-[3px] border transition-colors cursor-pointer whitespace-nowrap ${
+            playMode === "vocab"
+              ? "border-sky-400 bg-sky-950/90 text-sky-100 shadow-[inset_0_-2px_0_rgba(56,189,248,0.65)]"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          意味・類義・対義
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={playMode === "fill_blank"}
+          tabIndex={playMode === "fill_blank" ? 0 : -1}
+          onKeyDown={onTabKeyDown}
+          onClick={() => selectPlayMode("fill_blank")}
+          className={`py-2 px-2 text-xs sm:text-sm font-black rounded-[3px] border transition-colors cursor-pointer whitespace-nowrap ${
+            playMode === "fill_blank"
+              ? "border-emerald-400 bg-emerald-950/90 text-emerald-100 shadow-[inset_0_-2px_0_rgba(52,211,153,0.65)]"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          文脈穴埋め
+        </button>
+      </div>
+    );
+  };
+
+  // ブラウザの「戻る」でサイト外へ離脱せずステージ選択／ホームへ戻れるようにする
+  useEffect(() => {
+    window.history.replaceState({ kind: "home" }, "");
+    const onPopState = (e: PopStateEvent) => {
+      cancelPendingStart();
+      setShowLicense(false);
+      setShowReview(false);
+      const state = e.state as { kind?: string; difficulty?: Difficulty } | null;
+      refreshLocalMeta();
+      if (state?.kind === "stages" && state.difficulty) {
+        setScreen({ kind: "stages", difficulty: state.difficulty });
+      } else {
+        setScreen({ kind: "home" });
+      }
+    };
+    window.addEventListener("popstate", onPopState);
+    return () => window.removeEventListener("popstate", onPopState);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const navigateToStages = (difficulty: Difficulty) => {
+    window.history.pushState({ kind: "stages", difficulty }, "");
+    setScreen({ kind: "stages", difficulty });
+  };
+
+  const navigateToHome = () => {
+    cancelPendingStart();
+    if (window.history.state?.kind === "stages") {
+      window.history.back();
+      return;
+    }
+    window.history.replaceState({ kind: "home" }, "");
+    setScreen({ kind: "home" });
+  };
 
   // 画面に応じた BGM 切り替え（バトル中は BattleScreen、結果画面は ResultScreen 側で制御）
   useEffect(() => {
@@ -568,7 +620,7 @@ export function App() {
                     onClick={() => {
                       unlockAudio();
                       playTap();
-                      setScreen({ kind: "stages", difficulty: diff });
+                      navigateToStages(diff);
                     }}
                     className={`p-4 sm:p-5 text-left cursor-pointer disabled:opacity-50 ${btnClass}`}
                   >
@@ -600,7 +652,7 @@ export function App() {
                 }}
                 className="game-btn-ghost px-4 py-2 text-xs font-black cursor-pointer"
               >
-                間違えた語彙を見る（<span className="text-rose-300 tabular-nums">{wrongCount}語</span>）
+                間違えた問題を見る（<span className="text-rose-300 tabular-nums">{wrongCount}問</span>）
               </button>
             )}
 
@@ -615,10 +667,7 @@ export function App() {
             <div className="flex items-center justify-between mb-4">
               <button
                 type="button"
-                onClick={() => {
-                  cancelPendingStart();
-                  setScreen({ kind: "home" });
-                }}
+                onClick={navigateToHome}
                 className="game-btn-ghost px-3 py-1.5 text-xs font-black cursor-pointer"
               >
                 戻る
@@ -718,7 +767,7 @@ export function App() {
         <span className="whitespace-nowrap">
           <span className="hidden sm:inline">Dataset </span>v{manifest?.datasetVersion ?? "-"}
         </span>
-        <div className="flex items-center gap-3 whitespace-nowrap">
+        <div className="flex items-center gap-1.5 whitespace-nowrap">
           <button
             type="button"
             onClick={() => {
@@ -730,7 +779,7 @@ export function App() {
                 resumeBgmAfterGesture();
               }
             }}
-            className="hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
+            className="py-2 px-1.5 hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
           >
             BGM: {bgmOn ? "ON" : "OFF"}
           </button>
@@ -746,7 +795,7 @@ export function App() {
                 playTap();
               }
             }}
-            className="hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
+            className="py-2 px-1.5 hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
           >
             音: {soundOn ? "ON" : "OFF"}
           </button>
@@ -754,7 +803,7 @@ export function App() {
             ref={licenseTriggerRef}
             type="button"
             onClick={() => setShowLicense(true)}
-            className="hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
+            className="py-2 px-1.5 hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
           >
             <span className="hidden sm:inline">クレジット / </span>ライセンス
           </button>
