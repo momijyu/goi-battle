@@ -10,6 +10,7 @@ import {
   loadQuestionsForDifficulty,
   shuffleArray,
 } from "./lib/questions";
+import { parseChallengeParams } from "./lib/share";
 import {
   isBgmEnabled,
   resumeBgmAfterGesture,
@@ -69,6 +70,11 @@ export function App() {
   const [wrongCount, setWrongCount] = useState<number>(() => Object.keys(loadWrongWords()).length);
   const [showReview, setShowReview] = useState(false);
   const [showLicense, setShowLicense] = useState(false);
+  const [challengeInfo, setChallengeInfo] = useState<{
+    difficulty: Difficulty;
+    stage: StageMeta;
+    questionIds: string[];
+  } | null>(null);
   const [soundOn, setSoundOn] = useState(() => isSoundEnabled());
   const [bgmOn, setBgmOn] = useState(() => isBgmEnabled());
   const [playMode, setPlayMode] = useState<PlayMode>(() => loadPlayMode());
@@ -197,11 +203,64 @@ export function App() {
 
   useEffect(() => {
     loadManifest()
-      .then(setManifest)
+      .then((m) => {
+        setManifest(m);
+        const parsed = parseChallengeParams();
+        if (!parsed) return;
+        for (const diff of ["normal", "hard", "extreme"] as Difficulty[]) {
+          const found = m.difficulties[diff].stages.find((s) => s.stageId === parsed.stageId);
+          if (found) {
+            setChallengeInfo({ difficulty: diff, stage: found, questionIds: parsed.questionIds });
+            break;
+          }
+        }
+      })
       .catch((err: unknown) => {
         setError(err instanceof Error ? err.message : "データの読み込みに失敗しました");
       });
   }, []);
+
+  const clearChallengeUrl = () => {
+    setChallengeInfo(null);
+    if (window.location.search) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  };
+
+  const startChallenge = async () => {
+    if (!manifest || !challengeInfo) return;
+    const reqId = ++startRequestIdRef.current;
+    unlockAudio();
+    playTap();
+    setError(null);
+    setLoadingStageId(challengeInfo.stage.stageId);
+    try {
+      const qFile = await loadQuestionsForDifficulty(manifest, challengeInfo.difficulty);
+      if (startRequestIdRef.current !== reqId) return;
+      const byId = new Map(qFile.questions.map((q) => [q.id, q]));
+      const session = challengeInfo.questionIds
+        .map((id) => byId.get(id))
+        .filter((q): q is Question => Boolean(q))
+        .map((q) => ({
+          ...q,
+          choices: shuffleArray(q.choices) as Question["choices"],
+        }));
+      if (session.length === 0) {
+        throw new Error("共有された問題が見つかりませんでした");
+      }
+      const stagePool = qFile.questions.filter((q) => q.stageId === challengeInfo.stage.stageId);
+      const { difficulty, stage } = challengeInfo;
+      clearChallengeUrl();
+      setScreen({ kind: "battle", difficulty, stage, questions: session, stagePool });
+    } catch (err: unknown) {
+      if (startRequestIdRef.current !== reqId) return;
+      setError(err instanceof Error ? err.message : "挑戦状の読み込みに失敗しました");
+    } finally {
+      if (startRequestIdRef.current === reqId) {
+        setLoadingStageId(null);
+      }
+    }
+  };
 
   const refreshLocalMeta = () => {
     setProgressMap(loadStageProgress());
@@ -382,6 +441,19 @@ export function App() {
     const diffMeta = manifest.difficulties[screen.difficulty];
     const isReview = Boolean(screen.isReview);
     const remainingReview = isReview ? Object.keys(loadWrongWords()).length : 0;
+    const sameModeStages = isReview
+      ? []
+      : diffMeta.stages.filter((s) => {
+          const isFill = screen.stage.allowedTypes.includes("fill_blank");
+          return isFill
+            ? s.allowedTypes.includes("fill_blank")
+            : !s.allowedTypes.every((t) => t === "fill_blank");
+        });
+    const curIdx = sameModeStages.findIndex((s) => s.stageId === screen.stage.stageId);
+    const nextStage =
+      !isReview && curIdx !== -1 && curIdx + 1 < sameModeStages.length
+        ? sameModeStages[curIdx + 1]
+        : null;
     return (
       <ResultScreen
         stage={screen.stage}
@@ -392,8 +464,12 @@ export function App() {
         isNewBestCombo={screen.isNewBestCombo}
         hideRetry={isReview && remainingReview === 0}
         hideBestMeta={isReview}
+        nextStageTitle={nextStage?.title}
+        onNextStage={
+          nextStage ? () => void startStage(screen.difficulty, nextStage) : undefined
+        }
         retryLabel={
-          isReview ? `残りの語彙で再戦（${Math.min(remainingReview, 10)}語）` : undefined
+          isReview ? `残りの問題で再戦（${Math.min(remainingReview, 10)}問）` : undefined
         }
         backLabel={isReview ? "ホームに戻る" : undefined}
         onRetry={() => {
@@ -422,6 +498,34 @@ export function App() {
             {error && (
               <div className="mb-4 border-2 border-rose-500 bg-rose-950/85 p-3 text-xs font-bold text-rose-100 rounded-[3px]">
                 {error}
+              </div>
+            )}
+
+            {challengeInfo && manifest && (
+              <div className="mb-4 border-2 border-amber-400 bg-amber-950/80 p-3.5 rounded-[4px] text-left">
+                <div className="text-[11px] font-black text-amber-300 mb-1">
+                  同じ問題への挑戦状
+                </div>
+                <div className="text-sm font-black text-white mb-2">
+                  {manifest.difficulties[challengeInfo.difficulty].label}／{challengeInfo.stage.title}（{challengeInfo.questionIds.length}問）
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    type="button"
+                    disabled={loadingStageId === challengeInfo.stage.stageId}
+                    onClick={() => void startChallenge()}
+                    className="game-btn-primary flex-1 py-2 text-xs font-black cursor-pointer disabled:opacity-60"
+                  >
+                    {loadingStageId === challengeInfo.stage.stageId ? "読込中..." : "同じ問題で挑戦"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={clearChallengeUrl}
+                    className="game-btn-ghost px-3 py-2 text-xs font-black cursor-pointer"
+                  >
+                    閉じる
+                  </button>
+                </div>
               </div>
             )}
 

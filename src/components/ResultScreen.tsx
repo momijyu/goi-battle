@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { setBgmMood } from "../lib/bgm";
-import { buildShareText, buildXIntentUrl } from "../lib/share";
+import { buildChallengeUrl, buildShareText, buildXIntentUrl } from "../lib/share";
 import { playResultFanfare, playStampLand, playTap } from "../lib/sound";
 import type { StageProgress } from "../lib/storage";
 import type { StageMeta } from "../types/question";
@@ -16,6 +16,8 @@ interface ResultScreenProps {
   isNewBestCombo: boolean;
   onRetry: () => void;
   onBackToStages: () => void;
+  onNextStage?: () => void;
+  nextStageTitle?: string;
   retryLabel?: string;
   backLabel?: string;
   hideRetry?: boolean;
@@ -82,6 +84,8 @@ export function ResultScreen({
   isNewBestCombo,
   onRetry,
   onBackToStages,
+  onNextStage,
+  nextStageTitle,
   retryLabel = "もう一度挑戦",
   backLabel = "ステージ選択",
   hideRetry = false,
@@ -91,8 +95,12 @@ export function ResultScreen({
   const rankStyle = RANK_STYLES[rank];
   const [burstKey, setBurstKey] = useState(0);
   const [copied, setCopied] = useState(false);
+  const [listTab, setListTab] = useState<"mistakes" | "all">(
+    outcome.mistakes.length > 0 ? "mistakes" : "all",
+  );
 
   const lastMistakeWord = outcome.mistakes[outcome.mistakes.length - 1]?.question.targetWord;
+  const challengeUrl = buildChallengeUrl(stage.stageId, outcome.sessionIds);
   const shareText = buildShareText({
     difficultyLabel,
     stageTitle: stage.title,
@@ -103,6 +111,7 @@ export function ResultScreen({
     defeatedCount: outcome.defeatedCount,
     enemyTotal: outcome.enemyTotal,
     lastMistakeWord,
+    url: challengeUrl,
   });
 
   const handleCopyShare = async () => {
@@ -246,13 +255,39 @@ export function ResultScreen({
           </div>
         </div>
 
-        {outcome.mistakes.length > 0 && (
+        {outcome.answered.length > 0 && (
           <section className="relative z-10 mb-5">
-            <h2 className="text-xs font-black tracking-wider text-rose-300 mb-2">
-              間違えた語彙（{outcome.mistakes.length}語）
-            </h2>
+            <div className="flex items-center gap-2 mb-2">
+              {outcome.mistakes.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setListTab("mistakes")}
+                  className={`px-2.5 py-1 text-xs font-black rounded-[3px] border cursor-pointer ${
+                    listTab === "mistakes"
+                      ? "border-rose-400 bg-rose-950/80 text-rose-200"
+                      : "border-slate-700 bg-slate-900/70 text-slate-400 hover:text-slate-200"
+                  }`}
+                >
+                  間違えた問題（{outcome.mistakes.length}問）
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => setListTab("all")}
+                className={`px-2.5 py-1 text-xs font-black rounded-[3px] border cursor-pointer ${
+                  listTab === "all" || outcome.mistakes.length === 0
+                    ? "border-sky-400 bg-sky-950/80 text-sky-200"
+                    : "border-slate-700 bg-slate-900/70 text-slate-400 hover:text-slate-200"
+                }`}
+              >
+                出題一覧（{outcome.answered.length}問）
+              </button>
+            </div>
             <ul className="flex flex-col gap-2 max-h-56 overflow-y-auto pr-1">
-              {outcome.mistakes.map(({ question, reason }, i) => {
+              {(listTab === "mistakes" && outcome.mistakes.length > 0
+                ? outcome.mistakes.map((m) => ({ question: m.question, result: m.reason }))
+                : outcome.answered
+              ).map(({ question, result }, i) => {
                 const answer = question.choices.find((c) => c.id === question.answerId);
                 return (
                   <li
@@ -268,12 +303,21 @@ export function ResultScreen({
                           </span>
                         )}
                       </span>
-                      <span className="text-[10px] font-bold text-rose-400">
-                        {reason === "timeout" ? "時間切れ" : "誤答"}
+                      <span
+                        className={`text-[10px] font-bold ${
+                          result === "correct" ? "text-emerald-400" : "text-rose-400"
+                        }`}
+                      >
+                        {result === "correct" ? "正解" : result === "timeout" ? "時間切れ" : "誤答"}
                       </span>
                     </div>
                     <div className="text-xs font-bold text-emerald-300 mt-0.5">
                       正解：{answer?.text}
+                      {answer?.reading && (
+                        <span className="ml-1 font-normal text-emerald-200/80">
+                          （{answer.reading}）
+                        </span>
+                      )}
                     </div>
                     <div className="text-xs text-slate-300 mt-0.5">{question.explanation}</div>
                   </li>
@@ -283,12 +327,22 @@ export function ResultScreen({
           </section>
         )}
 
+        {outcome.cleared && onNextStage && (
+          <button
+            type="button"
+            onClick={onNextStage}
+            className="relative z-10 game-btn-primary w-full py-3 mb-2.5 font-black cursor-pointer"
+          >
+            次のステージへ{nextStageTitle ? `（${nextStageTitle}）` : ""}
+          </button>
+        )}
+
         <div className="relative z-10 flex flex-col sm:flex-row gap-3">
           {!hideRetry && (
             <button
               type="button"
               onClick={onRetry}
-              className="game-btn-primary flex-1 py-3 font-black cursor-pointer"
+              className={`${outcome.cleared && onNextStage ? "game-btn-ghost" : "game-btn-primary"} flex-1 py-3 font-black cursor-pointer`}
             >
               {retryLabel}
             </button>
@@ -296,7 +350,7 @@ export function ResultScreen({
           <button
             type="button"
             onClick={onBackToStages}
-            className={`${hideRetry ? "game-btn-primary" : "game-btn-ghost"} flex-1 py-3 font-black cursor-pointer`}
+            className={`${hideRetry && !(outcome.cleared && onNextStage) ? "game-btn-primary" : "game-btn-ghost"} flex-1 py-3 font-black cursor-pointer`}
           >
             {backLabel}
           </button>

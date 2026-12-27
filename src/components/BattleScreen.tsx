@@ -96,6 +96,11 @@ const WAVE_META: Record<
   },
 };
 
+export interface AnsweredEntry {
+  question: Question;
+  result: "correct" | "wrong" | "timeout";
+}
+
 export interface BattleOutcome {
   cleared: boolean;
   score: number;
@@ -105,6 +110,8 @@ export interface BattleOutcome {
   enemyTotal: number;
   livesLeft: number;
   mistakes: { question: Question; reason: "wrong" | "timeout" }[];
+  answered: AnsweredEntry[];
+  sessionIds: string[];
 }
 
 interface BattleScreenProps {
@@ -182,6 +189,7 @@ export function BattleScreen({
   const queueRef = useRef<Question[]>(questions);
   const lastWarnSecRef = useRef<number | null>(null);
   const mistakesRef = useRef<{ question: Question; reason: "wrong" | "timeout" }[]>([]);
+  const answeredRef = useRef<AnsweredEntry[]>([]);
 
   const clearScheduledTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -282,6 +290,8 @@ export function BattleScreen({
         enemyTotal: totalEnemies,
         livesLeft: livesRef.current,
         mistakes: mistakesRef.current,
+        answered: answeredRef.current,
+        sessionIds: questions.map((q) => q.id),
       });
     },
     [clearScheduledTimers, onFinish, questions],
@@ -385,6 +395,7 @@ export function BattleScreen({
 
       recordMistake(currentQuestion.id, currentQuestion.difficulty, reason);
       mistakesRef.current = [...mistakesRef.current, { question: currentQuestion, reason }];
+      answeredRef.current = [...answeredRef.current, { question: currentQuestion, result: reason }];
       setLastOutcome({ kind: reason });
       playMiss(reason === "timeout");
 
@@ -426,6 +437,7 @@ export function BattleScreen({
       comboRef.current = nextCombo;
       maxComboRef.current = nextMaxCombo;
       correctRef.current += 1;
+      answeredRef.current = [...answeredRef.current, { question: currentQuestion, result: "correct" }];
       onQuestionCorrect?.(currentQuestion.id);
       if (currentQuestion.role !== "boss") {
         defeatedNormalRef.current += 1;
