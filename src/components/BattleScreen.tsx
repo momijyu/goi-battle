@@ -9,6 +9,7 @@ import {
 } from "../lib/questions";
 import {
   isSoundEnabled,
+  onSoundEnabledChange,
   playAttackHit,
   playCountdownTick,
   playCutin,
@@ -27,7 +28,6 @@ import { AttackBurstCanvas } from "./AttackBurstCanvas";
 import { EnemySprite } from "./EnemySprite";
 
 export const MAX_LIVES = 3;
-const FEEDBACK_AUTO_MS = 1900;
 const CUTIN_AUTO_MS = 1150;
 const HITSTOP_MS = 50;
 const ATTACK_ANIM_MS = 480;
@@ -251,6 +251,9 @@ export function BattleScreen({
     return () => setBgmPaused(false);
   }, [confirmExit, paused]);
 
+  // 他の画面で切り替えた音設定をリアルタイムに反映
+  useEffect(() => onSoundEnabledChange(setSoundOn), []);
+
   // タブ離脱時にタイマーを一時停止して復帰時の即死を防ぐ
   useEffect(() => {
     const handleVisibility = () => {
@@ -388,12 +391,9 @@ export function BattleScreen({
       schedule(() => {
         setFlashKind(null);
         setPhaseSafe("feedback");
-        schedule(() => {
-          advanceNext(false);
-        }, FEEDBACK_AUTO_MS);
       }, ENEMY_ANIM_MS);
     },
-    [advanceNext, clearScheduledTimers, currentQuestion, schedule, setPhaseSafe],
+    [clearScheduledTimers, currentQuestion, schedule, setPhaseSafe],
   );
 
   const handleAnswer = useCallback(
@@ -505,11 +505,7 @@ export function BattleScreen({
         }
       }, CUTIN_AUTO_MS);
     } else if (prev === "feedback") {
-      schedule(() => {
-        if (phaseRef.current === "feedback" && !pausedRef.current) {
-          advanceNext(false);
-        }
-      }, FEEDBACK_AUTO_MS);
+      // 誤答解説は手動送りのためタイマー再起動は不要
     } else if (prev === "attack_anim") {
       setHitstop(false);
       setFlashKind(null);
@@ -517,11 +513,6 @@ export function BattleScreen({
     } else if (prev === "enemy_attack_anim") {
       setFlashKind(null);
       setPhaseSafe("feedback");
-      schedule(() => {
-        if (phaseRef.current === "feedback" && !pausedRef.current) {
-          advanceNext(false);
-        }
-      }, FEEDBACK_AUTO_MS);
     }
   }, [advanceNext, schedule, setPhaseSafe]);
   const handleSkipCutin = useCallback(() => {
@@ -540,7 +531,8 @@ export function BattleScreen({
 
     const tick = (now: number) => {
       if (phaseRef.current !== "question" || pausedRef.current) return;
-      const dt = Math.min(100, now - lastTickRef.current);
+      // 描画遅延時でも実経過時間で正確に減算する（タブ非表示時は paused で停止）
+      const dt = Math.max(0, now - lastTickRef.current);
       lastTickRef.current = now;
       const next = Math.max(0, remainingRef.current - dt);
       remainingRef.current = next;
