@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.7",
+  "datasetVersion": "2026.12.8",
   "difficulty": "normal",
   "questions": [
     {
@@ -6677,7 +6677,7 @@
       "pos": "v",
       "targetWord": "妥結",
       "reading": "だけつ",
-      "prompt": "長い交渉の末、労使間の合意がようやく{{blank}}した。",
+      "prompt": "長い協議の末、労使間の交渉がようやく{{blank}}した。",
       "choices": [
         {
           "id": "a",
@@ -7122,7 +7122,7 @@
       "pos": "v",
       "targetWord": "開示",
       "reading": "かいじ",
-      "prompt": "企業は事故の経緯と再発防止策を速やかに{{blank}}した。",
+      "prompt": "記者会見を開き、事故の経緯と再発防止策を{{blank}}した。",
       "choices": [
         {
           "id": "a",
@@ -7474,7 +7474,7 @@
       "pos": "n",
       "targetWord": "雇用",
       "reading": "こよう",
-      "prompt": "省人化が進む一方、介護分野では{{blank}}不足が続く。",
+      "prompt": "若者の流出が続き、地域で{{blank}}の創出が課題だ。",
       "choices": [
         {
           "id": "a",

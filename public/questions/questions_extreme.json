@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.7",
+  "datasetVersion": "2026.12.8",
   "difficulty": "extreme",
   "questions": [
     {
@@ -295,7 +295,7 @@
       "choices": [
         {
           "id": "a",
-          "text": "眉をひそめて嫌がられること"
+          "text": "不快に思い、眉をひそめること"
         },
         {
           "id": "b",
@@ -311,7 +311,7 @@
         }
       ],
       "answerId": "a",
-      "explanation": "不快な言動により周囲の反感・軽蔑を買うこと。",
+      "explanation": "不快に感じること。「顰蹙を買う」のように反感や軽蔑を招く表現でも使う。",
       "timeLimitMs": 14000,
       "tags": [
         "超難",
@@ -649,9 +649,9 @@
       "stageId": "extreme_s1",
       "role": "normal",
       "pos": "n",
-      "targetWord": "炯眼の友",
-      "reading": "けいがんのとも",
-      "prompt": "「炯眼の友」と意味が最も近い語はどれ？",
+      "targetWord": "炯眼",
+      "reading": "けいがん",
+      "prompt": "「炯眼」と意味が最も近い語はどれ？",
       "choices": [
         {
           "id": "a",
@@ -2582,9 +2582,9 @@
       "stageId": "extreme_s2",
       "role": "normal",
       "pos": "n",
-      "targetWord": "杞人",
-      "reading": "きじん",
-      "prompt": "「杞人」と意味が最も近い語はどれ？",
+      "targetWord": "杞憂",
+      "reading": "きゆう",
+      "prompt": "「杞憂」と意味が最も近い語はどれ？",
       "choices": [
         {
           "id": "a",
@@ -2608,7 +2608,7 @@
         }
       ],
       "answerId": "a",
-      "explanation": "「杞憂」の由来、天が崩れないか心配した杞の国の人。",
+      "explanation": "天が崩れると案じた杞の人の故事から、無用な心配のこと。",
       "timeLimitMs": 12000,
       "tags": [
         "超難",
@@ -6423,7 +6423,7 @@
       "pos": "a",
       "targetWord": "老獪",
       "reading": "ろうかい",
-      "prompt": "交渉経験が豊富な{{blank}}の政治家に巧みにかわされた。",
+      "prompt": "交渉経験が豊富な{{blank}}な政治家に巧みにかわされた。",
       "choices": [
         {
           "id": "a",
@@ -7001,7 +7001,7 @@
       "pos": "v",
       "targetWord": "蠢く",
       "reading": "うごめく",
-      "prompt": "街の闇の奥で、怪しげな思惑がひそかに{{blank}}いていた。",
+      "prompt": "街の闇にひそかに{{blank}}企みを探っていた。",
       "choices": [
         {
           "id": "a",
@@ -7361,7 +7361,7 @@
       "pos": "n",
       "targetWord": "左遷",
       "reading": "させん",
-      "prompt": "上役の方針に反対した翌月、地方支店へ{{blank}}された。",
+      "prompt": "上役の方針に反対した翌月、役職を解かれ{{blank}}された。",
       "choices": [
         {
           "id": "a",
@@ -8219,27 +8219,27 @@
       "pos": "n",
       "targetWord": "画餅に帰す",
       "reading": "がへいにきす",
-      "prompt": "資金が尽き、三年かけた大型計画も{{blank}}した。",
+      "prompt": "資金が尽き、三年かけた大型計画も{{blank}}。",
       "choices": [
         {
           "id": "a",
-          "text": "画餅に帰す",
-          "reading": "がへいにきす"
+          "text": "画餅に帰した",
+          "reading": "がへいにきした"
         },
         {
           "id": "b",
-          "text": "奇貨居くべし",
-          "reading": "きかおくべし"
+          "text": "軌道に乗った",
+          "reading": "きどうにのった"
         },
         {
           "id": "c",
-          "text": "登竜門",
-          "reading": "とうりゅうもん"
+          "text": "実を結んだ",
+          "reading": "みをむすんだ"
         },
         {
           "id": "d",
-          "text": "水魚の交",
-          "reading": "すいぎょのまじわり"
+          "text": "登竜門となった",
+          "reading": "とうりゅうもんとなった"
         }
       ],
       "answerId": "a",

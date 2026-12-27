@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "datasetVersion": "2026.12.7",
+  "datasetVersion": "2026.12.8",
   "difficulty": "hard",
   "questions": [
     {
@@ -3920,7 +3920,7 @@
         }
       ],
       "answerId": "a",
-      "explanation": "確実とまでは言えないが、かなりの確率で起こりそうな度合い。",
+      "explanation": "「蓋然性が高い／低い」のように、ある事柄が起こりうる確かさの度合い。",
       "timeLimitMs": 12000,
       "tags": [
         "評論文",
@@ -6630,7 +6630,7 @@
       "pos": "a",
       "targetWord": "緻密",
       "reading": "ちみつ",
-      "prompt": "彼は{{blank}}な計算に基づいて設計図を描き上げた。",
+      "prompt": "細部まで検証した{{blank}}な計算で設計図を描き上げた。",
       "choices": [
         {
           "id": "a",
@@ -8446,7 +8446,7 @@
       "pos": "a",
       "targetWord": "なおざり",
       "reading": "なおざり",
-      "prompt": "売上を追い求めるあまり、安全点検を{{blank}}にした。",
+      "prompt": "必要な安全点検に手をつけず、{{blank}}にしていた。",
       "choices": [
         {
           "id": "a",
@@ -8470,7 +8470,7 @@
         }
       ],
       "answerId": "a",
-      "explanation": "手をつけず放置すること（「おざなり」は一応やるがいい加減）。",
+      "explanation": "手をつけず放置すること（「おざなり」は一応やるがいい加減に済ませること）。",
       "timeLimitMs": 12000,
       "tags": [
         "穴埋め",
@@ -8666,27 +8666,27 @@
       "pos": "v",
       "targetWord": "煮詰まる",
       "reading": "につまる",
-      "prompt": "議論がようやく{{blank}}し、最終案に決まる直前だ。",
+      "prompt": "議論がようやく{{blank}}、最終案が見えてきた。",
       "choices": [
         {
           "id": "a",
-          "text": "煮詰まる",
-          "reading": "につまる"
+          "text": "煮詰まり",
+          "reading": "につまり"
         },
         {
           "id": "b",
-          "text": "頓挫",
-          "reading": "とんざ"
+          "text": "頓挫し",
+          "reading": "とんざし"
         },
         {
           "id": "c",
-          "text": "逸脱",
-          "reading": "いつだつ"
+          "text": "逸脱し",
+          "reading": "いつだつし"
         },
         {
           "id": "d",
-          "text": "瓦解",
-          "reading": "がかい"
+          "text": "瓦解し",
+          "reading": "がかいし"
         }
       ],
       "answerId": "a",
