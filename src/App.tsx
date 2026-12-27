@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { BattleScreen, type BattleOutcome } from "./components/BattleScreen";
 import { GameLogo } from "./components/GameLogo";
 import { ResultScreen } from "./components/ResultScreen";
@@ -18,6 +18,7 @@ import {
 } from "./lib/bgm";
 import {
   isSoundEnabled,
+  onSoundEnabledChange,
   playTap,
   setSoundEnabled,
   unlockAudio,
@@ -72,6 +73,53 @@ export function App() {
   const [bgmOn, setBgmOn] = useState(() => isBgmEnabled());
   const [playMode, setPlayMode] = useState<PlayMode>(() => loadPlayMode());
   const [screen, setScreen] = useState<Screen>({ kind: "home" });
+  const startRequestIdRef = useRef(0);
+  const licenseDialogRef = useRef<HTMLDivElement | null>(null);
+  const licenseTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  // 戦闘画面などで変更した音設定をフッター表示にもリアルタイム同期
+  useEffect(() => onSoundEnabledChange(setSoundOn), []);
+
+  // クレジットダイアログ：Esc で閉じ、Tab フォーカスをダイアログ内に留める
+  useEffect(() => {
+    if (!showLicense) return;
+    const dialog = licenseDialogRef.current;
+    if (!dialog) return;
+
+    const getFocusable = () =>
+      Array.from(
+        dialog.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+    getFocusable()[0]?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setShowLicense(false);
+        return;
+      }
+      if (e.key === "Tab") {
+        const items = getFocusable();
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      licenseTriggerRef.current?.focus();
+    };
+  }, [showLicense]);
 
   const selectPlayMode = (next: PlayMode) => {
     if (next === playMode) return;
@@ -160,29 +208,40 @@ export function App() {
     setWrongCount(Object.keys(loadWrongWords()).length);
   };
 
+  const cancelPendingStart = () => {
+    startRequestIdRef.current += 1;
+    setLoadingStageId(null);
+  };
+
   const startStage = async (difficulty: Difficulty, stage: StageMeta) => {
     if (!manifest) return;
+    const reqId = ++startRequestIdRef.current;
     unlockAudio();
     playTap();
     setError(null);
     setLoadingStageId(stage.stageId);
     try {
       const qFile = await loadQuestionsForDifficulty(manifest, difficulty);
+      if (startRequestIdRef.current !== reqId) return;
       const stagePool = qFile.questions.filter((q) => q.stageId === stage.stageId);
       const recentIds = loadRecentQuestionIds(stage.stageId);
       const session = buildStageSession(qFile.questions, stage, recentIds);
       if (session.length === 0) {
         throw new Error(`ステージ ${stage.stageId} の問題が見つかりません`);
       }
+      if (startRequestIdRef.current !== reqId) return;
       recordRecentQuestionIds(
         stage.stageId,
         session.map((q) => q.id),
       );
       setScreen({ kind: "battle", difficulty, stage, questions: session, stagePool });
     } catch (err: unknown) {
+      if (startRequestIdRef.current !== reqId) return;
       setError(err instanceof Error ? err.message : "問題データの読み込みに失敗しました");
     } finally {
-      setLoadingStageId(null);
+      if (startRequestIdRef.current === reqId) {
+        setLoadingStageId(null);
+      }
     }
   };
 
@@ -393,7 +452,7 @@ export function App() {
                         ? "硬質な穴埋め（12〜13秒）"
                         : "日常・仕事の穴埋め（11〜12秒）"
                     : diff === "extreme"
-                      ? "漢検1級・文豪（11〜15秒）"
+                      ? "漢検1級・文豪（12〜15秒）"
                       : diff === "hard"
                         ? "評論文・硬質（10〜13秒）"
                         : "日常・仕事（8〜11秒）";
@@ -452,7 +511,10 @@ export function App() {
             <div className="flex items-center justify-between mb-4">
               <button
                 type="button"
-                onClick={() => setScreen({ kind: "home" })}
+                onClick={() => {
+                  cancelPendingStart();
+                  setScreen({ kind: "home" });
+                }}
                 className="game-btn-ghost px-3 py-1.5 text-xs font-black cursor-pointer"
               >
                 戻る
@@ -585,6 +647,7 @@ export function App() {
             音: {soundOn ? "ON" : "OFF"}
           </button>
           <button
+            ref={licenseTriggerRef}
             type="button"
             onClick={() => setShowLicense(true)}
             className="hover:text-slate-300 underline cursor-pointer whitespace-nowrap"
@@ -609,15 +672,32 @@ export function App() {
           onClick={() => setShowLicense(false)}
         >
           <div
+            ref={licenseDialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="license-dialog-title"
             className="w-full max-w-md border-2 border-slate-600 bg-slate-900 p-5 rounded-md"
             onClick={(e) => e.stopPropagation()}
           >
-            <h2 className="text-base font-black text-white mb-3">クレジット / ライセンス</h2>
-            <ul className="space-y-2 text-xs text-slate-300 mb-4 list-disc pl-4">
+            <h2 id="license-dialog-title" className="text-base font-black text-white mb-3">
+              クレジット / ライセンス
+            </h2>
+            <ul className="space-y-2 text-xs text-slate-300 mb-3 list-disc pl-4">
               {(manifest?.licenseNotices ?? []).map((notice, i) => (
                 <li key={i}>{notice}</li>
               ))}
             </ul>
+            <p className="text-xs text-slate-400 mb-4">
+              原典配布ページ：
+              <a
+                href="https://bond-lab.github.io/wnja/jpn/downloads.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sky-300 hover:text-sky-200 underline ml-1"
+              >
+                日本語 WordNet（wn-ja v1.1）
+              </a>
+            </p>
             <button
               type="button"
               onClick={() => setShowLicense(false)}

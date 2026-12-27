@@ -26,9 +26,8 @@ type ClearRank = "S" | "A" | "B" | "C";
 
 function computeRank(outcome: BattleOutcome): ClearRank {
   if (!outcome.cleared) return "C";
-  const accuracy = outcome.correctCount / Math.max(1, outcome.correctCount + outcome.mistakes.length);
-  if (outcome.livesLeft >= MAX_LIVES || accuracy >= 1) return "S";
-  if (outcome.livesLeft >= 2 || accuracy >= 0.8) return "A";
+  if (outcome.livesLeft >= MAX_LIVES) return "S";
+  if (outcome.livesLeft >= 2) return "A";
   return "B";
 }
 

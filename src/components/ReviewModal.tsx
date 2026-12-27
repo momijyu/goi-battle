@@ -29,6 +29,17 @@ export function ReviewModal({ manifest, onClose, onChangeCount, onStartReview }:
   const [confirmClearAll, setConfirmClearAll] = useState(false);
 
   useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [onClose]);
+
+  useEffect(() => {
     let cancelled = false;
     const records = Object.values(loadWrongWords()).sort((a, b) =>
       b.lastWrongAt.localeCompare(a.lastWrongAt),
@@ -98,12 +109,15 @@ export function ReviewModal({ manifest, onClose, onChangeCount, onStartReview }:
       onClick={onClose}
     >
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="review-dialog-title"
         className="w-full max-w-lg max-h-[82dvh] flex flex-col border-2 border-slate-600 bg-slate-950 rounded-[3px] shadow-[0_6px_0_#020617] p-4 sm:p-5"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-2 mb-3">
-          <h2 className="text-base sm:text-lg font-black text-white">
-            間違えた語彙（{entries.length}語）
+          <h2 id="review-dialog-title" className="text-base sm:text-lg font-black text-white">
+            間違えた問題（{entries.length}問）
           </h2>
           {entries.length > 0 && !confirmClearAll && (
             <button
@@ -210,10 +224,10 @@ export function ReviewModal({ manifest, onClose, onChangeCount, onStartReview }:
               onClick={() => onStartReview(validQuestions.slice(0, MAX_REVIEW_SESSION))}
               className="game-btn-primary w-full py-2.5 text-sm font-black cursor-pointer"
             >
-              間違えた語彙で再戦（{battleCount}語）
+              間違えた問題で再戦（{battleCount}問）
             </button>
             <p className="mt-1 text-center text-[10px] font-bold text-slate-400">
-              正解して倒した語彙は一覧から自動で外れます
+              正解して倒した問題は一覧から自動で外れます
             </p>
           </div>
         )}
